@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luyện nói cấp tốc 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: thầy cô kiên nhẫn, rõ ràng, khích lệ người mới bắt đầu
+   IDEA: vở luyện chữ ô 田字格 và dấu son đỏ chấm bài
+   PICTURE: chữ Hán lớn trong ô 田 trên trang chủ; ô luyện viết là chính bài học
+   COLOUR and TYPE: trắng giấy, mực đen, son đỏ; Noto Serif SC cho chữ Hán, Be Vietnam Pro cho tiếng Việt
+   LAYOUT: một cột trên điện thoại, thanh tab cuộn ngang, nút lớn 44px */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#14110f);--ink:light-dark(#1b1714,#f1ece6);--mut:light-dark(#6b625b,#a89f97);--card:light-dark(#fff,#1f1a17);--line:light-dark(#e6e0d9,#352e29);--red:light-dark(#c8371e,#ff7556);--redbg:light-dark(#fbe9e4,#3a1d16);--ok:light-dark(#1f7a4d,#5fd39a);--okbg:light-dark(#e4f4ea,#163325)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.zh{font-family:"Noto Serif SC","Songti SC",serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px max(4vw,14px) 64px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.sm{min-height:36px;padding:4px 12px;font-size:14px}
+.ic{width:40px;height:40px;min-height:40px;padding:0;display:inline-grid;place-items:center;border-radius:50%;border:1.5px solid var(--line);background:var(--card);flex:none}
+.ic svg{width:18px;height:18px;fill:var(--red)}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+h2{font-size:21px;margin:26px 0 10px}
+.mut{color:var(--mut);font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center;margin:8px 0 22px}
+.tzg{position:relative;aspect-ratio:1;max-width:280px;width:100%;justify-self:center;border:2.5px solid var(--red);background:var(--card)}
+.tzg svg.grid{position:absolute;inset:0;width:100%;height:100%}
+.tzg .big{position:absolute;inset:0;display:grid;place-items:center;font-size:min(46vw,190px);line-height:1}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;text-align:left}
+.card.go{display:block;width:100%}
+.card.go:not(:disabled):hover{border-color:var(--red)}
+.card .n{font-size:13px;color:var(--mut)}
+.card .t{font-size:24px;font-weight:700}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.exam{border-color:var(--red);background:var(--redbg)}
+.top .btn{flex:none;white-space:nowrap}.top{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;margin-bottom:6px;border-bottom:1.5px solid var(--line);scrollbar-width:none}
+.tabs button{flex:none;min-height:40px;padding:6px 14px;border-radius:20px;border:1.5px solid transparent;background:none;font-weight:600;color:var(--mut)}
+.tabs button.on{background:var(--redbg);color:var(--red);border-color:var(--red)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.v{display:flex;gap:12px;align-items:flex-start}
+.v .h{font-size:30px;line-height:1.1}
+.py{color:var(--red);font-size:15px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--mut)}
+.hide .vi{filter:blur(6px);cursor:pointer}
+.scene{margin:18px 0 4px;font-weight:700;color:var(--mut);font-size:14px}
+.line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line);align-items:start}
+.line.now{background:var(--redbg);border-radius:8px}
+.sp{font-weight:700;color:var(--red);white-space:nowrap;font-size:16px;padding-top:4px}
+.line .zh{font-size:22px;line-height:1.6}
+.nopy .py,.novi .vi{display:none}
+.gp{border-left:4px solid var(--red);padding:4px 0 4px 14px;margin:18px 0}
+.gp .pt{font-size:20px;font-weight:700}
+.ex{display:flex;gap:10px;align-items:center;margin-top:8px}
+.ex .zh{font-size:19px}
+.drill{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:8px 0 4px}
+.drill button{min-height:60px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:6px}
+.drill .py{display:block;font-size:17px;font-weight:600}
+.drill .zh{font-size:18px}
+.pad{position:relative;width:min(100%,340px);aspect-ratio:1;border:2.5px solid var(--red);background:var(--card);color:var(--red);touch-action:none}
+.pad .guide{position:absolute;inset:0;display:grid;place-items:center;font-size:min(70vw,260px);line-height:1;color:var(--line);pointer-events:none}
+.pad svg,.pad canvas{position:absolute;inset:0;width:100%;height:100%}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{width:56px;height:56px;font-size:28px;border-radius:10px;border:1.5px solid var(--line);background:var(--card)}
+.chips button.on{border-color:var(--red);background:var(--redbg)}
+.wgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px}dt{color:var(--mut);font-size:14px}dd{margin:0}
+.q{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px}
+.qh{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut);margin-bottom:10px}
+.qt{font-size:19px;margin:8px 0 14px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:48px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:17px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--red);background:var(--redbg)}
+.zone{min-height:56px;border:1.5px dashed var(--mut);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tok{min-height:44px;padding:6px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-size:19px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--redbg)}
+.score{font-size:clamp(48px,12vw,88px);font-weight:700;color:var(--red);line-height:1}
+.rv{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--red)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}
+details summary{cursor:pointer;min-height:32px}
+input[type=range]{accent-color:var(--red);width:140px}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.tzg{max-width:200px}.wgrid{grid-template-columns:1fr}}
+.warn{background:var(--redbg);border:1.5px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:15px}
+.warn .btn{margin-top:8px;display:block}
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px;z-index:9}
+.modal[hidden]{display:none}
+.modal .box{background:var(--card);border-radius:16px;padding:20px;max-width:560px;width:100%;max-height:88vh;overflow:auto}
+dl.help{grid-template-columns:1fr;gap:2px}dl.help dt{font-weight:700;color:var(--red);margin-top:10px;font-size:15px}
+.mwt{width:100%;border-collapse:collapse;margin:10px 0}.mwt th,.mwt td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.mwt td:first-child{white-space:nowrap}
+@media(max-width:600px){.line{grid-template-columns:minmax(0,1fr) auto}.sp{grid-column:1/-1;padding:0}}
+.pyin{width:100%;min-height:52px;font-size:20px;font-family:inherit;line-height:1.3;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}.pyin:focus{outline:3px solid var(--red);outline-offset:1px}
+.card.go:disabled{opacity:.7}
+.ic.mic.on{background:var(--red);border-color:var(--red)}.ic.mic.on svg{fill:#fff}
+.drow{margin-bottom:10px;padding:12px 14px}.dres:not(:empty){margin-top:8px}
+:root{--blue:light-dark(#1f5fa8,#7db4f0);--bluebg:light-dark(#eaf2fb,#16222f);--amber:light-dark(#9a5b00,#f0b45a);--amberbg:light-dark(#fdf3e2,#2a2114)}
+.hero2{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin:4px 0 10px}
+.hero2 h1{font-size:clamp(22px,5.4vw,32px);margin:0;line-height:1.15}
+.hero2 p{margin:2px 0 0;font-size:14px}
+.hero2 .rate{grid-column:1/-1;font-size:14px}
+.tzs{position:relative;width:64px;height:64px;border:2px solid var(--red);background:var(--card);display:grid;place-items:center}
+.tzs svg{position:absolute;inset:0;width:100%;height:100%}.tzs .zh{position:relative;font-size:46px;line-height:1}
+.qnav{position:sticky;top:0;z-index:6;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0;margin:0 0 4px;background:var(--bg);border-bottom:1.5px solid var(--line)}
+.qnav button{flex:none;min-height:36px;padding:4px 14px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
+.sec{border-radius:18px;padding:12px 12px 14px;margin:14px 0;border:1.5px solid var(--line);scroll-margin-top:60px;background:var(--card)}
+.sec .sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px}
+.sec h2{margin:0;font-size:19px;display:flex;align-items:center;gap:8px}
+.sec h2::before{content:"";width:6px;height:20px;border-radius:3px;background:var(--acc)}
+.sec .sh span{font-size:13px;color:var(--mut)}
+.s-day{--acc:var(--amber);--accbg:var(--amberbg);background:var(--amberbg);border-color:transparent}
+.s-les{--acc:var(--red);--accbg:var(--redbg)}
+.s-top{--acc:var(--blue);--accbg:var(--bluebg);background:var(--bluebg);border-color:transparent}
+.s-exam{--acc:var(--red);--accbg:var(--redbg);background:var(--redbg);border-color:transparent}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);text-align:left}
+.tile b{font-size:26px;color:var(--acc);line-height:1}.tile span{font-size:14px;font-weight:600}
+.tile:disabled b{color:var(--mut)}
+.hint{font-size:13px;margin:8px 2px 0}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px}
+.li{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);text-align:left;width:100%}
+.li:not(:disabled):hover{border-color:var(--acc)}
+.li .no{flex:none;display:grid;place-items:center;min-width:34px;height:34px;padding:0 4px;border-radius:17px;background:var(--accbg);color:var(--acc);font-weight:700;font-size:14px}
+.li .lt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.li .lt .zh{font-size:19px}.li .lt b{font-size:16px}
+.li .sub{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .sc{flex:none;font-weight:700;color:var(--acc);font-size:15px}.li .sc small{font-weight:400;color:var(--mut)}
+.li .pb{position:absolute;left:0;bottom:0;height:3px;background:var(--acc)}
+.li.off{background:transparent;border-style:dashed;min-height:44px}.li.off .no{background:none;color:var(--mut)}.li.off .zh{font-size:16px;color:var(--mut)}
+.s-exam .li .no{background:var(--red);color:#fff;font-size:12px}
+.foot{font-size:13px;margin-top:18px}
+.btn.home{display:inline-flex;align-items:center;gap:6px;background:var(--red);border-color:var(--red);color:#fff;min-height:40px;padding:6px 14px;border-radius:20px;box-shadow:0 2px 8px rgb(200 55 30/.3)}
+.btn.home svg{width:18px;height:18px;fill:currentColor}
+.top{position:sticky;top:0;z-index:6;background:var(--bg);padding:8px 0;margin-top:-8px}
+#totop{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:8;width:48px;height:48px;border-radius:24px;border:none;background:var(--ink);color:var(--bg);display:grid;place-items:center;box-shadow:0 4px 14px rgb(0 0 0/.25);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+#totop.on{opacity:.92;transform:none;pointer-events:auto}#totop svg{width:24px;height:24px;fill:currentColor}
+@media(max-width:600px){.lgrid{grid-template-columns:1fr}}
+.soon{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:13px;color:var(--mut)}
+.soon>span:first-child{width:100%;font-weight:600}
+.soon .ch{border:1.5px dashed var(--line);border-radius:14px;padding:2px 10px}.soon .ch b{color:var(--mut)}.soon .ch .zh{font-size:14px}
+.warn1{display:flex;align-items:center;gap:6px;font-size:13px;padding:5px 6px 5px 12px;margin-bottom:8px;border-radius:18px;background:var(--redbg);color:var(--ink)}
+.warn1 span{flex:1}.warn1 button{border:none;background:none;font:inherit;font-weight:700;color:var(--red);min-height:30px;padding:0 8px}
+:root{--purple:light-dark(#6b3fa0,#c3a2f0);--purplebg:light-dark(#f2ecfa,#231b2e);--green:light-dark(#2f7a3a,#7fd08a);--greenbg:light-dark(#e8f4ea,#16241a);--teal:light-dark(#0d6e6a,#5fd0c8);--tealbg:light-dark(#e2f3f2,#132624);--orange:light-dark(#b3510a,#ffa060);--orangebg:light-dark(#fdeee2,#2b1d12)}
+.c-phon{--acc:var(--purple);--accbg:var(--purplebg)}.c-vocab{--acc:var(--amber);--accbg:var(--amberbg)}.c-text{--acc:var(--red);--accbg:var(--redbg)}.c-gram{--acc:var(--blue);--accbg:var(--bluebg)}.c-write{--acc:var(--green);--accbg:var(--greenbg)}.c-speak{--acc:var(--teal);--accbg:var(--tealbg)}.c-quiz{--acc:var(--orange);--accbg:var(--orangebg)}
+.tabs button[class*="c-"]{display:inline-flex;align-items:center;gap:6px}
+.tabs button[class*="c-"]::before{content:"";width:8px;height:8px;border-radius:4px;background:var(--acc)}
+.tabs button.on[class*="c-"]{background:var(--accbg);color:var(--acc);border-color:var(--acc)}
+.tabs{border-bottom:none;margin-bottom:0}
+.tabc{border-top:4px solid var(--acc);border-radius:4px 4px 0 0;padding-top:6px}
+.tabc h2{color:var(--acc)}
+.tabc .gp{border-left-color:var(--acc)}
+.tabc .btn.pri{background:var(--acc);border-color:var(--acc)}
+.tabc .ic svg{fill:var(--acc)}
+.tabc .drill button{border-color:var(--accbg);background:var(--accbg)}.tabc .drill .py{color:var(--acc)}
+.tabc .pad{border-color:var(--acc);color:var(--acc)}
+.tabc .chips button.on{border-color:var(--acc);background:var(--accbg)}
+.tabc .line.now{background:var(--accbg)}
+.tabc .card.v{border-left:4px solid var(--accbg)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const BOOK={k:'T1',title:'Luyện nói tiếng Trung cấp tốc · Tập 1',book:'汉语口语速成·入门篇（上）',ch:'好',say:'你好！谢谢！再见！',er:[[1,5],[6,10],[11,15],[1,15]]};
+/* Mục lục giáo trình 汉语口语速成·入门篇（上） */
+const TOC=[[1,'你好','Xin chào'],[2,'你好吗','Bạn có khỏe không'],[3,'你吃什么','Bạn ăn gì'],[4,'多少钱','Bao nhiêu tiền'],[5,'图书馆在哪儿','Thư viện ở đâu'],[6,'我来介绍一下','Để tôi giới thiệu'],[7,'你身体好吗','Sức khỏe bạn thế nào'],[8,'你是哪国人','Bạn là người nước nào'],[9,'你家有几口人','Nhà bạn có mấy người'],[10,'现在几点','Bây giờ mấy giờ'],[11,'办公楼在教学楼北边','Tòa hành chính ở phía bắc giảng đường'],[12,'要红的还是要蓝的','Lấy cái đỏ hay cái xanh'],[13,'您给我参谋参谋','Góp ý giúp tôi với'],[14,'咱们去尝尝，好吗','Mình đi ăn thử nhé'],[15,'去邮局怎么走','Đến bưu điện đi thế nào']];
+
+/* phon: notes [tiêu đề, giải thích], drills [{t, it:[[chữ, pinyin]]}], tones [[4 chữ, [4 pinyin]]], pairs [[[chữ,py],[chữ,py]]] */
+const L=[
+{no:1,zh:'你好',vi:'Xin chào',
+phon:{notes:[
+['Thanh mẫu và vận mẫu','Phần lớn âm tiết tiếng Trung gồm thanh mẫu (phụ âm đầu) và vận mẫu (phần còn lại). Ví dụ: hǎo = h + ao.'],
+['Bốn thanh điệu','Tiếng Phổ thông có 4 thanh cơ bản: thanh 1 (ˉ) cao, bằng; thanh 2 (ˊ) đi lên; thanh 3 (ˇ) xuống rồi lên; thanh 4 (ˋ) đi xuống mạnh. Cùng một âm tiết, khác thanh thì khác nghĩa: mā 妈 – má 麻 – mǎ 马 – mà 骂.'],
+['Vị trí dấu thanh','Dấu đặt trên nguyên âm chính (đọc to, rõ nhất): hǎo, zuò. Dấu trên i thì bỏ dấu chấm: nǐ, jìn. Khi i và u đứng liền nhau, dấu đặt trên nguyên âm sau: liù, guǐ.'],
+['Biến điệu thanh 3','Hai thanh 3 đi liền: thanh 3 đứng trước đọc thành thanh 2 (nǐ hǎo → ní hǎo). Thanh 3 đứng trước thanh 1, 2, 4 và phần lớn thanh nhẹ đọc thành “nửa thanh 3” (chỉ xuống giọng, không lên): nǐmen. Khi viết vẫn ghi thanh 3.'],
+['Biến điệu của 不','不 đứng trước thanh 4 (hoặc thanh nhẹ gốc thanh 4) đọc thành thanh 2: bù kèqi → bú kèqi. Trước thanh 1, 2, 3 vẫn đọc thanh 4: bù tīng, bù xué, bù xiě.'],
+['Thanh nhẹ','Một số âm tiết mất thanh gốc, đọc nhẹ và ngắn, không ghi dấu: xièxie, bú kèqi.']],
+drills:[
+{t:'Bốn thanh điệu: chạm để nghe',it:[['妈','mā'],['麻','má'],['马','mǎ'],['骂','mà'],['八','bā'],['拔','bá'],['把','bǎ'],['爸','bà'],['衣','yī'],['姨','yí'],['椅','yǐ'],['意','yì']]},
+{t:'不 trước thanh 1, 2, 3: đọc bù',it:[['不听','bù tīng'],['不学','bù xué'],['不写','bù xiě'],['不酸','bù suān'],['不甜','bù tián'],['不苦','bù kǔ']]},
+{t:'不 trước thanh 4: đọc bú',it:[['不算','bú suàn'],['不辣','bú là'],['不客气','bú kèqi'],['不累','bú lèi']]},
+{t:'Hai thanh 3 đi liền',it:[['你好','nǐ hǎo → ní hǎo'],['很好','hěn hǎo → hén hǎo'],['可以','kěyǐ → kéyǐ']]}],
+tones:[['妈麻马骂',['mā','má','mǎ','mà']],['八拔把爸',['bā','bá','bǎ','bà']],['衣姨椅意',['yī','yí','yǐ','yì']],['汤糖躺烫',['tāng','táng','tǎng','tàng']],['通同统痛',['tōng','tóng','tǒng','tòng']],['呼湖虎户',['hū','hú','hǔ','hù']]],
+pairs:[]},
+vocab:[['你','nǐ','đại','bạn, anh, chị (ngôi 2 số ít)','你好！'],['好','hǎo','tính','tốt, khỏe, được','你们好！'],['您','nín','đại','ông, bà, thầy, cô (ngôi 2, kính trọng)','老师，您好！'],['你们','nǐmen','đại','các bạn, các anh chị (ngôi 2 số nhiều)','你们好！'],['老师','lǎoshī','danh','thầy giáo, cô giáo','老师好！'],['谢谢','xièxie','động','cảm ơn','谢谢老师！'],['不','bù','phó','không','不客气。'],['客气','kèqi','tính','khách khí, khách sáo','不客气。'],['不客气','bú kèqi','','đừng khách sáo, không có gì','谢谢！——不客气。'],['对不起','duìbuqǐ','','xin lỗi','对不起，老师！'],['没关系','méi guānxi','','không sao, không có gì','对不起！——没关系。'],['再见','zàijiàn','động','tạm biệt','老师，再见！'],['请','qǐng','động','mời, xin mời','请进！'],['进','jìn','động','vào, đi vào','请进。'],['坐','zuò','động','ngồi','请坐。'],['听','tīng','động','nghe','请听。'],['说','shuō','động','nói','请说。'],['读','dú','động','đọc','请读。'],['写','xiě','động','viết','请写。']],
+names:[],
+lines:[['安娜','老师，您好！','Lǎoshī, nín hǎo!','Em chào cô ạ!'],
+['老师','你们好！请进！','Nǐmen hǎo! Qǐng jìn!','Chào các em! Mời các em vào!'],
+['安娜','谢谢老师！','Xièxie lǎoshī!','Em cảm ơn cô!'],
+['老师','不客气。请坐。','Bú kèqi. Qǐng zuò.','Không có gì. Mời các em ngồi.'],
+['大卫','对不起！','Duìbuqǐ!','Xin lỗi! (va vào An-na)'],
+['安娜','没关系。','Méi guānxi.','Không sao.'],
+['老师','请听。请说。','Qǐng tīng. Qǐng shuō.','Mời các em nghe. Mời các em nói.'],
+['老师','请读。请写。','Qǐng dú. Qǐng xiě.','Mời các em đọc. Mời các em viết.'],
+['大卫','老师，再见！','Lǎoshī, zàijiàn!','Em chào cô ạ! (tạm biệt)'],
+['老师','再见！','Zàijiàn!','Tạm biệt!']],
+gram:[{pt:'你好',vi:'Câu chào thông dụng nhất, dùng được ở mọi lúc, mọi nơi, với mọi người. Người được chào cũng đáp lại “你好”. Chào nhiều người: 你们好; chào thầy cô: 老师好.',ex:[['你好！——你好！','Nǐ hǎo! — Nǐ hǎo!','Chào bạn! — Chào bạn!'],['老师好！','Lǎoshī hǎo!','Em chào thầy/cô!']]},
+{pt:'您',vi:'Cách xưng hô kính trọng của 你, dùng với người lớn tuổi, thầy cô, khách. Trong khẩu ngữ thông thường không nói “您们”.',ex:[['老师，您好！','Lǎoshī, nín hǎo!','Em chào thầy/cô ạ!']]},
+{pt:'请 + động từ',vi:'“Mời…, xin…”: lời mời, đề nghị lịch sự.',ex:[['请进！','Qǐng jìn!','Mời vào!'],['请坐！','Qǐng zuò!','Mời ngồi!']]},
+{pt:'Cặp đáp lời',vi:'谢谢 → 不客气；对不起 → 没关系；再见 → 再见. Học thành cặp để phản xạ nhanh.',ex:[['谢谢！——不客气。','Xièxie! — Bú kèqi.','Cảm ơn! — Không có gì.'],['对不起！——没关系。','Duìbuqǐ! — Méi guānxi.','Xin lỗi! — Không sao.']]}],
+chars:[{c:'你',p:'nǐ',n:7,r:'亻 (nhân đứng – người)',s:'Trái – phải: 亻 + 尔',t:'尔 có nét sổ móc ở giữa, hai nét chấm hai bên viết sau cùng.',w:'你、你们、你好'},
+{c:'好',p:'hǎo',n:6,r:'女 (nữ)',s:'Trái – phải: 女 + 子',t:'Khi 女 đứng bên trái, nét ngang cuối đổi thành nét hất để nhường chỗ cho 子.',w:'你好、很好'},
+{c:'谢',p:'xiè',n:12,r:'讠 (ngôn – lời nói)',s:'Trái – giữa – phải: 讠 + 身 + 寸',t:'Ba phần chia đều; 身 ở giữa viết hẹp, nét phẩy cuối không vươn sang phải.',w:'谢谢'},
+{c:'见',p:'jiàn',n:4,r:'见 (kiến – nhìn)',s:'Trên – dưới gắn liền',t:'Nét cuối là nét sổ cong có móc, kéo dài sang phải để chữ vững.',w:'再见'}],
+talk:[['Bạn gõ cửa phòng cô giáo. Chào cô; cô mời bạn vào và ngồi.','老师，您好！——你好！请进，请坐。'],['Bạn vô ý va vào bạn cùng lớp.','对不起！——没关系。'],['Bạn cùng lớp nhặt giúp bạn quyển sách.','谢谢！——不客气。'],['Hết giờ học, chào cô giáo ra về.','老师，再见！——再见！']],
+qs:[{t:'mc',q:'A：谢谢！　B：______',o:['不客气。','没关系。','再见。','你好。'],k:0,e:'Đáp lời cảm ơn: 不客气。'},
+{t:'mc',q:'A：对不起！　B：______',o:['没关系。','不客气。','谢谢。','请进。'],k:0,e:'Đáp lời xin lỗi: 没关系。'},
+{t:'mc',q:'Gặp thầy giáo, em chào thế nào cho lễ phép nhất?',o:['老师，您好！','老师，你们好！','您们好，老师！','老师，再见！'],k:0,e:'Dùng 您 để tỏ sự kính trọng: 老师，您好！'},
+{t:'mc',q:'Cô giáo chào cả lớp. Cô nói:',o:['你们好！','您好！','你好们！','老师好！'],k:0,e:'Chào nhiều người: 你们好！ (老师好 là câu sinh viên chào cô).'},
+{t:'mc',a:'请坐。',q:'Nghe và chọn nghĩa đúng.',o:['Mời ngồi','Mời vào','Mời nghe','Mời viết'],k:0,e:'请坐 qǐng zuò: mời ngồi.'},
+{t:'mc',a:'没关系。',q:'Nghe và chọn câu đúng.',o:['没关系。','对不起。','不客气。','再见。'],k:0,e:'没关系 méi guānxi: không sao.'},
+{t:'mc',q:'Phiên âm đúng của 谢谢 là:',o:['xièxie','xièxiè','xiéxie','shièxie'],k:0,e:'Âm tiết thứ hai đọc thanh nhẹ, không ghi dấu: xièxie.'},
+{t:'mc',q:'你好 khi nói thực tế đọc là:',o:['ní hǎo','nǐ hǎo (giữ nguyên hai thanh 3)','nǐ háo','ní háo'],k:0,e:'Hai thanh 3 đi liền, thanh 3 đứng trước đọc thành thanh 2: ní hǎo. (Khi viết vẫn ghi nǐ hǎo.)'},
+{t:'mc',q:'Trong 不客气, chữ 不 đọc thanh mấy?',o:['Thanh 2 (bú)','Thanh 4 (bù)','Thanh 1 (bū)','Thanh nhẹ (bu)'],k:0,e:'客 kè là thanh 4, nên 不 đọc thành bú.'},
+{t:'mc',q:'不听 đọc là:',o:['bù tīng','bú tīng','bǔ tīng','bu tīng'],k:0,e:'听 thanh 1, 不 giữ nguyên thanh 4: bù tīng.'},
+{t:'mc',q:'Động từ nào có nghĩa “viết”?',o:['写','读','说','听'],k:0,e:'写 xiě: viết; 读 dú: đọc; 说 shuō: nói; 听 tīng: nghe.'},
+{t:'mc',q:'Âm tiết liu mang thanh 4 viết đúng là:',o:['liù','lìu','lìù','líu'],k:0,e:'i và u đi liền, dấu đặt trên nguyên âm sau: liù.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['老师','，','您','好','！'],e:'老师，您好！'},
+{t:'tf',q:'“您” là cách xưng hô kính trọng của “你”.',k:true,e:'Đúng: 您 dùng với người trên, thầy cô, khách.'},
+{t:'tf',q:'“你好” chỉ dùng để chào buổi sáng.',k:false,e:'Sai: 你好 dùng được mọi lúc, mọi nơi.'}]},
+
+{no:2,zh:'你好吗',vi:'Bạn có khỏe không',
+phon:{notes:[
+['Thanh mẫu b p m f d t n l','b – p, d – t là các cặp không bật hơi / bật hơi: khi đọc p, t luồng hơi ra mạnh. Đặt tờ giấy trước miệng để tự kiểm tra: đọc p, t thì tờ giấy rung mạnh.'],
+['Vận mẫu đơn a o e i u ü er','ü đọc như “uy” tròn môi (giữ môi tròn suốt âm). Sau n, l vẫn viết hai chấm: nǚ, lǜ.'],
+['Dấu cách âm (’)','Âm tiết bắt đầu bằng a, o, e đứng sau âm tiết khác thì dùng dấu cách âm để khỏi nhầm ranh giới: Tiān’ānmén (天安门).'],
+['Vận mẫu cuốn lưỡi (儿化)','er thường kết hợp với vận mẫu khác, khi viết chỉ thêm -r vào sau: wánr (玩儿), huār (花儿), yìdiǎnr (一点儿).']],
+drills:[
+{t:'Phân biệt thanh mẫu: chạm để nghe',it:[['八','bā'],['趴','pā'],['爸','bà'],['怕','pà'],['读','dú'],['图','tú'],['弟','dì'],['替','tì'],['你','nǐ'],['里','lǐ'],['女','nǚ'],['旅','lǚ']]},
+{t:'Thanh 1 + thanh 1, 2, 3, 4 và thanh nhẹ',it:[['飞机','fēijī'],['今天','jīntiān'],['欢迎','huānyíng'],['中国','Zhōngguó'],['钢笔','gāngbǐ'],['开始','kāishǐ'],['高兴','gāoxìng'],['商店','shāngdiàn'],['妈妈','māma'],['哥哥','gēge']]},
+{t:'Vận mẫu cuốn lưỡi 儿化',it:[['玩儿','wánr'],['花儿','huār'],['一点儿','yìdiǎnr'],['那儿','nàr']]}],
+tones:[['妈麻马骂',['mā','má','mǎ','mà']],['通同统痛',['tōng','tóng','tǒng','tòng']],['八拔把爸',['bā','bá','bǎ','bà']]],
+pairs:[[['八','bā'],['趴','pā']],[['读','dú'],['图','tú']],[['你','nǐ'],['里','lǐ']],[['爸','bà'],['怕','pà']],[['弟','dì'],['替','tì']],[['女','nǚ'],['旅','lǚ']],[['那','nà'],['辣','là']]]},
+vocab:[['吗','ma','trợ','…không? (cuối câu hỏi)','你忙吗？'],['我','wǒ','đại','tôi (ngôi 1 số ít)','我很好。'],['很','hěn','phó','rất','我很累。'],['呢','ne','trợ','…thì sao? (hỏi tiếp chủ đề)','我很好，你呢？'],['也','yě','phó','cũng','我也很好。'],['爸爸','bàba','danh','bố, ba','爸爸很忙。'],['妈妈','māma','danh','mẹ, má','妈妈好吗？'],['都','dōu','phó','đều, cả','他们都很好。'],['他们','tāmen','đại','họ, chúng nó','他们也很忙。'],['哥哥','gēge','danh','anh trai','哥哥很渴。'],['他','tā','đại','anh ấy, ông ấy (nam)','他很累。'],['姐姐','jiějie','danh','chị gái','姐姐不忙。'],['她','tā','đại','chị ấy, cô ấy (nữ)','她很饿。'],['爱人','àiren','danh','vợ hoặc chồng','你爱人好吗？'],['弟弟','dìdi','danh','em trai','弟弟很饿。'],['妹妹','mèimei','danh','em gái','妹妹不累。'],['忙','máng','tính','bận','你忙吗？'],['累','lèi','tính','mệt','你累吗？'],['饿','è','tính','đói','我很饿。'],['渴','kě','tính','khát','你渴吗？']],
+names:[],
+lines:[['安娜','老师，您好吗？','Lǎoshī, nín hǎo ma?','Thầy có khỏe không ạ?'],
+['老师','我很好，谢谢。你呢？','Wǒ hěn hǎo, xièxie. Nǐ ne?','Thầy khỏe, cảm ơn em. Còn em?'],
+['安娜','我也很好。','Wǒ yě hěn hǎo.','Em cũng khỏe ạ.'],
+['老师','你爸爸、妈妈都好吗？','Nǐ bàba, māma dōu hǎo ma?','Bố mẹ em đều khỏe cả chứ?'],
+['安娜','他们都很好。','Tāmen dōu hěn hǎo.','Bố mẹ em đều khỏe ạ.'],
+['老师','你忙吗？','Nǐ máng ma?','Em có bận không?'],
+['安娜','我很忙，也很累。您呢？','Wǒ hěn máng, yě hěn lèi. Nín ne?','Em bận lắm, cũng mệt nữa. Còn thầy ạ?'],
+['老师','我不忙。你饿吗？','Wǒ bù máng. Nǐ è ma?','Thầy không bận. Em có đói không?'],
+['安娜','我不饿，我很渴。','Wǒ bú è, wǒ hěn kě.','Em không đói, em khát lắm.'],
+['老师','我也很渴。','Wǒ yě hěn kě.','Thầy cũng khát.']],
+gram:[{pt:'你好吗？',vi:'Câu hỏi thăm dùng giữa những người đã quen biết. Thường đáp: 我很好. Khác với 你好 (câu chào, dùng cả với người lạ).',ex:[['你好吗？——我很好。','Nǐ hǎo ma? — Wǒ hěn hǎo.','Bạn khỏe không? — Tôi khỏe.']]},
+{pt:'Câu hỏi với 吗',vi:'Thêm 吗 vào cuối câu trần thuật để thành câu hỏi có/không.',ex:[['你忙。→ 你忙吗？','Nǐ máng. → Nǐ máng ma?','Bạn bận. → Bạn có bận không?']]},
+{pt:'……呢？',vi:'Hỏi tiếp theo chủ đề vừa nói, nghĩa “còn… thì sao?”. Nội dung câu hỏi dựa vào câu đứng trước.',ex:[['我很忙，你呢？','Wǒ hěn máng, nǐ ne?','Tôi bận lắm, còn bạn?']]},
+{pt:'Câu vị ngữ tính từ',vi:'Tính từ làm vị ngữ trực tiếp, không dùng 是. Câu khẳng định thường có 很 (nghĩa “rất” đã nhạt); câu phủ định dùng 不 và bỏ 很.',ex:[['我很累。','Wǒ hěn lèi.','Tôi mệt.'],['我不累。','Wǒ bú lèi.','Tôi không mệt.']]},
+{pt:'Vị trí của 也 và 都',vi:'也, 都 chỉ đứng sau chủ ngữ, trước động từ hoặc tính từ. Khi cùng bổ nghĩa cho một vị ngữ, 也 đứng trước 都.',ex:[['他们也都很好。','Tāmen yě dōu hěn hǎo.','Họ cũng đều khỏe.']]}],
+chars:[{c:'吗',p:'ma',n:6,r:'口 (khẩu – miệng)',s:'Trái – phải: 口 + 马',t:'口 bên trái viết nhỏ và đặt hơi cao; 马 viết 3 nét.',w:'好吗、忙吗'},
+{c:'我',p:'wǒ',n:7,r:'戈 (qua)',s:'Chữ độc thể',t:'Thứ tự: phẩy, ngang, sổ móc, hất, xiên móc, phẩy, chấm. Chấm cuối nằm ở góc trên bên phải.',w:'我很好'},
+{c:'很',p:'hěn',n:9,r:'彳 (xích – bước chân trái)',s:'Trái – phải: 彳 + 艮',t:'彳 viết hai nét phẩy rồi nét sổ; 艮 bên phải không có móc ở nét cuối, kết thúc bằng nét mác.',w:'很好、很忙'},
+{c:'忙',p:'máng',n:6,r:'忄 (tâm đứng – lòng)',s:'Trái – phải: 忄 + 亡',t:'忄: chấm trái, chấm phải, rồi nét sổ dài. Chữ có bộ 忄 thường liên quan đến tâm trạng.',w:'很忙、不忙'}],
+talk:[['Gặp lại cô giáo cũ, hỏi thăm sức khỏe của cô.','老师，您好吗？——我很好，你呢？——我也很好。'],['Hỏi thăm bố mẹ của bạn mình.','你爸爸妈妈好吗？——他们都很好。'],['Bạn vừa chạy bộ về: mệt và khát, không đói.','你累吗？——我很累，也很渴。我不饿。'],['Kể nhanh tình hình gia đình: anh trai bận, em gái mệt.','我哥哥很忙，我妹妹很累。']],
+qs:[{t:'mc',q:'A：你好吗？　B：______',o:['我很好。','你好。','不客气。','没关系。'],k:0,e:'你好吗 là câu hỏi thăm, đáp: 我很好。'},
+{t:'mc',q:'A：我很忙，你呢？ — “你呢？” ở đây có nghĩa là:',o:['Còn bạn có bận không?','Bạn ở đâu?','Bạn là ai?','Bạn có đói không?'],k:0,e:'呢 hỏi tiếp chủ đề câu trước (忙).'},
+{t:'mc',q:'Chọn câu đúng:',o:['他们也都很好。','他们都也很好。','也他们都很好。','他们很也都好。'],k:0,e:'也 đứng trước 都, cả hai đứng sau chủ ngữ, trước tính từ.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我','也','很','忙'],e:'我也很忙。'},
+{t:'order',q:'Sắp xếp thành câu hỏi đúng.',w:['你','哥哥','忙','吗'],e:'你哥哥忙吗？'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['他们','也','都','很','累'],e:'他们也都很累。'},
+{t:'mc',q:'Câu phủ định của 我很饿 là:',o:['我不饿。','我饿不。','我没饿很。','不我饿。'],k:0,e:'Phủ định tính từ: 不 + tính từ, bỏ 很: 我不饿 (wǒ bú è).'},
+{t:'mc',q:'爱人 có nghĩa là:',o:['vợ hoặc chồng','người yêu','bạn thân','em gái'],k:0,e:'Lưu ý: 爱人 trong tiếng Trung là vợ/chồng, không phải “người yêu”.'},
+{t:'mc',a:'他们也都很好。',q:'Nghe và chọn câu đúng.',o:['他们也都很好。','他们都很好。','他们也很好。','他们也都很忙。'],k:0,e:'他们也都很好 — họ cũng đều khỏe.'},
+{t:'mc',a:'我不饿，我很渴。',q:'Nghe rồi trả lời: Người nói thế nào?',o:['Không đói, khát','Đói, không khát','Không mệt, đói','Bận và khát'],k:0,e:'我不饿 (không đói)，我很渴 (khát lắm).'},
+{t:'mc',q:'“Chị ấy rất bận” viết là:',o:['她很忙。','他很忙。','她很累。','她不忙。'],k:0,e:'她 dùng cho nữ; 忙 là bận.'},
+{t:'mc',q:'花儿 viết phiên âm là:',o:['huār','huā’ér','huāer','huā-r'],k:0,e:'儿化: chỉ thêm -r vào sau vận mẫu: huār.'},
+{t:'mc',q:'Phiên âm đúng của 天安门 là:',o:['Tiān’ānmén','Tiānānmén','Tiān-ān-mén','Tiānan’mén'],k:0,e:'ān bắt đầu bằng a, đứng sau âm tiết khác nên dùng dấu cách âm.'},
+{t:'mc',q:'Cặp thanh mẫu nào là “không bật hơi – bật hơi”?',o:['b – p','m – f','n – l','b – m'],k:0,e:'b không bật hơi, p bật hơi (tương tự d – t).'},
+{t:'tf',q:'Khi “也” và “都” cùng đứng trước tính từ thì “也” đứng trước “都”.',k:true,e:'Đúng: 他们也都很好。'},
+{t:'tf',q:'“你好吗？” thường dùng để chào người lần đầu gặp.',k:false,e:'Sai: lần đầu gặp nói 你好; 你好吗 dùng với người đã quen.'}]},
+
+{no:3,zh:'你吃什么',vi:'Bạn ăn gì',
+phon:{notes:[
+['Thanh mẫu g k h','g – k là cặp không bật hơi / bật hơi (như b – p, d – t). h đọc nhẹ từ cuống họng, gần “h” tiếng Việt nhưng có ma sát hơn.'],
+['Vận mẫu ai ei ao ou','Vận mẫu kép: đọc lướt từ nguyên âm đầu sang nguyên âm sau, nguyên âm đầu rõ hơn: hǎo (h + ao), hòu (h + ou). ei đọc gần “ây”, ou gần “âu”.'],
+['Vận mẫu mũi -n và -ng','an, en kết thúc bằng -n (đầu lưỡi chạm lợi trên); ang, eng, ong kết thúc bằng -ng (cuống lưỡi chạm ngạc mềm). Phân biệt: fàn 饭 – fàng 放, mén 门 – méng 盟.'],
+['Thanh 2 + các thanh','Thanh 2 phải lên giọng rõ, rồi mới chuyển sang âm tiết sau. Khi đọc thanh 2 + thanh nhẹ, âm tiết nhẹ hơi cao: shénme 什么.']],
+drills:[
+{t:'Thanh 2 + thanh 1, 2, 3, 4 và thanh nhẹ',it:[['明天','míngtiān'],['时间','shíjiān'],['银行','yínháng'],['学习','xuéxí'],['啤酒','píjiǔ'],['牛奶','niúnǎi'],['学校','xuéxiào'],['杂志','zázhì'],['什么','shénme'],['爷爷','yéye']]},
+{t:'Phân biệt -n và -ng',it:[['饭','fàn'],['放','fàng'],['门','mén'],['盟','méng'],['班','bān'],['帮','bāng'],['分','fēn'],['风','fēng']]},
+{t:'Phân biệt g – k – h',it:[['哥','gē'],['科','kē'],['喝','hē'],['古','gǔ'],['苦','kǔ'],['虎','hǔ']]}],
+tones:[['方房访放',['fāng','fáng','fǎng','fàng']],['包薄宝报',['bāo','báo','bǎo','bào']],['灰回毁会',['huī','huí','huǐ','huì']],['汤糖躺烫',['tāng','táng','tǎng','tàng']]],
+pairs:[[['哥','gē'],['科','kē']],[['古','gǔ'],['苦','kǔ']],[['关','guān'],['宽','kuān']],[['饭','fàn'],['放','fàng']],[['门','mén'],['盟','méng']],[['班','bān'],['帮','bāng']],[['分','fēn'],['风','fēng']],[['盆','pén'],['朋','péng']]]},
+vocab:[['吃','chī','động','ăn','我吃米饭。'],['什么','shénme','đại','gì, cái gì','你吃什么？'],['饺子','jiǎozi','danh','bánh chẻo, sủi cảo','我吃饺子。'],['米饭','mǐfàn','danh','cơm','你吃米饭吗？'],['面条','miàntiáo','danh','mì sợi','我不吃面条。'],['面包','miànbāo','danh','bánh mì','我吃面包。'],['包子','bāozi','danh','bánh bao','他吃包子。'],['喝','hē','động','uống','你喝什么？'],['啤酒','píjiǔ','danh','bia','我不喝啤酒。'],['茶','chá','danh','trà','老师喝茶。'],['咖啡','kāfēi','danh','cà phê','我喝咖啡。'],['矿泉水','kuàngquánshuǐ','danh','nước khoáng','我喝矿泉水。'],['牛奶','niúnǎi','danh','sữa bò','妹妹喝牛奶。'],['买','mǎi','động','mua','你买什么？'],['词典','cídiǎn','danh','từ điển','我买词典。'],['本子','běnzi','danh','quyển vở, sổ','我买本子。'],['书','shū','danh','sách','他买书。'],['笔','bǐ','danh','bút','我买笔。'],['书包','shūbāo','danh','cặp sách','你买书包吗？']],
+names:[['可口可乐','Kěkǒukělè','Coca-Cola']],
+lines:[['大卫','安娜，你吃什么？','Ānnà, nǐ chī shénme?','An-na, bạn ăn gì?'],
+['安娜','我吃饺子。你呢？','Wǒ chī jiǎozi. Nǐ ne?','Mình ăn bánh chẻo. Còn bạn?'],
+['大卫','我不吃饺子，我吃面条。','Wǒ bù chī jiǎozi, wǒ chī miàntiáo.','Mình không ăn bánh chẻo, mình ăn mì.'],
+['安娜','你喝什么？','Nǐ hē shénme?','Bạn uống gì?'],
+['大卫','我喝啤酒。你也喝啤酒吗？','Wǒ hē píjiǔ. Nǐ yě hē píjiǔ ma?','Mình uống bia. Bạn cũng uống bia à?'],
+['安娜','我不喝啤酒，我喝茶。','Wǒ bù hē píjiǔ, wǒ hē chá.','Mình không uống bia, mình uống trà.'],
+['大卫','你买什么？','Nǐ mǎi shénme?','Bạn mua gì thế?'],
+['安娜','我买词典。你呢？','Wǒ mǎi cídiǎn. Nǐ ne?','Mình mua từ điển. Còn bạn?'],
+['大卫','我买本子，也买笔。','Wǒ mǎi běnzi, yě mǎi bǐ.','Mình mua vở, mua cả bút nữa.']],
+gram:[{pt:'Câu hỏi với 什么',vi:'什么 (gì, cái gì) đứng đúng vị trí của thông tin cần hỏi; trật tự câu không đổi. Trả lời: thay 什么 bằng thông tin đó. Câu đã có 什么 thì không thêm 吗.',ex:[['你吃什么？——我吃面条。','Nǐ chī shénme? — Wǒ chī miàntiáo.','Bạn ăn gì? — Tôi ăn mì.'],['你买什么？——我买笔。','Nǐ mǎi shénme? — Wǒ mǎi bǐ.','Bạn mua gì? — Tôi mua bút.']]},
+{pt:'Chủ ngữ + Động từ + Tân ngữ',vi:'Trật tự cơ bản giống tiếng Việt. Phủ định: 不 đặt trước động từ.',ex:[['我喝茶。','Wǒ hē chá.','Tôi uống trà.'],['他不吃包子。','Tā bù chī bāozi.','Anh ấy không ăn bánh bao.']]},
+{pt:'吃 và 喝',vi:'吃 dùng với đồ ăn (米饭, 面条, 饺子…), 喝 dùng với đồ uống (茶, 咖啡, 牛奶…). Không nói “吃茶”.',ex:[['我吃包子，喝牛奶。','Wǒ chī bāozi, hē niúnǎi.','Tôi ăn bánh bao, uống sữa.']]}],
+chars:[{c:'吃',p:'chī',n:6,r:'口 (khẩu – miệng)',s:'Trái – phải: 口 + 乞',t:'乞 gồm phẩy, ngang, rồi nét ngang gập cong có móc kéo dài; 口 bên trái viết nhỏ.',w:'吃饭、吃饺子'},
+{c:'喝',p:'hē',n:12,r:'口 (khẩu – miệng)',s:'Trái – phải: 口 + 曷',t:'曷: 日 ở trên, dưới là 勹 bao lấy 人 và nét gập cuối; viết gọn để chữ không bị dài.',w:'喝茶、喝咖啡'},
+{c:'买',p:'mǎi',n:6,r:'乛 (thuộc bộ 乙)',s:'Trên – dưới: 乛 + hai chấm + 头',t:'Nét đầu là ngang gập có móc; hai chấm ở giữa; phần dưới viết như 头 (ngang, phẩy, chấm).',w:'买书、买笔'},
+{c:'书',p:'shū',n:4,r:'乛 (thuộc bộ 乙)',s:'Chữ độc thể',t:'Thứ tự: ngang gập, ngang gập móc, sổ, chấm. Nét chấm viết cuối cùng ở góc trên bên phải.',w:'书、书包、词典'}],
+talk:[['Ở quán ăn, bạn bè hỏi bạn ăn gì. Bạn muốn ăn bánh chẻo.','你吃什么？——我吃饺子。'],['Bạn hỏi bạn mình uống gì; bạn mình muốn uống cà phê.','你喝什么？——我喝咖啡。'],['Ở hiệu sách, hỏi bạn mua gì; bạn mua từ điển.','你买什么？——我买词典。'],['Nói bạn không uống bia, bạn uống nước khoáng.','我不喝啤酒，我喝矿泉水。']],
+qs:[{t:'mc',q:'A：你吃什么？　B：______',o:['我吃米饭。','我喝茶。','我买书。','我很好。'],k:0,e:'Hỏi ăn gì, trả lời bằng món ăn: 我吃米饭。'},
+{t:'mc',q:'Từ nào đi được với 喝?',o:['咖啡','面包','包子','饺子'],k:0,e:'喝 + đồ uống: 喝咖啡. Các từ còn lại là đồ ăn, dùng 吃.'},
+{t:'mc',q:'Chọn câu đúng:',o:['你喝什么？','你什么喝？','什么你喝？','你喝吗什么？'],k:0,e:'什么 đứng ở vị trí tân ngữ, sau động từ.'},
+{t:'mc',q:'Câu nào SAI?',o:['你吃什么吗？','你吃什么？','你吃饺子吗？','你吃面条吗？'],k:0,e:'Câu có 什么 đã là câu hỏi, không thêm 吗.'},
+{t:'order',q:'Sắp xếp thành câu hỏi đúng.',w:['你','买','什么'],e:'你买什么？'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我','不','喝','啤酒'],e:'我不喝啤酒。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我','也','吃','饺子'],e:'我也吃饺子。 也 đứng trước động từ.'},
+{t:'mc',a:'我喝矿泉水。',q:'Nghe và chọn: Người nói uống gì?',o:['nước khoáng','sữa bò','cà phê','bia'],k:0,e:'矿泉水 kuàngquánshuǐ: nước khoáng.'},
+{t:'mc',a:'我买本子，也买笔。',q:'Nghe và chọn câu đúng.',o:['我买本子，也买笔。','我买本子，也买书。','我买词典，也买笔。','我买书包，也买笔。'],k:0,e:'本子 (vở) và 笔 (bút).'},
+{t:'mc',q:'书包 nghĩa là:',o:['cặp sách','hiệu sách','sách','quyển vở'],k:0,e:'书包 shūbāo: cặp sách; 书 shū: sách; 本子 běnzi: vở.'},
+{t:'mc',q:'Phiên âm đúng của 矿泉水:',o:['kuàngquánshuǐ','kuāngquánshuǐ','kuàngqiánshuǐ','guàngquánshuǐ'],k:0,e:'矿 kuàng (thanh 4, k bật hơi) + 泉 quán + 水 shuǐ.'},
+{t:'mc',q:'Trong ba thanh mẫu g, k, h, thanh mẫu nào bật hơi?',o:['k','g','h','Cả ba'],k:0,e:'g – k là cặp không bật hơi / bật hơi; k bật hơi.'},
+{t:'mc',q:'“Bánh mì” tiếng Trung là:',o:['面包','包子','面条','米饭'],k:0,e:'面包 miànbāo: bánh mì; 包子: bánh bao; 面条: mì sợi; 米饭: cơm.'},
+{t:'mc',q:'Âm tiết nào có vận mẫu mũi sau -ng?',o:['máng','mán','mén','fēn'],k:0,e:'máng kết thúc bằng -ng; ba âm tiết còn lại kết thúc bằng -n.'},
+{t:'tf',q:'“什么” đặt ở đúng chỗ của thông tin cần hỏi, trật tự câu không thay đổi.',k:true,e:'Đúng: 我吃饺子。→ 你吃什么？'},
+{t:'tf',q:'Câu “我吃茶。” là câu đúng.',k:false,e:'Sai: trà là đồ uống, nói 我喝茶。'}]},
+
+{no:4,zh:'多少钱',vi:'Bao nhiêu tiền',
+phon:{notes:[
+['Thanh mẫu j q x','j – q là cặp không bật hơi / bật hơi. Mặt lưỡi áp vào ngạc cứng, môi dẹt. j, q, x chỉ ghép với i, ü và vận mẫu bắt đầu bằng i, ü.'],
+['ü → yu; i → y','ü tự đứng thành âm tiết hoặc đứng đầu âm tiết: thêm y, bỏ hai chấm: ü → yu, üe → yue, üan → yuan, ün → yun. i tự thành âm tiết: thêm y (i → yi, in → yin, ing → ying); i đứng đầu âm tiết: đổi thành y (ia → ya, ian → yan).'],
+['iou → iu','iou ghép với thanh mẫu thì bỏ o, viết -iu, dấu thanh đặt trên u: jiǔ 九, liù 六. Tự đứng thành âm tiết viết you: yǒu 有.'],
+['j, q, x + ü','Sau j, q, x, ü bỏ hai chấm: jù 句, qù 去, xué 学. (Sau n, l vẫn giữ: nǚ, lǜ.)'],
+['Thanh 3 + các thanh','Thanh 3 + thanh 1, 2, 4, nhẹ: đọc nửa thanh 3 (Běijīng). Thanh 3 + thanh 3: thanh đầu thành thanh 2 (yǔfǎ → yúfǎ).']],
+drills:[
+{t:'Thanh 3 + thanh 1, 2, 4, nhẹ (nửa thanh 3)',it:[['北京','Běijīng'],['老师','lǎoshī'],['旅行','lǚxíng'],['小学','xiǎoxué'],['好看','hǎokàn'],['可是','kěshì'],['喜欢','xǐhuan'],['本子','běnzi']]},
+{t:'Thanh 3 + thanh 3 → thanh 2 + thanh 3',it:[['你好','nǐ hǎo'],['水果','shuǐguǒ'],['可以','kěyǐ'],['很好','hěn hǎo']]},
+{t:'Phân biệt in – ing',it:[['心','xīn'],['星','xīng'],['进','jìn'],['静','jìng'],['金','jīn'],['京','jīng']]}],
+tones:[['七骑起气',['qī','qí','qǐ','qì']],['鸡急几记',['jī','jí','jǐ','jì']],['西习洗细',['xī','xí','xǐ','xì']],['优油有又',['yōu','yóu','yǒu','yòu']]],
+pairs:[[['鸡','jī'],['七','qī']],[['七','qī'],['西','xī']],[['姐','jiě'],['写','xiě']],[['进','jìn'],['信','xìn']],[['句','jù'],['去','qù']],[['鱼','yú'],['姨','yí']],[['心','xīn'],['星','xīng']],[['金','jīn'],['京','jīng']]]},
+vocab:[['要','yào','trợ động/động','muốn, cần, phải','我要换钱。'],['换','huàn','động','đổi','你换钱吗？'],['钱','qián','danh','tiền','多少钱？'],['多少','duōshao','đại','bao nhiêu','换多少？'],['一','yī','số','một','一本书'],['百','bǎi','số','trăm','一百美元'],['美元','měiyuán','danh','đô la Mỹ','我换一百美元。'],['二','èr','số','hai','二十二'],['三','sān','số','ba','三本书'],['四','sì','số','bốn','四瓶啤酒'],['五','wǔ','số','năm','五块钱'],['两','liǎng','số','hai (trước lượng từ)','两杯茶'],['杯','bēi','lượng/danh','cốc, tách, ly','一杯咖啡'],['块','kuài','lượng','đồng (tiền, khẩu ngữ; văn viết: 元 yuán)','两块钱'],['个','gè','lượng','cái, chiếc (lượng từ phổ biến nhất)','一个面包'],['六','liù','số','sáu','六毛'],['毛','máo','lượng','hào = 1/10 đồng (văn viết: 角 jiǎo)','八毛钱'],['瓶','píng','lượng/danh','chai, bình, lọ','一瓶牛奶'],['七','qī','số','bảy','七块'],['八','bā','số','tám','八本书'],['本','běn','lượng','quyển, cuốn (sách, vở)','一本词典'],['九','jiǔ','số','chín','九块九'],['十','shí','số','mười','十块钱'],['分','fēn','lượng','xu = 1/10 hào','五分钱']],
+names:[],
+lines:[['大卫','我要换钱。','Wǒ yào huàn qián.','Tôi muốn đổi tiền.'],
+['营业员','换多少？','Huàn duōshao?','Đổi bao nhiêu ạ?'],
+['大卫','换一百美元。','Huàn yìbǎi měiyuán.','Đổi một trăm đô la Mỹ.'],
+['安娜','一瓶矿泉水多少钱？','Yì píng kuàngquánshuǐ duōshao qián?','Một chai nước khoáng bao nhiêu tiền?'],
+['营业员','两块。','Liǎng kuài.','Hai tệ.'],
+['安娜','我要两瓶矿泉水，一个面包。多少钱？','Wǒ yào liǎng píng kuàngquánshuǐ, yí ge miànbāo. Duōshao qián?','Tôi lấy hai chai nước khoáng, một cái bánh mì. Bao nhiêu tiền?'],
+['营业员','七块五。','Qī kuài wǔ.','Bảy tệ rưỡi (7,5 tệ).'],
+['安娜','一本词典多少钱？','Yì běn cídiǎn duōshao qián?','Một quyển từ điển bao nhiêu tiền?'],
+['营业员','九十八块。','Jiǔshíbā kuài.','Chín mươi tám tệ.'],
+['安娜','我要一本。谢谢！','Wǒ yào yì běn. Xièxie!','Tôi lấy một quyển. Cảm ơn!']],
+gram:[{pt:'二 và 两',vi:'Cả hai đều là “hai”. Trước lượng từ (hoặc trước danh từ không cần lượng từ) thường dùng 两, không dùng 二. Khi đếm số, trong số 12, 20, 22… dùng 二.',ex:[['两杯咖啡','liǎng bēi kāfēi','hai cốc cà phê'],['二十二','èrshí’èr','hai mươi hai']]},
+{pt:'Số đếm 1–99',vi:'十一 (11) = 10 + 1; 二十 (20) = 2 × 10; 九十九 (99) = 9 × 10 + 9. 一百 = 100.',ex:[['十五','shíwǔ','15'],['四十八','sìshíbā','48'],['一百','yìbǎi','100']]},
+{pt:'Cách nói tiền',vi:'Khẩu ngữ: 块 – 毛 – 分; văn viết (giá niêm yết): 元 – 角 – 分. 1 块 = 10 毛, 1 毛 = 10 分. Đơn vị cuối cùng thường được bỏ: 七块五 = 7,5 tệ. Sau số tiền có thể thêm 钱: 两块钱.',ex:[['七块五','qī kuài wǔ','7,5 tệ'],['八毛钱','bā máo qián','0,8 tệ']]},
+{pt:'Số từ + lượng từ + danh từ',vi:'Giữa số từ và danh từ phải có lượng từ: 一本书, 两瓶啤酒, 三杯茶. 个 là lượng từ dùng rộng nhất (一个面包).',ex:[['我要两瓶啤酒。','Wǒ yào liǎng píng píjiǔ.','Tôi lấy hai chai bia.']]},
+{pt:'……多少钱？',vi:'Hỏi giá: (số + lượng từ +) danh từ + 多少钱？',ex:[['一本词典多少钱？','Yì běn cídiǎn duōshao qián?','Một quyển từ điển bao nhiêu tiền?']]}],
+chars:[{c:'钱',p:'qián',n:10,r:'钅 (kim – kim loại)',s:'Trái – phải: 钅 + 戋',t:'钅 viết 5 nét: phẩy, ngang, ngang, ngang, sổ hất. 戋 có hai nét ngang, nét xiên móc dài rồi phẩy và chấm.',w:'钱、多少钱'},
+{c:'多',p:'duō',n:6,r:'夕 (tịch – buổi tối)',s:'Trên – dưới: 夕 + 夕',t:'Hai chữ 夕 xếp lệch: chữ dưới to hơn và lùi sang trái một chút.',w:'多少'},
+{c:'少',p:'shǎo',n:4,r:'小 (tiểu – nhỏ)',s:'Chữ độc thể',t:'Viết 小 trước (sổ móc, chấm trái, chấm phải), nét phẩy dài cuối cùng đi từ phải sang trái.',w:'多少'},
+{c:'块',p:'kuài',n:7,r:'土 (thổ – đất)',s:'Trái – phải: 土 + 夬',t:'土 bên trái: nét ngang cuối thành nét hất. 夬 có nét phẩy và nét mác cuối cùng.',w:'两块、一块钱'}],
+talk:[['Ra quầy đổi tiền: bạn muốn đổi 100 đô la Mỹ.','我要换钱。——换多少？——换一百美元。'],['Hỏi giá một chai nước khoáng.','一瓶矿泉水多少钱？——两块。'],['Bạn mua 2 cốc cà phê, hỏi tổng bao nhiêu tiền.','两杯咖啡多少钱？'],['Nói giá: một quyển từ điển 45,5 tệ.','一本词典四十五块五。']],
+qs:[{t:'mc',q:'“Hai quyển vở” nói là:',o:['两本本子','二本本子','两本子','二个本子'],k:0,e:'Trước lượng từ dùng 两; không bỏ lượng từ: 两本本子.'},
+{t:'mc',q:'一瓶矿泉水多少钱？——______',o:['两块。','两个。','二瓶。','两瓶。'],k:0,e:'Hỏi giá thì trả lời bằng số tiền: 两块。'},
+{t:'mc',q:'¥7,50 nói theo khẩu ngữ là:',o:['七块五','七块五分','七毛五','七十五块'],k:0,e:'7 块 5 毛; đơn vị cuối (毛) có thể bỏ: 七块五.'},
+{t:'mc',q:'¥0,80 nói là:',o:['八毛','八分','八块','八十块'],k:0,e:'0,8 tệ = 8 毛.'},
+{t:'mc',q:'¥25 nói là:',o:['二十五块','两十五块','二五块','两十五元'],k:0,e:'Số 20 đọc 二十, không nói 两十.'},
+{t:'mc',q:'1 毛 bằng bao nhiêu 分?',o:['10','100','5','1000'],k:0,e:'1 块 = 10 毛; 1 毛 = 10 分.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我','要','换','钱'],e:'我要换钱。'},
+{t:'order',q:'Sắp xếp thành câu hỏi đúng.',w:['两','杯','咖啡','多少','钱'],e:'两杯咖啡多少钱？'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我','要','两','瓶','啤酒'],e:'我要两瓶啤酒。'},
+{t:'mc',a:'两杯咖啡，一个面包，多少钱？',q:'Nghe và chọn: Người nói muốn mua gì?',o:['2 cốc cà phê, 1 cái bánh mì','1 cốc cà phê, 2 cái bánh mì','2 chai bia, 1 cái bánh mì','2 cốc trà, 1 cái bánh bao'],k:0,e:'两杯咖啡 (2 cốc cà phê)，一个面包 (1 cái bánh mì).'},
+{t:'mc',a:'九十八块。',q:'Nghe và chọn số tiền đúng.',o:['98 tệ','89 tệ','9,8 tệ','18 tệ'],k:0,e:'九十八 = 98.'},
+{t:'mc',q:'一___书',o:['本','瓶','杯','分'],k:0,e:'Sách dùng lượng từ 本: 一本书.'},
+{t:'mc',q:'Âm tiết q + ü, thanh 4, viết đúng là:',o:['qù','qǜ','qiù','qüù'],k:0,e:'Sau j, q, x, ü bỏ hai chấm: qù 去.'},
+{t:'mc',q:'i tự đứng thành âm tiết, viết là:',o:['yi','i','yii','y'],k:0,e:'i → yi (一 yī).'},
+{t:'mc',q:'Trong 北京 (Běijīng), chữ 北 đọc thế nào?',o:['Nửa thanh 3 (chỉ xuống, không lên)','Thanh 2','Thanh 3 đầy đủ','Thanh 4'],k:0,e:'Thanh 3 đứng trước thanh 1 đọc nửa thanh 3.'},
+{t:'tf',q:'“二” và “两” đều là “hai”; trước lượng từ thường dùng “两”.',k:true,e:'Đúng: 两杯, 两本, 两瓶.'},
+{t:'tf',q:'iou ghép với thanh mẫu thì viết -iu, dấu thanh đặt trên u: jiǔ.',k:true,e:'Đúng: jiǔ 九, liù 六.'}]},
+
+{no:5,zh:'图书馆在哪儿',vi:'Thư viện ở đâu',
+phon:{notes:[
+['z c s và zh ch sh r','z – c, zh – ch là các cặp không bật hơi / bật hơi. z c s: đầu lưỡi phẳng đặt sau răng cửa. zh ch sh r: đầu lưỡi cong lên chạm ngạc cứng (âm uốn lưỡi). Sau các thanh mẫu này, i đọc khác: zi, ci, si, zhi, chi, shi, ri (không đọc “i”).'],
+['u → w','u tự đứng thành âm tiết: thêm w (u → wu); u đứng đầu âm tiết: đổi thành w (ua → wa, uo → wo, uang → wang).'],
+['uei → ui, uen → un','uei, uen ghép với thanh mẫu thì bỏ e: huí 回, zhǔn 准. Với ui, dấu thanh đặt trên i: guì, huí.'],
+['Biến điệu của 一','一 đọc riêng, đếm số hoặc đứng cuối: yī (一, 十一, 第一). Trước thanh 4: yí (一个 yí gè, 一块 yí kuài). Trước thanh 1, 2, 3: yì (一杯 yì bēi, 一瓶 yì píng, 一本 yì běn).']],
+drills:[
+{t:'Thanh 4 + thanh 1, 2, 3, 4 và thanh nhẹ',it:[['上班','shàngbān'],['面包','miànbāo'],['去年','qùnián'],['问题','wèntí'],['汉语','Hànyǔ'],['电脑','diànnǎo'],['再见','zàijiàn'],['宿舍','sùshè'],['谢谢','xièxie'],['弟弟','dìdi']]},
+{t:'Biến điệu của 一',it:[['一','yī'],['十一','shíyī'],['一个','yí gè'],['一块','yí kuài'],['一杯','yì bēi'],['一瓶','yì píng'],['一本','yì běn'],['一百','yìbǎi']]},
+{t:'Phân biệt đầu lưỡi phẳng – uốn lưỡi',it:[['四','sì'],['是','shì'],['三','sān'],['山','shān'],['早','zǎo'],['找','zhǎo'],['粗','cū'],['出','chū']]}],
+tones:[['猪竹主住',['zhū','zhú','zhǔ','zhù']],['书熟鼠树',['shū','shú','shǔ','shù']],['出除楚处',['chū','chú','chǔ','chù']],['乌无五雾',['wū','wú','wǔ','wù']]],
+pairs:[[['是','shì'],['四','sì']],[['书','shū'],['苏','sū']],[['知','zhī'],['资','zī']],[['出','chū'],['粗','cū']],[['三','sān'],['山','shān']],[['早','zǎo'],['找','zhǎo']],[['热','rè'],['乐','lè']],[['肉','ròu'],['漏','lòu']]]},
+vocab:[['请问','qǐng wèn','','xin hỏi','请问，银行在哪儿？'],['图书馆','túshūguǎn','danh','thư viện','我去图书馆。'],['在','zài','giới/động','ở, tại','书店在哪儿？'],['哪儿','nǎr','đại','đâu, ở đâu','你去哪儿？'],['就','jiù','phó','chính (là), ngay','就在那儿。'],['那儿','nàr','đại','đằng kia, chỗ kia, nơi ấy','医院在那儿。'],['食堂','shítáng','danh','nhà ăn','食堂在哪儿？'],['留学生','liúxuéshēng','danh','lưu học sinh, du học sinh','留学生宿舍在那儿。'],['宿舍','sùshè','danh','ký túc xá','我去宿舍。'],['办公室','bàngōngshì','danh','văn phòng','老师在办公室。'],['楼','lóu','danh','tòa nhà, lầu','七楼在哪儿？'],['邮局','yóujú','danh','bưu điện','我去邮局。'],['银行','yínháng','danh','ngân hàng','银行在哪儿？'],['医院','yīyuàn','danh','bệnh viện','你去医院吗？'],['商店','shāngdiàn','danh','cửa hàng','商店就在那儿。'],['书店','shūdiàn','danh','hiệu sách','书店在哪儿？'],['知道','zhīdào','động','biết','我不知道。'],['去','qù','động','đi, đến','你去哪儿？']],
+names:[['天安门','Tiān’ānmén','Thiên An Môn'],['故宫','Gùgōng','Cố Cung'],['颐和园','Yíhéyuán','Di Hòa Viên'],['长城','Chángchéng','(Vạn Lý) Trường Thành']],
+lines:[['大卫','请问，留学生宿舍在哪儿？','Qǐng wèn, liúxuéshēng sùshè zài nǎr?','Xin hỏi, ký túc xá lưu học sinh ở đâu?'],
+['小王','就在那儿。','Jiù zài nàr.','Ngay đằng kia.'],
+['大卫','谢谢！食堂在哪儿？','Xièxie! Shítáng zài nǎr?','Cảm ơn! Nhà ăn ở đâu ạ?'],
+['小王','食堂也在那儿。','Shítáng yě zài nàr.','Nhà ăn cũng ở đằng kia.'],
+['大卫','你去哪儿？','Nǐ qù nǎr?','Bạn đi đâu thế?'],
+['小王','我去银行。你呢？','Wǒ qù yínháng. Nǐ ne?','Mình đi ngân hàng. Còn bạn?'],
+['大卫','我去书店。书店在哪儿？','Wǒ qù shūdiàn. Shūdiàn zài nǎr?','Mình đi hiệu sách. Hiệu sách ở đâu nhỉ?'],
+['小王','对不起，我不知道。','Duìbuqǐ, wǒ bù zhīdào.','Xin lỗi, mình không biết.'],
+['大卫','没关系。再见！','Méi guānxi. Zàijiàn!','Không sao. Tạm biệt!'],
+['小王','再见！','Zàijiàn!','Tạm biệt!']],
+gram:[{pt:'请问',vi:'Lời mở đầu lịch sự khi hỏi người khác (nhất là người lạ), luôn đặt trước câu hỏi.',ex:[['请问，邮局在哪儿？','Qǐng wèn, yóujú zài nǎr?','Xin hỏi, bưu điện ở đâu?']]},
+{pt:'Người/vật + 在 + nơi chốn',vi:'在 làm động từ: “ở, tại”. Hỏi vị trí: … 在哪儿？ Trả lời: … 在那儿 / 在 + nơi chốn.',ex:[['银行在哪儿？——银行在那儿。','Yínháng zài nǎr? — Yínháng zài nàr.','Ngân hàng ở đâu? — Ở đằng kia.'],['老师在办公室。','Lǎoshī zài bàngōngshì.','Thầy giáo ở văn phòng.']]},
+{pt:'去 + nơi chốn',vi:'去 (đi, đến) đi thẳng với nơi chốn, không cần giới từ. Hỏi: 你去哪儿？',ex:[['我去医院。','Wǒ qù yīyuàn.','Tôi đi bệnh viện.'],['你去哪儿？——我去长城。','Nǐ qù nǎr? — Wǒ qù Chángchéng.','Bạn đi đâu? — Tôi đi Trường Thành.']]},
+{pt:'就 nhấn mạnh',vi:'就 đặt trước 在 để nhấn mạnh “chính ở đó, ngay đó”.',ex:[['宿舍就在那儿。','Sùshè jiù zài nàr.','Ký túc xá ngay đằng kia.']]}],
+chars:[{c:'在',p:'zài',n:6,r:'土 (thổ – đất)',s:'Nửa bao: 𠂇 (ngang, phẩy) bao lấy 丨 và 土',t:'Viết ngang, phẩy trước; sau đó nét sổ ngắn bên trái và chữ 土 ở góc dưới phải.',w:'在哪儿、在那儿'},
+{c:'哪',p:'nǎ',n:9,r:'口 (khẩu – miệng)',s:'Trái – phải: 口 + 那',t:'口 viết nhỏ, cao; 那 gồm phần trái (ngang gập móc, ngang, sổ, phẩy) và 阝 bên phải.',w:'哪儿'},
+{c:'馆',p:'guǎn',n:11,r:'饣 (thực – ăn)',s:'Trái – phải: 饣 + 官',t:'饣 viết 3 nét: phẩy, ngang móc, sổ hất. 官: mái 宀 ở trên rồi phần dưới viết gọn.',w:'图书馆'},
+{c:'去',p:'qù',n:5,r:'厶 (khư – riêng)',s:'Trên – dưới: 土 + 厶',t:'土 ở trên có nét ngang dưới dài; 厶 ở dưới viết phẩy gập rồi chấm.',w:'去哪儿、我去'}],
+talk:[['Hỏi một người lạ thư viện ở đâu.','请问，图书馆在哪儿？——就在那儿。'],['Có người hỏi bạn bưu điện ở đâu, nhưng bạn không biết.','对不起，我不知道。'],['Gặp bạn cùng lớp, hỏi bạn ấy đi đâu; bạn ấy đi hiệu sách.','你去哪儿？——我去书店。'],['Nói kế hoạch: bạn đi Cố Cung, không đi Di Hòa Viên.','我去故宫，不去颐和园。']],
+qs:[{t:'mc',q:'Hỏi đường người lạ một cách lịch sự, câu mở đầu nên là:',o:['请问','请进','请坐','谢谢'],k:0,e:'请问 đặt trước câu hỏi.'},
+{t:'mc',q:'A：请问，图书馆在哪儿？　B：______',o:['就在那儿。','我去图书馆。','不客气。','我很好。'],k:0,e:'Hỏi vị trí, trả lời: (就)在那儿。'},
+{t:'mc',q:'A：你去哪儿？　B：______',o:['我去银行。','银行在那儿。','我不去。','对不起。'],k:0,e:'Hỏi đi đâu, trả lời: 我去 + nơi chốn.'},
+{t:'mc',q:'Câu nào đúng?',o:['邮局在哪儿？','在哪儿邮局？','邮局哪儿在？','哪儿邮局在？'],k:0,e:'Trật tự: nơi cần tìm + 在 + 哪儿？'},
+{t:'order',q:'Sắp xếp thành câu hỏi đúng.',w:['请问','，','医院','在','哪儿'],e:'请问，医院在哪儿？'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我','不','知道'],e:'我不知道。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['留学生','宿舍','就','在','那儿'],e:'留学生宿舍就在那儿。'},
+{t:'mc',a:'对不起，我不知道。',q:'Nghe và chọn ý đúng.',o:['Người nói không biết','Người nói biết đường','Người nói cảm ơn','Người nói chào tạm biệt'],k:0,e:'我不知道: tôi không biết.'},
+{t:'mc',a:'我去邮局。',q:'Nghe: Người nói đi đâu?',o:['bưu điện','ngân hàng','bệnh viện','hiệu sách'],k:0,e:'邮局 yóujú: bưu điện.'},
+{t:'mc',q:'书店 nghĩa là:',o:['hiệu sách','thư viện','cửa hàng','văn phòng'],k:0,e:'书店: hiệu sách; 图书馆: thư viện; 商店: cửa hàng; 办公室: văn phòng.'},
+{t:'mc',q:'一 trong 一个 đọc là:',o:['yí','yì','yī','yǐ'],k:0,e:'个 gè thanh 4 → 一 đọc thanh 2: yí gè.'},
+{t:'mc',q:'一 trong 一本 đọc là:',o:['yì','yí','yī','yǐ'],k:0,e:'本 běn thanh 3 → 一 đọc thanh 4: yì běn.'},
+{t:'mc',q:'u tự đứng thành âm tiết, viết là:',o:['wu','u','w','vu'],k:0,e:'u → wu (五 wǔ).'},
+{t:'mc',q:'Thanh mẫu nào là âm uốn lưỡi?',o:['zh','z','c','s'],k:0,e:'zh ch sh r là âm uốn lưỡi; z c s là âm đầu lưỡi phẳng.'},
+{t:'tf',q:'“请问” đặt trước câu hỏi, dùng khi hỏi người khác một cách lịch sự.',k:true,e:'Đúng.'},
+{t:'tf',q:'uei ghép với h, thanh 2, viết là “huéi”.',k:false,e:'Sai: uei ghép với thanh mẫu viết -ui, dấu trên i: huí.'}]}
+];
+
+/* ---- lượng từ (đến bài 5) ---- */
+const MW=['个','本','瓶','杯','块'];
+const MWNUM=['一','两','三','五'];
+const MWN=[['书','本',['本'],'sách'],['词典','本',['本'],'từ điển'],['本子','本',['本'],'quyển vở'],['咖啡','杯',['杯','瓶'],'cà phê'],['茶','杯',['杯','瓶'],'trà'],['啤酒','瓶',['瓶','杯'],'bia'],['矿泉水','瓶',['瓶','杯'],'nước khoáng'],['牛奶','杯',['杯','瓶'],'sữa bò'],['包子','个',['个'],'bánh bao'],['面包','个',['个','块'],'bánh mì'],['书包','个',['个'],'cặp sách'],['留学生','个',['个'],'du học sinh']];
+const MWINFO=[['个','gè','lượng từ dùng rộng nhất: người, nhiều đồ vật (一个面包、一个书包)'],['本','běn','sách, vở, từ điển'],['瓶','píng','chai, lọ: bia, nước khoáng, sữa'],['杯','bēi','cốc, ly, tách: trà, cà phê, sữa'],['块','kuài','đồng (tiền); miếng (一块面包)'],['毛','máo','hào = 1/10 块'],['分','fēn','xu = 1/10 毛']];
+
+const TOPICS=[
+{id:'tone',t:'Thanh điệu và biến điệu',d:'Bốn thanh, thanh nhẹ, biến điệu thanh 3, 不 và 一.',gen:'phon',
+rule:'<b>Thanh 3:</b> 3 + 3 → 2 + 3 (nǐ hǎo → ní hǎo); 3 + thanh khác → nửa thanh 3. <b>不:</b> trước thanh 4 đọc bú, còn lại đọc bù. <b>一:</b> đọc riêng, đếm số, đứng cuối: yī; trước thanh 4: yí; trước thanh 1, 2, 3: yì. Khi viết phiên âm của từ, sách vẫn ghi thanh gốc cho thanh 3 (nǐ hǎo), còn 不, 一 thường ghi theo cách đọc thực tế (bú kèqi, yí gè).',
+qs:[{t:'mc',q:'Hai thanh 3 đi liền, thanh 3 thứ nhất đọc thành:',o:['Thanh 2','Thanh 1','Thanh 4','Thanh nhẹ'],k:0,e:'Ví dụ 你好 nǐ hǎo → ní hǎo.'},
+{t:'mc',q:'水果 shuǐguǒ khi nói đọc thành:',o:['shuíguǒ','shuǐguó','shuìguǒ','shuīguǒ'],k:0,e:'3 + 3 → 2 + 3.'},
+{t:'mc',q:'不 trong 不去 đọc là:',o:['bú','bù','bū','bǔ'],k:0,e:'去 qù thanh 4 → 不 đọc bú.'},
+{t:'mc',q:'不 trong 不喝 đọc là:',o:['bù','bú','bǔ','bu'],k:0,e:'喝 hē thanh 1 → 不 giữ thanh 4.'},
+{t:'mc',q:'一 trong 一杯 đọc là:',o:['yì','yí','yī','yǐ'],k:0,e:'杯 bēi thanh 1 → yì.'},
+{t:'mc',q:'一 trong 一块 đọc là:',o:['yí','yì','yī','yǐ'],k:0,e:'块 kuài thanh 4 → yí.'},
+{t:'mc',q:'一 trong 十一 đọc là:',o:['yī','yí','yì','yǐ'],k:0,e:'Khi đếm số hoặc đứng cuối, 一 giữ thanh 1.'},
+{t:'mc',q:'Trong 老师 lǎoshī, chữ 老 đọc là:',o:['Nửa thanh 3','Thanh 2','Thanh 3 đầy đủ','Thanh 1'],k:0,e:'Thanh 3 + thanh 1 → nửa thanh 3.'},
+{t:'mc',q:'Từ nào có âm tiết thanh nhẹ?',o:['妈妈 māma','老师 lǎoshī','再见 zàijiàn','咖啡 kāfēi'],k:0,e:'妈妈: âm tiết thứ hai đọc nhẹ, không dấu.'},
+{t:'mc',q:'Viết đúng dấu thanh:',o:['guǐ','gǔi','gǔì','gùi'],k:0,e:'i và u đi liền, dấu đặt trên nguyên âm sau: guǐ.'},
+{t:'mc',q:'Từ nào có 不 đọc thanh 2?',o:['不累','不忙','不好','不吃'],k:0,e:'累 lèi thanh 4 → bú lèi.'},
+{t:'tf',q:'Khi viết phiên âm, biến điệu của thanh 3 cũng phải ghi lại (viết “ní hǎo”).',k:false,e:'Sai: viết vẫn là nǐ hǎo, chỉ đọc là ní hǎo.'},
+{t:'tf',q:'一 đứng trước âm tiết thanh 4 đọc thành thanh 2.',k:true,e:'Đúng: 一个 yí gè, 一块 yí kuài.'}]},
+
+{id:'pinyin',t:'Quy tắc viết phiên âm',d:'y/w, ü sau j q x, iu – ui – un, dấu cách âm, 儿化.',
+rule:'<b>i → y:</b> yi, yin, ying, ya, yan. <b>u → w:</b> wu, wa, wo, wang. <b>ü → yu:</b> yu, yue, yuan, yun. <b>j q x + ü:</b> bỏ hai chấm (jù, qù, xué); n, l + ü giữ hai chấm (nǚ, lǜ). <b>Viết gọn:</b> iou → -iu (jiǔ), uei → -ui (huí), uen → -un (dùn). <b>Dấu thanh:</b> trên nguyên âm chính; iu, ui đặt trên chữ sau. <b>Dấu cách âm ’:</b> trước âm tiết bắt đầu bằng a, o, e (Tiān’ānmén). <b>儿化:</b> thêm -r (huār).',
+qs:[{t:'mc',q:'üe tự đứng thành âm tiết viết là:',o:['yue','üe','yüe','ue'],k:0,e:'ü đứng đầu âm tiết: thêm y, bỏ hai chấm.'},
+{t:'mc',q:'j + üan viết là:',o:['juan','jüan','jüen','jian'],k:0,e:'Sau j, q, x bỏ hai chấm của ü.'},
+{t:'mc',q:'l + ü, thanh 4, viết là:',o:['lǜ','lù','lü','lyù'],k:0,e:'Sau n, l phải giữ hai chấm, nếu không sẽ thành lù (khác âm).'},
+{t:'mc',q:'j + iou, thanh 3, viết là:',o:['jiǔ','jioǔ','jiǒu','jǐu'],k:0,e:'iou → -iu, dấu đặt trên u.'},
+{t:'mc',q:'h + uei, thanh 2, viết là:',o:['huí','huéi','húi','hueí'],k:0,e:'uei → -ui, dấu đặt trên i.'},
+{t:'mc',q:'d + uen, thanh 4, viết là:',o:['dùn','duèn','dùen','dǔn'],k:0,e:'uen → -un.'},
+{t:'mc',q:'uang tự đứng thành âm tiết viết là:',o:['wang','uang','wuang','vang'],k:0,e:'u đứng đầu âm tiết đổi thành w.'},
+{t:'mc',q:'ian tự đứng thành âm tiết viết là:',o:['yan','ian','yian','yen'],k:0,e:'i đứng đầu âm tiết đổi thành y: ian → yan.'},
+{t:'mc',q:'in tự đứng thành âm tiết viết là:',o:['yin','in','yiin','yn'],k:0,e:'i là nguyên âm duy nhất thì thêm y: in → yin.'},
+{t:'mc',q:'Phiên âm đúng của 天安门:',o:['Tiān’ānmén','Tiānānmén','Tiān-ān-mén','Tiān ān mén'],k:0,e:'Trước ān (bắt đầu bằng a) dùng dấu cách âm.'},
+{t:'mc',q:'Phiên âm của 一点儿:',o:['yìdiǎnr','yìdiǎn’ér','yìdiǎnér','yìdiǎnerr'],k:0,e:'儿化 chỉ thêm -r.'},
+{t:'tf',q:'Sau j, q, x không có âm u thật, nên chữ u viết sau j, q, x luôn là ü.',k:true,e:'Đúng: jù, qù, xū đều là ü.'},
+{t:'tf',q:'Viết “nü” hay “nu” đều được vì đọc giống nhau.',k:false,e:'Sai: nǚ (女) và nù (怒) là hai âm khác nhau.'}]},
+
+{id:'mw',t:'Số đếm, tiền và lượng từ',d:'二/两, 块毛分, 个 本 瓶 杯.',gen:'mw',
+rule:'Số từ + <b>lượng từ</b> + danh từ: 一本书, 两瓶水. Trước lượng từ dùng <b>两</b>, không dùng 二; khi đếm và trong số 12, 20, 22… dùng 二. Tiền: khẩu ngữ <b>块 – 毛 – 分</b>, văn viết <b>元 – 角 – 分</b>; 1 块 = 10 毛 = 100 分; đơn vị cuối thường bỏ: 七块五.',
+qs:[{t:'mc',q:'22 đọc là:',o:['二十二','两十二','二十两','两十两'],k:0,e:'Trong số đếm dùng 二.'},
+{t:'mc',q:'“Hai cốc cà phê” nói là:',o:['两杯咖啡','二杯咖啡','两咖啡','二个杯咖啡'],k:0,e:'两 + lượng từ 杯 + danh từ.'},
+{t:'mc',q:'¥12,60 nói theo khẩu ngữ là:',o:['十二块六','十二块六分','一十二块六毛分','十二毛六'],k:0,e:'12 块 6 毛, bỏ đơn vị cuối: 十二块六.'},
+{t:'mc',q:'Trên bảng giá viết 元, khi nói thường dùng:',o:['块','毛','分','个'],k:0,e:'元 (viết) = 块 (nói).'},
+{t:'mc',q:'Trên bảng giá viết 角, khi nói thường dùng:',o:['毛','块','分','本'],k:0,e:'角 (viết) = 毛 (nói).'},
+{t:'mc',q:'一___矿泉水',o:['瓶','本','块','分'],k:0,e:'Nước khoáng đựng trong chai: 一瓶矿泉水.'},
+{t:'mc',q:'Chọn câu đúng:',o:['我要两个面包。','我要两面包。','我要二个面包。','我要面包两个。'],k:0,e:'两 + 个 + 面包.'},
+{t:'mc',q:'五块五 là bao nhiêu tiền?',o:['5,5 tệ','5,05 tệ','55 tệ','0,55 tệ'],k:0,e:'5 块 5 毛 = 5,5 tệ.'},
+{t:'mc',q:'Hỏi giá dùng câu:',o:['多少钱？','什么钱？','钱哪儿？','钱吗？'],k:0,e:'…多少钱？'},
+{t:'mc',a:'两杯茶，三瓶啤酒。',q:'Nghe và chọn đúng.',o:['2 cốc trà, 3 chai bia','3 cốc trà, 2 chai bia','2 chai trà, 3 cốc bia','2 cốc cà phê, 3 chai bia'],k:0,e:'两杯茶 (2 cốc trà)，三瓶啤酒 (3 chai bia).'},
+{t:'tf',q:'Khi đếm 1, 2, 3, … ta đọc “yī, èr, sān”, không đọc “liǎng”.',k:true,e:'Đúng: đếm số dùng 二.'},
+{t:'tf',q:'Có thể nói “一书” (bỏ lượng từ).',k:false,e:'Sai: phải có lượng từ: 一本书.'}]},
+
+{id:'ask',t:'Các kiểu câu hỏi',d:'吗, 呢, 什么, 哪儿, 多少.',
+rule:'<b>…吗？</b> câu hỏi có/không, thêm vào cuối câu trần thuật. <b>…呢？</b> hỏi tiếp “còn … thì sao?”. <b>Đại từ nghi vấn</b> 什么 (gì), 哪儿 (đâu), 多少 (bao nhiêu) đặt đúng chỗ thông tin cần hỏi, trật tự câu không đổi, và <b>không thêm 吗</b>.',
+qs:[{t:'mc',q:'你喝咖啡___？',o:['吗','呢','什么','哪儿'],k:0,e:'Câu hỏi có/không: thêm 吗.'},
+{t:'mc',q:'我很忙，你___？',o:['呢','吗','什么','多少'],k:0,e:'Hỏi tiếp chủ đề: …呢？'},
+{t:'mc',q:'你去___？——我去银行。',o:['哪儿','什么','多少','吗'],k:0,e:'Hỏi nơi chốn: 哪儿.'},
+{t:'mc',q:'你买___？——我买笔。',o:['什么','哪儿','多少','呢'],k:0,e:'Hỏi đồ vật: 什么.'},
+{t:'mc',q:'一杯茶___钱？',o:['多少','什么','哪儿','吗'],k:0,e:'Hỏi giá: 多少钱.'},
+{t:'mc',q:'Câu nào SAI?',o:['你去哪儿吗？','你去哪儿？','你去银行吗？','我去银行，你呢？'],k:0,e:'Đã có 哪儿 thì không thêm 吗.'},
+{t:'mc',q:'邮局在哪儿？——______',o:['就在那儿。','我去邮局。','我很好。','谢谢。'],k:0,e:'Hỏi vị trí, trả lời bằng vị trí.'},
+{t:'order',q:'Sắp xếp thành câu hỏi đúng.',w:['你','爸爸','好','吗'],e:'你爸爸好吗？'},
+{t:'order',q:'Sắp xếp thành câu hỏi đúng.',w:['图书馆','在','哪儿'],e:'图书馆在哪儿？'},
+{t:'order',q:'Sắp xếp thành câu hỏi đúng.',w:['你','吃','什么'],e:'你吃什么？'},
+{t:'tf',q:'Câu có 什么, 哪儿, 多少 không cần thêm 吗 ở cuối.',k:true,e:'Đúng.'},
+{t:'tf',q:'“我吃米饭，你呢？” nghĩa là “Tôi ăn cơm, còn bạn ăn gì?”.',k:true,e:'Đúng: 呢 hỏi tiếp theo chủ đề “ăn gì”.'}]},
+
+{id:'talk',t:'Câu giao tiếp thường dùng',d:'Chào hỏi, cảm ơn, xin lỗi, hỏi đường, tạm biệt.',
+rule:'Học theo cặp hỏi – đáp: <b>你好！——你好！</b> · <b>你好吗？——我很好。</b> · <b>谢谢！——不客气。</b> · <b>对不起！——没关系。</b> · <b>请问，…在哪儿？——就在那儿。/ 对不起，我不知道。</b> · <b>再见！——再见！</b> Với người trên dùng 您.',
+qs:[{t:'mc',q:'谢谢！——______',o:['不客气。','没关系。','再见。','请进。'],k:0,e:'Đáp lời cảm ơn.'},
+{t:'mc',q:'对不起！——______',o:['没关系。','不客气。','谢谢。','你好。'],k:0,e:'Đáp lời xin lỗi.'},
+{t:'mc',q:'Gặp một cụ già, bạn chào:',o:['您好！','你们好！','再见！','你好吗？'],k:0,e:'Với người lớn tuổi dùng 您.'},
+{t:'mc',q:'Muốn hỏi đường người lạ, bạn mở đầu bằng:',o:['请问','请进','谢谢','再见'],k:0,e:'请问 + câu hỏi.'},
+{t:'mc',q:'Có khách gõ cửa, bạn nói:',o:['请进！','请写！','请听！','再见！'],k:0,e:'请进: mời vào.'},
+{t:'mc',q:'Ai đó hỏi đường nhưng bạn không biết, bạn nói:',o:['对不起，我不知道。','没关系。','不客气。','我很好。'],k:0,e:'对不起，我不知道。'},
+{t:'mc',q:'Hỏi thăm sức khỏe người quen:',o:['你好吗？','你好！','你去哪儿？','你吃什么？'],k:0,e:'你好吗 dùng với người đã quen.'},
+{t:'mc',a:'不客气。',q:'Nghe và chọn: câu này dùng để đáp lại câu nào?',o:['谢谢！','对不起！','你好！','再见！'],k:0,e:'不客气 đáp lại lời cảm ơn.'},
+{t:'tf',q:'“你好” chỉ dùng với người quen.',k:false,e:'Sai: 你好 dùng với mọi người, kể cả người lạ.'},
+{t:'tf',q:'“没关系” dùng để đáp lại lời xin lỗi.',k:true,e:'Đúng.'}]}
+];
+
+/* ===== Bài 6–10 ===== */
+L.push(
+{no:6,zh:'我来介绍一下',vi:'Để tôi giới thiệu',
+vocab:[['认识','rènshi','động','biết, quen biết','认识你很高兴。'],['高兴','gāoxìng','tính','vui mừng, vui vẻ','我很高兴。'],['来','lái','động','(đứng trước động từ: chủ động làm việc gì)','我来介绍一下儿。'],['介绍','jièshào','động','giới thiệu','请你介绍一下儿。'],['一下儿','yíxiàr','','một lát, một chút (làm nhẹ, nhanh)','请看一下儿。'],['是','shì','động','là','我是留学生。'],['学习','xuéxí','động/danh','học, học tập','我学习汉语。'],['汉语','Hànyǔ','danh','tiếng Trung Quốc','这是汉语书。'],['班','bān','danh/lượng','lớp','我是A班的学生。'],['的','de','trợ','của (trợ từ kết cấu)','这是我的书。'],['学生','xuésheng','danh','học sinh, sinh viên','他是学生。'],['这','zhè','đại','này, đây','这是我朋友。'],['我们','wǒmen','đại','chúng tôi, chúng ta','我们是同学。'],['那','nà','đại','đó, kia','那是我的词典。'],['朋友','péngyou','danh','bạn, bạn bè','他是我朋友。'],['和','hé','giới/liên','và, cùng với','我和他都是留学生。'],['人','rén','danh','người','他是德国人。'],['教室','jiàoshì','danh','phòng học','我们的教室很大。'],['大','dà','tính','to, lớn','教室不大。'],['新','xīn','tính','mới','我的书很新。'],['同学','tóngxué','danh','bạn học','这是我同学。'],['厚','hòu','tính','dày','这本词典很厚。'],['漂亮','piàoliang','tính','đẹp','她很漂亮。'],['……极了','…jí le','','cực kỳ','漂亮极了！'],['女儿','nǚ’ér','danh','con gái','这是我女儿。'],['聪明','cōngming','tính','thông minh','她很聪明。'],['可爱','kě’ài','tính','đáng yêu, dễ thương','她女儿很可爱。'],['看','kàn','động','xem, nhìn','你们看，这是我爸爸。'],['帅','shuài','tính','đẹp trai','他很帅。'],['小','xiǎo','tính/tiền tố','nhỏ, bé; (trước họ: gọi thân mật người trẻ)','我们的教室很小。']],
+names:[['德国','Déguó','nước Đức'],['法国','Fǎguó','nước Pháp'],['韩国','Hánguó','Hàn Quốc'],['保罗','Bǎoluó','Paul'],['西蒙','Xīméng','Simon'],['李英男','Lǐ Yīngnán','Lý Anh Nam']],
+lines:[['安娜','你们好！我是安娜，是汉语班的学生。认识你们很高兴！','Nǐmen hǎo! Wǒ shì Ānnà, shì Hànyǔ bān de xuésheng. Rènshi nǐmen hěn gāoxìng!','Chào các bạn! Mình là An-na, học viên lớp tiếng Trung. Rất vui được làm quen với các bạn!'],
+['小王','认识你，我也很高兴。','Rènshi nǐ, wǒ yě hěn gāoxìng.','Làm quen với bạn, mình cũng rất vui.'],
+['安娜','我来介绍一下儿，这是我朋友大卫，他也是留学生。','Wǒ lái jièshào yíxiàr, zhè shì wǒ péngyou Dàwèi, tā yě shì liúxuéshēng.','Để mình giới thiệu một chút, đây là bạn mình, Đa-vít, cậu ấy cũng là du học sinh.'],
+['大卫','你好！我是法国人。','Nǐ hǎo! Wǒ shì Fǎguórén.','Chào bạn! Mình là người Pháp.'],
+['小王','你们的教室大吗？','Nǐmen de jiàoshì dà ma?','Phòng học của các bạn có lớn không?'],
+['大卫','我们的教室不大，很新。','Wǒmen de jiàoshì bú dà, hěn xīn.','Phòng học của bọn mình không lớn, nhưng rất mới.'],
+['安娜','这是我的汉语书，那是我同学的词典。','Zhè shì wǒ de Hànyǔ shū, nà shì wǒ tóngxué de cídiǎn.','Đây là sách tiếng Trung của mình, kia là từ điển của bạn học mình.'],
+['小王','你们看，这是我爱人和我女儿。','Nǐmen kàn, zhè shì wǒ àiren hé wǒ nǚ’ér.','Các bạn xem này, đây là vợ mình và con gái mình.'],
+['安娜','你女儿漂亮极了！','Nǐ nǚ’ér piàoliang jí le!','Con gái bạn xinh quá!'],
+['大卫','她很聪明，也很可爱。','Tā hěn cōngming, yě hěn kě’ài.','Bé rất thông minh, lại rất đáng yêu.']],
+gram:[{pt:'我来介绍一下儿',vi:'Câu thường dùng khi giới thiệu người khác. 来 đứng trước động từ khác biểu thị chủ động làm việc gì; 一下儿 sau động từ làm cho hành động nhẹ, ngắn.',ex:[['我来介绍一下儿，这是我朋友。','Wǒ lái jièshào yíxiàr, zhè shì wǒ péngyou.','Để tôi giới thiệu, đây là bạn tôi.']]},
+{pt:'Trật tự câu',vi:'Câu gồm chủ ngữ và vị ngữ; chủ ngữ đứng trước, vị ngữ đứng sau. Thành phần chính của vị ngữ thường là động từ hoặc tính từ.',ex:[['我学习汉语。','Wǒ xuéxí Hànyǔ.','Tôi học tiếng Trung.']]},
+{pt:'Câu chữ 是 (1)',vi:'A 是 B: B giải thích, xác định A. Phủ định: 不是.',ex:[['我是留学生。','Wǒ shì liúxuéshēng.','Tôi là du học sinh.'],['那不是我的词典。','Nà bú shì wǒ de cídiǎn.','Kia không phải từ điển của tôi.']]},
+{pt:'Định ngữ và 的',vi:'Định ngữ đứng trước danh từ. Đại từ, danh từ chỉ sở hữu thêm 的: 我的书, 保罗的词典. Quan hệ thân thuộc, đơn vị thì có thể bỏ 的: 我爸爸, 我朋友, 我们班. Danh từ chỉ tính chất thường không dùng 的: 汉语书, 德国人.',ex:[['这是我的书。','Zhè shì wǒ de shū.','Đây là sách của tôi.'],['他是我朋友。','Tā shì wǒ péngyou.','Anh ấy là bạn tôi.']]},
+{pt:'Câu vị ngữ tính từ',vi:'Tính từ làm vị ngữ, không dùng 是. Câu khẳng định thường có 很 (nghĩa đã nhạt); tính từ đứng một mình thường mang ý so sánh. Phủ định: 不 + tính từ.',ex:[['她很聪明。','Tā hěn cōngming.','Cô ấy thông minh.'],['我们的教室不大。','Wǒmen de jiàoshì bú dà.','Phòng học của chúng tôi không lớn.']]}],
+chars:[{c:'认',p:'rèn',n:4,r:'讠 (ngôn – lời nói)',s:'Trái – phải: 讠 + 人',t:'讠 viết chấm rồi ngang gập hất; 人 bên phải viết phẩy trước, mác sau.',w:'认识'},
+{c:'识',p:'shí',n:7,r:'讠 (ngôn – lời nói)',s:'Trái – phải: 讠 + 只',t:'只: 口 ở trên, hai chấm (phẩy, chấm) ở dưới tách ra hai bên.',w:'认识'},
+{c:'是',p:'shì',n:9,r:'日 (nhật – mặt trời)',s:'Trên – dưới: 日 + phần dưới',t:'日 ở trên viết dẹt; nét ngang dài ở giữa; nét mác cuối kéo dài đỡ cả chữ.',w:'是、不是'},
+{c:'的',p:'de',n:8,r:'白 (bạch – trắng)',s:'Trái – phải: 白 + 勺',t:'白 bên trái hẹp và cao; 勺: phẩy, ngang gập móc, rồi chấm ở giữa.',w:'我的、你的'}],
+talk:[['Tự giới thiệu: bạn là du học sinh, đang học tiếng Trung.','我是留学生，我学习汉语。'],['Giới thiệu bạn của bạn là người Đức.','我来介绍一下儿，这是我朋友，他是德国人。'],['Khen con gái của cô giáo xinh và đáng yêu.','您女儿漂亮极了，也很可爱！'],['Nói phòng học của bạn không lớn nhưng rất mới.','我们的教室不大，很新。']],
+qs:[{t:'mc',q:'Câu nào đúng?',o:['我是留学生。','我留学生是。','我是不留学生。','是我留学生。'],k:0,e:'A 是 B: 我是留学生。'},
+{t:'mc',q:'Phủ định của 这是词典 là:',o:['这不是词典。','这是不词典。','这没是词典。','不这是词典。'],k:0,e:'不 đặt trước 是.'},
+{t:'mc',q:'“bạn của tôi” nói tự nhiên là:',o:['我朋友','朋友的我','我是朋友','朋友我'],k:0,e:'Quan hệ thân thiết có thể bỏ 的: 我朋友 (hoặc 我的朋友).'},
+{t:'mc',q:'“sách tiếng Trung” nói là:',o:['汉语书','书汉语','汉语是书','书的汉语'],k:0,e:'Danh từ chỉ tính chất làm định ngữ, không cần 的: 汉语书.'},
+{t:'mc',q:'Câu nào đúng?',o:['她很漂亮。','她是漂亮。','她是很漂亮。','她漂亮是。'],k:0,e:'Vị ngữ tính từ không dùng 是.'},
+{t:'mc',q:'……极了 có nghĩa là:',o:['cực kỳ','một chút','không','hơi'],k:0,e:'漂亮极了: đẹp cực kỳ.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我','来','介绍','一下儿'],e:'我来介绍一下儿。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['这','是','我们','的','教室'],e:'这是我们的教室。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['他','不','是','德国人'],e:'他不是德国人。'},
+{t:'mc',a:'认识你们很高兴。',q:'Nghe và chọn nghĩa đúng.',o:['Rất vui được làm quen với các bạn','Các bạn rất vui','Tôi biết các bạn rất bận','Tôi rất vui vì các bạn đến'],k:0,e:'认识你们很高兴: rất vui được làm quen.'},
+{t:'mc',a:'这是我的女儿，她很聪明。',q:'Nghe: Người nói giới thiệu ai?',o:['con gái','bạn học','vợ','em gái'],k:0,e:'女儿 nǚ’ér: con gái.'},
+{t:'mc',q:'帅 thường dùng để khen:',o:['con trai, đàn ông đẹp trai','sách dày','phòng học mới','đồ ăn ngon'],k:0,e:'帅 shuài: đẹp trai.'},
+{t:'tf',q:'Nói “我爸爸” không cần “的” vì là quan hệ thân thuộc.',k:true,e:'Đúng: 我爸爸, 我妈妈, 我朋友.'},
+{t:'tf',q:'Câu “她是很聪明。” là câu đúng.',k:false,e:'Sai: vị ngữ tính từ không dùng 是: 她很聪明。'}]},
+
+{no:7,zh:'你身体好吗',vi:'Sức khỏe bạn thế nào',
+vocab:[['最近','zuìjìn','danh','gần đây, dạo này','你最近忙吗？'],['身体','shēntǐ','danh','sức khỏe, thân thể','我身体很好。'],['比较','bǐjiào','phó','tương đối, khá','我学习比较忙。'],['成绩','chéngjì','danh','thành tích, kết quả (học tập)','他成绩很好。'],['马马虎虎','mǎmǎhūhū','','tàm tạm, tạm được','我成绩马马虎虎。'],['努力','nǔlì','tính','cố gắng, chăm chỉ','他学习很努力。'],['非常','fēicháng','phó','hết sức, rất','她非常聪明。'],['太','tài','phó','quá, rất','宿舍不太大。'],['里','lǐ','danh','trong','宿舍里有空调。'],['有','yǒu','động','có','我有同屋。'],['没(有)','méi(yǒu)','động/phó','không có; chưa','我没有同屋。'],['空调','kōngtiáo','danh','máy điều hòa','教室里有空调吗？'],['同屋','tóngwū','danh','bạn cùng phòng','这是我同屋。'],['离','lí','giới','cách (khoảng cách)','宿舍离教室很近。'],['远','yuǎn','tính','xa','邮局远不远？'],['近','jìn','tính','gần','银行很近。'],['学校','xuéxiào','danh','trường học','我们学校很大。'],['多','duō','tính','nhiều','留学生很多。'],['挺','tǐng','phó','rất, khá','挺好的。'],['怎么样','zěnmeyàng','đại','thế nào, ra sao','食堂怎么样？'],['不错','búcuò','tính','không tệ, tốt','食堂不错。'],['头发','tóufa','danh','tóc','她头发很长。'],['长','cháng','tính','dài','头发长不长？'],['眼睛','yǎnjing','danh','mắt','她眼睛很大。'],['个子','gèzi','danh','vóc dáng, tầm vóc','他个子很高。'],['高','gāo','tính','cao','他个子不太高。'],['电视','diànshì','danh','ti vi','宿舍里没有电视。']],
+names:[['中国','Zhōngguó','Trung Quốc']],
+lines:[['小王','安娜，最近你身体好吗？','Ānnà, zuìjìn nǐ shēntǐ hǎo ma?','An-na, dạo này bạn khỏe không?'],
+['安娜','我身体很好。你呢？','Wǒ shēntǐ hěn hǎo. Nǐ ne?','Mình khỏe. Còn bạn?'],
+['小王','我身体也不错。你学习忙吗？','Wǒ shēntǐ yě búcuò. Nǐ xuéxí máng ma?','Mình cũng khỏe. Việc học của bạn có bận không?'],
+['安娜','比较忙。我们班同学学习都非常努力。','Bǐjiào máng. Wǒmen bān tóngxué xuéxí dōu fēicháng nǔlì.','Khá bận. Các bạn lớp mình học đều rất chăm.'],
+['小王','你的宿舍大不大？','Nǐ de sùshè dà bu dà?','Ký túc xá của bạn có rộng không?'],
+['安娜','不太大。宿舍里有空调，没有电视。','Bú tài dà. Sùshè li yǒu kōngtiáo, méiyǒu diànshì.','Không rộng lắm. Trong phòng có điều hòa, không có ti vi.'],
+['小王','你有没有同屋？','Nǐ yǒu méiyǒu tóngwū?','Bạn có bạn cùng phòng không?'],
+['安娜','我没有同屋。','Wǒ méiyǒu tóngwū.','Mình không có bạn cùng phòng.'],
+['小王','宿舍离教室远不远？','Sùshè lí jiàoshì yuǎn bu yuǎn?','Ký túc xá có xa phòng học không?'],
+['安娜','很近。我们学校留学生挺多的。','Hěn jìn. Wǒmen xuéxiào liúxuéshēng tǐng duō de.','Rất gần. Trường mình du học sinh khá đông.'],
+['小王','你们学校的食堂怎么样？','Nǐmen xuéxiào de shítáng zěnmeyàng?','Nhà ăn trường bạn thế nào?'],
+['安娜','马马虎虎。','Mǎmǎhūhū.','Tàm tạm.']],
+gram:[{pt:'挺……的',vi:'Nghĩa tương đương 很…, hay dùng trong khẩu ngữ.',ex:[['我们学校留学生挺多的。','Wǒmen xuéxiào liúxuéshēng tǐng duō de.','Trường chúng tôi du học sinh khá nhiều.']]},
+{pt:'怎么样',vi:'Đại từ nghi vấn, hỏi tình hình hoặc hỏi ý kiến người khác.',ex:[['你们学校食堂怎么样？——不错。','Nǐmen xuéxiào shítáng zěnmeyàng? — Búcuò.','Nhà ăn trường bạn thế nào? — Không tệ.']]},
+{pt:'Câu vị ngữ chủ vị',vi:'Vị ngữ là một cụm chủ – vị: 我 | 身体很好. Phủ định đặt 不 trước vị ngữ của cụm chủ – vị.',ex:[['我身体很好。','Wǒ shēntǐ hěn hǎo.','Tôi khỏe.'],['他学习不太努力。','Tā xuéxí bú tài nǔlì.','Anh ấy học không chăm lắm.']]},
+{pt:'Câu hỏi chính phản',vi:'Đặt dạng khẳng định và phủ định của động từ/tính từ cạnh nhau: 大不大, 是不是, 有没有. Tác dụng như câu hỏi 吗, nhưng không thêm 吗.',ex:[['你的宿舍大不大？','Nǐ de sùshè dà bu dà?','Ký túc xá của bạn có rộng không?'],['他们是不是留学生？','Tāmen shì bu shì liúxuéshēng?','Họ có phải du học sinh không?']]},
+{pt:'Câu chữ 有',vi:'有 biểu thị sở hữu, tồn tại. Phủ định là 没有 (không nói 不有). Câu hỏi chính phản: 有没有…？',ex:[['我没有同屋。','Wǒ méiyǒu tóngwū.','Tôi không có bạn cùng phòng.'],['宿舍里有没有空调？','Sùshè li yǒu méiyǒu kōngtiáo?','Trong ký túc xá có điều hòa không?']]},
+{pt:'A 离 B + 远/近',vi:'Nói khoảng cách giữa hai nơi.',ex:[['宿舍离教室很近。','Sùshè lí jiàoshì hěn jìn.','Ký túc xá gần phòng học.']]}],
+chars:[{c:'身',p:'shēn',n:7,r:'身 (thân)',s:'Chữ độc thể',t:'Phẩy ngắn, rồi khung 目 hở đáy; nét ngang hất xuyên qua; nét phẩy dài cuối cùng.',w:'身体'},
+{c:'体',p:'tǐ',n:7,r:'亻 (nhân đứng – người)',s:'Trái – phải: 亻 + 本',t:'本 = 木 thêm một nét ngang ngắn ở dưới.',w:'身体'},
+{c:'有',p:'yǒu',n:6,r:'月 (nguyệt)',s:'Nửa bao: 𠂇 + 月',t:'Viết ngang trước, phẩy sau; 月 bên dưới lùi sang phải.',w:'有、没有'},
+{c:'没',p:'méi',n:7,r:'氵 (thủy – nước)',s:'Trái – phải: 氵 + 殳 (dạng giản)',t:'氵: chấm, chấm, hất. Phần phải: phẩy, ngang gập (几 nhỏ), rồi 又.',w:'没有、没关系'}],
+talk:[['Hỏi thăm sức khỏe dạo này của cô giáo.','老师，您最近身体好吗？'],['Nói việc học của bạn khá bận.','我学习比较忙。'],['Hỏi bạn có bạn cùng phòng không (câu hỏi chính phản).','你有没有同屋？'],['Nhận xét nhà ăn của trường: không tệ.','我们学校的食堂不错。']],
+qs:[{t:'mc',q:'你的宿舍大___大？',o:['不','没','吗','很'],k:0,e:'Câu hỏi chính phản: 大不大.'},
+{t:'mc',q:'Câu nào SAI?',o:['你有没有同屋吗？','你有没有同屋？','你有同屋吗？','你有同屋没有？'],k:0,e:'Câu hỏi chính phản không thêm 吗.'},
+{t:'mc',q:'Phủ định của 我有空调 là:',o:['我没有空调。','我不有空调。','我有不空调。','我没空调有。'],k:0,e:'Phủ định của 有 là 没有.'},
+{t:'mc',q:'“Tôi khỏe” (sức khỏe của tôi tốt) nói là:',o:['我身体很好。','我很身体好。','身体我很好。','我好身体。'],k:0,e:'Câu vị ngữ chủ vị: 我 + 身体很好.'},
+{t:'mc',q:'宿舍离教室______？——很近。',o:['远不远','近吗不','有没有','怎么样吗'],k:0,e:'Hỏi khoảng cách: A 离 B 远不远？'},
+{t:'mc',q:'你们学校的食堂怎么样？——______',o:['不错。','是。','有。','在那儿。'],k:0,e:'怎么样 hỏi ý kiến → trả lời bằng nhận xét.'},
+{t:'mc',q:'马马虎虎 nghĩa là:',o:['tàm tạm','rất tốt','cố gắng','gần đây'],k:0,e:'马马虎虎: tàm tạm, tạm được.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我们','学校','留学生','挺','多','的'],e:'我们学校留学生挺多的。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['他','学习','非常','努力'],e:'他学习非常努力。'},
+{t:'order',q:'Sắp xếp thành câu hỏi đúng.',w:['宿舍','里','有','空调','吗'],e:'宿舍里有空调吗？'},
+{t:'mc',a:'我的宿舍离教室很远。',q:'Nghe và chọn ý đúng.',o:['Ký túc xá xa phòng học','Ký túc xá gần phòng học','Ký túc xá không có điều hòa','Ký túc xá rất rộng'],k:0,e:'离教室很远: xa phòng học.'},
+{t:'mc',a:'他成绩不太好。',q:'Nghe: Thành tích của anh ấy thế nào?',o:['không tốt lắm','rất tốt','khá tốt','cực kỳ tốt'],k:0,e:'不太好: không tốt lắm.'},
+{t:'tf',q:'Câu hỏi chính phản (大不大) không thêm 吗 ở cuối.',k:true,e:'Đúng.'},
+{t:'tf',q:'Phủ định của 有 là 不有.',k:false,e:'Sai: phủ định của 有 là 没有.'}]},
+
+{no:8,zh:'你是哪国人',vi:'Bạn là người nước nào',
+vocab:[['哪','nǎ','đại','nào','你是哪国人？'],['国','guó','danh','nước, quốc gia','你是哪国人？'],['叫','jiào','động','gọi, tên là','我叫安娜。'],['名字','míngzi','danh','tên','你叫什么名字？'],['贵','guì','tính','quý (hỏi họ lịch sự)','您贵姓？'],['姓','xìng','động/danh','họ','我姓王。'],['几','jǐ','số','mấy','你有几个朋友？'],['位','wèi','lượng','vị (người, kính trọng)','两位老师'],['教','jiāo','động','dạy','王老师教我们。'],['住','zhù','động','ở, cư trú','你住哪儿？'],['号','hào','danh/lượng','số','七号楼'],['房间','fángjiān','danh','phòng','我的房间很大。'],['电话','diànhuà','danh','điện thoại','你的电话号码是多少？'],['号码','hàomǎ','danh','số','电话号码'],['每','měi','đại','mỗi','每天'],['天','tiān','danh','ngày','每天下午'],['下午','xiàwǔ','danh','buổi chiều','下午我去图书馆。'],['做','zuò','động','làm','你做什么？'],['有时候','yǒushíhou','','có khi, đôi khi','有时候我去书店。'],['休息','xiūxi','động','nghỉ, nghỉ ngơi','我在宿舍休息。'],['常常','chángcháng','phó','thường, thường hay','我常常去图书馆。'],['跟','gēn','giới/liên','với, cùng với','我跟朋友一起学习。'],['谁','shuí','đại','ai','他是谁？'],['一起','yìqǐ','phó','cùng, cùng nhau','我们一起学习。'],['睡觉','shuì jiào','động','ngủ','他在房间睡觉。'],['这儿','zhèr','đại','nơi đây, ở đây','这儿是我的宿舍。'],['晚上','wǎnshang','danh','buổi tối','晚上我学习汉语。']],
+names:[['王','Wáng','(họ) Vương'],['北京语言大学','Běijīng Yǔyán Dàxué','Trường Đại học Ngôn ngữ Bắc Kinh'],['小雨','Xiǎoyǔ','Tiểu Vũ'],['张','Zhāng','(họ) Trương']],
+lines:[['王老师','你是哪国人？','Nǐ shì nǎ guó rén?','Em là người nước nào?'],
+['安娜','我是法国人。','Wǒ shì Fǎguórén.','Em là người Pháp.'],
+['王老师','你叫什么名字？','Nǐ jiào shénme míngzi?','Em tên là gì?'],
+['安娜','我叫安娜。请问，您贵姓？','Wǒ jiào Ānnà. Qǐng wèn, nín guì xìng?','Em tên là An-na. Xin hỏi thầy họ gì ạ?'],
+['王老师','我姓王。你在哪儿学习汉语？','Wǒ xìng Wáng. Nǐ zài nǎr xuéxí Hànyǔ?','Thầy họ Vương. Em học tiếng Trung ở đâu?'],
+['安娜','我在北京语言大学学习。','Wǒ zài Běijīng Yǔyán Dàxué xuéxí.','Em học ở Đại học Ngôn ngữ Bắc Kinh.'],
+['王老师','你们班有多少学生？几位老师教你们？','Nǐmen bān yǒu duōshao xuésheng? Jǐ wèi lǎoshī jiāo nǐmen?','Lớp em có bao nhiêu học viên? Mấy thầy cô dạy các em?'],
+['安娜','我们班有十二个学生，两位老师教我们。','Wǒmen bān yǒu shí’èr ge xuésheng, liǎng wèi lǎoshī jiāo wǒmen.','Lớp em có mười hai học viên, hai thầy cô dạy bọn em.'],
+['王老师','你住哪儿？电话号码是多少？','Nǐ zhù nǎr? Diànhuà hàomǎ shì duōshao?','Em ở đâu? Số điện thoại là bao nhiêu?'],
+['安娜','我住九号楼一〇八房间，电话是82317506。','Wǒ zhù jiǔ hào lóu yāo líng bā fángjiān, diànhuà shì bā èr sān yāo qī wǔ líng liù.','Em ở phòng 108 tòa số 9, điện thoại là 82317506.'],
+['王老师','每天下午你做什么？','Měi tiān xiàwǔ nǐ zuò shénme?','Chiều nào em cũng làm gì?'],
+['安娜','有时候在宿舍休息，有时候跟同屋一起去图书馆学习。','Yǒushíhou zài sùshè xiūxi, yǒushíhou gēn tóngwū yìqǐ qù túshūguǎn xuéxí.','Có khi em nghỉ ở ký túc xá, có khi cùng bạn cùng phòng đi thư viện học.']],
+gram:[{pt:'您贵姓？',vi:'Cách hỏi họ lịch sự. Trả lời: 我姓… (không nói “我贵姓…”). Không dùng để hỏi người thứ ba: không nói “他贵姓？”.',ex:[['您贵姓？——我姓张。','Nín guì xìng? — Wǒ xìng Zhāng.','Ông họ gì ạ? — Tôi họ Trương.']]},
+{pt:'Số “1” đọc là yāo',vi:'Trong số phòng, số điện thoại…, “1” thường đọc là yāo để khỏi nhầm với “7”.',ex:[['一〇九号','yāo líng jiǔ hào','phòng số 109']]},
+{pt:'Câu hỏi với đại từ nghi vấn',vi:'谁, 什么, 哪, 哪儿, 几, 多少 thay vào đúng chỗ thông tin cần hỏi; trật tự câu không đổi.',ex:[['他是谁？','Tā shì shuí?','Anh ấy là ai?'],['你是哪国人？','Nǐ shì nǎ guó rén?','Bạn là người nước nào?']]},
+{pt:'Số từ + lượng từ + danh từ',vi:'Mỗi danh từ có lượng từ riêng: 个 (rộng nhất), 位 (người, kính trọng), 本 (sách), 瓶 (chai), 杯 (cốc).',ex:[['我们班有三位老师。','Wǒmen bān yǒu sān wèi lǎoshī.','Lớp chúng tôi có ba thầy cô.']]},
+{pt:'几 và 多少',vi:'Đều hỏi số lượng. Ước chừng dưới 10 thường dùng 几, sau 几 phải có lượng từ. 多少 hỏi số bất kỳ, lượng từ có thể có hoặc không.',ex:[['几位老师教你们？','Jǐ wèi lǎoshī jiāo nǐmen?','Mấy thầy cô dạy các bạn?'],['你们班有多少学生？','Nǐmen bān yǒu duōshao xuésheng?','Lớp bạn có bao nhiêu học viên?']]},
+{pt:'Kết cấu giới từ 在 / 跟',vi:'在 + nơi chốn, 跟 + người đứng trước động từ. Không nói “我学习在北京语言大学”.',ex:[['我在北京语言大学学习。','Wǒ zài Běijīng Yǔyán Dàxué xuéxí.','Tôi học ở ĐH Ngôn ngữ Bắc Kinh.'],['他跟我一起去教室。','Tā gēn wǒ yìqǐ qù jiàoshì.','Anh ấy cùng tôi đến lớp.']]},
+{pt:'Câu liên động',vi:'Nhiều động từ cùng một chủ ngữ, thứ tự cố định; động từ sau thường là mục đích của động từ trước.',ex:[['有时候我去图书馆学习。','Yǒushíhou wǒ qù túshūguǎn xuéxí.','Có khi tôi đến thư viện học.']]}],
+chars:[{c:'叫',p:'jiào',n:5,r:'口 (khẩu – miệng)',s:'Trái – phải: 口 + 丩',t:'口 nhỏ, đặt cao; phần phải: nét gập móc trước, nét sổ dài sau.',w:'叫、叫什么'},
+{c:'名',p:'míng',n:6,r:'口 (khẩu – miệng)',s:'Trên – dưới: 夕 + 口',t:'夕 ở trên chéo sang trái; 口 ở dưới lệch phải, to hơn.',w:'名字'},
+{c:'住',p:'zhù',n:7,r:'亻 (nhân đứng – người)',s:'Trái – phải: 亻 + 主',t:'主: chấm ở trên, ba nét ngang, nét ngang dưới dài nhất.',w:'住哪儿'},
+{c:'号',p:'hào',n:5,r:'口 (khẩu – miệng)',s:'Trên – dưới: 口 + 丂',t:'口 ở trên dẹt; phía dưới: ngang dài, rồi nét gập móc.',w:'号码、几号'}],
+talk:[['Hỏi lịch sự họ của một thầy giáo mới.','请问，您贵姓？——我姓张。'],['Cho biết bạn là người Hàn Quốc, tên là Lý Anh Nam.','我是韩国人，我叫李英男。'],['Hỏi số điện thoại của bạn mới.','你的电话号码是多少？'],['Nói buổi tối bạn thường học cùng bạn cùng phòng.','晚上我常常跟同屋一起学习。']],
+qs:[{t:'mc',q:'您贵姓？——______',o:['我姓王。','我贵姓王。','我叫贵王。','王贵姓。'],k:0,e:'Trả lời: 我姓 + họ.'},
+{t:'mc',q:'Hỏi tên một bạn cùng lứa:',o:['你叫什么名字？','他贵姓？','你是哪国人？','你住哪儿？'],k:0,e:'你叫什么名字？'},
+{t:'mc',q:'你们班有______学生？——十五个。',o:['多少','几','什么','哪'],k:0,e:'Số lớn hơn 10 và không có lượng từ: dùng 多少.'},
+{t:'mc',q:'你有___个妹妹？——两个。',o:['几','多少钱','哪','谁'],k:0,e:'Số nhỏ, có lượng từ 个: 几个.'},
+{t:'mc',q:'Câu nào đúng?',o:['我在北京语言大学学习。','我学习在北京语言大学。','在我北京语言大学学习。','我学习北京语言大学在。'],k:0,e:'在 + nơi chốn đứng trước động từ.'},
+{t:'mc',q:'三___老师教我们。',o:['位','本','瓶','杯'],k:0,e:'Người (kính trọng) dùng 位.'},
+{t:'mc',q:'Số phòng 109 thường đọc là:',o:['yāo líng jiǔ','yī líng jiǔ','yí líng jiǔ','yǎo líng jiǔ'],k:0,e:'Trong số phòng, “1” đọc yāo.'},
+{t:'order',q:'Sắp xếp thành câu hỏi đúng.',w:['你','跟','谁','一起','学习'],e:'你跟谁一起学习？'},
+{t:'order',q:'Sắp xếp thành câu hỏi đúng.',w:['他','是','哪','国','人'],e:'他是哪国人？'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我','有时候','去','图书馆','学习'],e:'我有时候去图书馆学习。',alt:['有时候我去图书馆学习']},
+{t:'mc',a:'我住留学生宿舍七号楼。',q:'Nghe: Người nói ở đâu?',o:['Tòa số 7, ký túc xá lưu học sinh','Phòng số 7, ký túc xá lưu học sinh','Tòa số 1','Tầng 7 thư viện'],k:0,e:'七号楼: tòa số 7.'},
+{t:'mc',a:'每天下午我在宿舍休息。',q:'Nghe: Buổi chiều người nói làm gì?',o:['nghỉ ở ký túc xá','học ở thư viện','đi bưu điện','ngủ ở nhà bạn'],k:0,e:'在宿舍休息: nghỉ ở ký túc xá.'},
+{t:'tf',q:'Có thể hỏi “他贵姓？” để hỏi họ của người thứ ba.',k:false,e:'Sai: 贵姓 chỉ dùng hỏi trực tiếp người đối diện (您贵姓).'},
+{t:'tf',q:'“几” thường hỏi số lượng dưới 10 và phải có lượng từ đi sau.',k:true,e:'Đúng: 几个, 几位.'}]},
+
+{no:9,zh:'你家有几口人',vi:'Nhà bạn có mấy người',
+vocab:[['想','xiǎng','động','nhớ, nghĩ','你想家吗？'],['当然','dāngrán','phó','đương nhiên','当然想。'],['家','jiā','danh','nhà, gia đình','我家有四口人。'],['口','kǒu','lượng/danh','(lượng từ: người trong gia đình); miệng','五口人'],['兄弟','xiōngdì','danh','anh em trai','你有兄弟吗？'],['姐妹','jiěmèi','danh','chị em gái','我没有姐妹。'],['独生女','dúshēngnǚ','danh','con gái một','我是独生女。'],['工作','gōngzuò','động/danh','làm việc; công việc','你在哪儿工作？'],['父亲','fùqin','danh','cha, bố','我父亲是医生。'],['母亲','mǔqin','danh','mẹ, má','我母亲是老师。'],['医生','yīshēng','danh','bác sĩ','他是医生。'],['公司','gōngsī','danh','công ty','他在公司工作。'],['职员','zhíyuán','danh','nhân viên','我哥哥是公司职员。'],['记者','jìzhě','danh','nhà báo','她是记者。'],['名片','míngpiàn','danh','danh thiếp','这是我的名片。'],['父母','fùmǔ','danh','cha mẹ','我父母身体都很好。'],['今年','jīnnián','danh','năm nay','你今年多大？'],['多','duō','phó','bao (多大: bao nhiêu tuổi)','你多大？'],['年纪','niánjì','danh','tuổi tác','您多大年纪？'],['岁','suì','lượng','tuổi','他今年五岁。'],['秘密','mìmì','danh/tính','bí mật','这是秘密。'],['孩子','háizi','danh','con, trẻ em','这孩子真可爱。'],['儿子','érzi','danh','con trai','这是我儿子。'],['真','zhēn','phó','thật, thật là','你女儿真聪明。'],['售货员','shòuhuòyuán','danh','nhân viên bán hàng','她是售货员。'],['经理','jīnglǐ','danh','giám đốc','我父亲是经理。'],['司机','sījī','danh','tài xế','他是司机。'],['爷爷','yéye','danh','ông nội','我爷爷今年八十岁。'],['奶奶','nǎinai','danh','bà nội','奶奶身体很好。']],
+names:[['小叶','Xiǎoyè','Tiểu Diệp'],['直美','Zhíměi','Trực Mỹ']],
+lines:[['小王','安娜，你想不想家？','Ānnà, nǐ xiǎng bu xiǎng jiā?','An-na, bạn có nhớ nhà không?'],
+['安娜','当然想。','Dāngrán xiǎng.','Đương nhiên là nhớ.'],
+['小王','你家有几口人？','Nǐ jiā yǒu jǐ kǒu rén?','Nhà bạn có mấy người?'],
+['安娜','四口人：爸爸、妈妈、哥哥和我。','Sì kǒu rén: bàba, māma, gēge hé wǒ.','Bốn người: bố, mẹ, anh trai và mình.'],
+['小王','你父亲做什么工作？','Nǐ fùqin zuò shénme gōngzuò?','Bố bạn làm nghề gì?'],
+['安娜','他是医生，在医院工作。','Tā shì yīshēng, zài yīyuàn gōngzuò.','Bố mình là bác sĩ, làm ở bệnh viện.'],
+['小王','你母亲呢？','Nǐ mǔqin ne?','Còn mẹ bạn?'],
+['安娜','她是记者。这是她的名片。','Tā shì jìzhě. Zhè shì tā de míngpiàn.','Mẹ mình là nhà báo. Đây là danh thiếp của mẹ.'],
+['小王','你哥哥今年多大？','Nǐ gēge jīnnián duō dà?','Anh bạn năm nay bao nhiêu tuổi?'],
+['安娜','二十五岁，他是公司职员。','Èrshíwǔ suì, tā shì gōngsī zhíyuán.','Hai mươi lăm tuổi, anh ấy là nhân viên công ty.'],
+['小王','你看，这是我儿子，今年六岁。','Nǐ kàn, zhè shì wǒ érzi, jīnnián liù suì.','Bạn xem, đây là con trai mình, năm nay sáu tuổi.'],
+['安娜','这孩子真可爱！','Zhè háizi zhēn kě’ài!','Thằng bé đáng yêu thật!']],
+gram:[{pt:'……几口人？',vi:'Hỏi số người trong gia đình dùng 口. Các trường hợp khác hỏi số người dùng 个.',ex:[['你家有几口人？——我家有五口人。','Nǐ jiā yǒu jǐ kǒu rén? — Wǒ jiā yǒu wǔ kǒu rén.','Nhà bạn có mấy người? — Nhà tôi có năm người.']]},
+{pt:'Hỏi nghề nghiệp',vi:'……做什么工作？ hoặc ……是做什么工作的？ Trả lời: ……是 + nghề.',ex:[['他做什么工作？——他是司机。','Tā zuò shénme gōngzuò? — Tā shì sījī.','Anh ấy làm nghề gì? — Anh ấy là tài xế.'],['你是做什么工作的？——我是记者。','Nǐ shì zuò shénme gōngzuò de? — Wǒ shì jìzhě.','Bạn làm nghề gì? — Tôi là nhà báo.']]},
+{pt:'Hỏi tuổi',vi:'Người lớn tuổi: 您多大年纪？ Trẻ dưới 10 tuổi: 你几岁？ Người cùng lứa, người trẻ: 你多大？ / 你今年多大？',ex:[['你爷爷今年多大年纪？','Nǐ yéye jīnnián duō dà niánjì?','Ông bạn năm nay bao nhiêu tuổi?'],['你儿子今年几岁？','Nǐ érzi jīnnián jǐ suì?','Con trai anh năm nay mấy tuổi?']]},
+{pt:'Bỏ 岁',vi:'Số tuổi có thể trực tiếp làm vị ngữ; khi ngữ cảnh rõ, trên 10 tuổi có thể bỏ 岁 (我母亲今年五十八). Dưới 10 tuổi không bỏ được.',ex:[['我母亲今年五十八。','Wǒ mǔqin jīnnián wǔshíbā.','Mẹ tôi năm nay 58 tuổi.']]},
+{pt:'大哥, 二哥',vi:'大哥 (大姐) gọi anh (chị) cả; tiếp theo là 二哥 (二姐)…',ex:[['大哥三十二，二哥二十九。','Dà gē sānshí’èr, èr gē èrshíjiǔ.','Anh cả 32 tuổi, anh hai 29 tuổi.']]},
+{pt:'这/那 + danh từ',vi:'Đại từ chỉ định 这, 那 có thể đi thẳng với danh từ, không cần lượng từ.',ex:[['这孩子真可爱。','Zhè háizi zhēn kě’ài.','Đứa bé này thật đáng yêu.']]}],
+chars:[{c:'家',p:'jiā',n:10,r:'宀 (miên – mái nhà)',s:'Trên – dưới: 宀 + 豕',t:'宀 phủ cả chữ; 豕 bên dưới có nhiều nét phẩy, nét mác cuối kéo dài.',w:'家、想家'},
+{c:'口',p:'kǒu',n:3,r:'口 (khẩu – miệng)',s:'Chữ độc thể',t:'Sổ, ngang gập, ngang đóng đáy. Không viết thành vòng tròn.',w:'几口人、门口'},
+{c:'工',p:'gōng',n:3,r:'工 (công)',s:'Chữ độc thể',t:'Ngang ngắn, sổ, ngang dài ở dưới.',w:'工作'},
+{c:'作',p:'zuò',n:7,r:'亻 (nhân đứng – người)',s:'Trái – phải: 亻 + 乍',t:'乍: phẩy, ngang, sổ, rồi hai nét ngang ngắn bên phải.',w:'工作'}],
+talk:[['Hỏi bạn mới nhà có mấy người.','你家有几口人？'],['Giới thiệu nghề của bố: bác sĩ, làm ở bệnh viện.','我父亲是医生，他在医院工作。'],['Hỏi tuổi bà của bạn mình một cách lịch sự.','你奶奶今年多大年纪？'],['Hỏi một bé gái mấy tuổi.','你几岁？']],
+qs:[{t:'mc',q:'你家有几___人？',o:['口','个','位','本'],k:0,e:'Hỏi số người trong gia đình: 几口人.'},
+{t:'mc',q:'Hỏi tuổi một bé 5 tuổi:',o:['你几岁？','您多大年纪？','你多大年纪？','你几口人？'],k:0,e:'Trẻ dưới 10 tuổi: 你几岁？'},
+{t:'mc',q:'Hỏi tuổi ông của bạn (lịch sự):',o:['你爷爷今年多大年纪？','你爷爷今年几岁？','你爷爷今年几口？','你爷爷有几岁？'],k:0,e:'Người lớn tuổi: 多大年纪.'},
+{t:'mc',q:'你父亲做什么工作？——______',o:['他是医生。','他在家。','他五十岁。','他很好。'],k:0,e:'Hỏi nghề → trả lời 是 + nghề.'},
+{t:'mc',q:'“我母亲今年五十八。” — câu này:',o:['Đúng: trên 10 tuổi có thể bỏ 岁','Sai: phải có 岁','Sai: phải có 是','Sai: phải nói 五十八年'],k:0,e:'Ngữ cảnh rõ, trên 10 tuổi có thể bỏ 岁.'},
+{t:'mc',q:'独生女 nghĩa là:',o:['con gái một','chị em gái','con gái út','con dâu'],k:0,e:'独生女: con gái duy nhất.'},
+{t:'mc',q:'Đây là ___ tôi, năm nay 10 tuổi (con trai). 这是我___。',o:['儿子','女儿','父亲','哥哥'],k:0,e:'儿子: con trai.'},
+{t:'order',q:'Sắp xếp thành câu hỏi đúng.',w:['你','家','有','几','口','人'],e:'你家有几口人？'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['他','在','公司','工作'],e:'他在公司工作。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['这','孩子','真','可爱'],e:'这孩子真可爱。'},
+{t:'mc',a:'我家有五口人。',q:'Nghe: Nhà người nói có mấy người?',o:['5 người','4 người','3 người','6 người'],k:0,e:'五口人: 5 người.'},
+{t:'mc',a:'我母亲在医院工作，她是医生。',q:'Nghe: Mẹ người nói làm nghề gì?',o:['bác sĩ','nhà báo','nhân viên công ty','giáo viên'],k:0,e:'医生: bác sĩ.'},
+{t:'tf',q:'大哥 là anh cả trong nhà.',k:true,e:'Đúng.'},
+{t:'tf',q:'Hỏi tuổi người lớn tuổi nên dùng “你几岁？”.',k:false,e:'Sai: dùng 您多大年纪？'}]},
+
+{no:10,zh:'现在几点',vi:'Bây giờ mấy giờ',
+vocab:[['现在','xiànzài','danh','bây giờ, hiện nay','现在几点？'],['点','diǎn','lượng','giờ','七点'],['刻','kè','lượng','khắc, 15 phút','八点一刻'],['早饭','zǎofàn','danh','bữa sáng','我七点吃早饭。'],['半','bàn','số','nửa, rưỡi','七点半'],['时候','shíhou','danh','khi, lúc','你什么时候上课？'],['上课','shàng kè','động','vào học, lên lớp','我八点上课。'],['从……到……','cóng…dào…','','từ … đến …','从八点到十二点'],['上午','shàngwǔ','danh','buổi sáng','上午我上课。'],['今天','jīntiān','danh','hôm nay','今天星期五。'],['月','yuè','danh','tháng','十月'],['号(日)','hào (rì)','danh','ngày','今天几号？'],['星期','xīngqī','danh','tuần lễ, thứ','今天星期几？'],['星期天(日)','xīngqītiān (rì)','danh','chủ nhật','星期天我休息。'],['吧','ba','trợ','(hỏi xác nhận điều phỏng đoán)','明天是星期六吧？'],['咱们','zánmen','đại','chúng mình, chúng ta','咱们去长城吧。'],['啊','a','trợ','(cuối câu, biểu thị tình cảm)','好啊！'],['出发','chūfā','động','xuất phát, lên đường','什么时候出发？'],['行','xíng','động/tính','được, đồng ý','行！'],['见面','jiàn miàn','động','gặp mặt','咱们几点见面？'],['差','chà','động','thiếu, kém','差五分八点'],['分','fēn','lượng','phút','九点十分'],['门口','ménkǒu','danh','cổng, cửa','我在门口等你。'],['等','děng','động','đợi, chờ','请等一下儿。'],['早上','zǎoshang','danh','buổi sáng (sớm)','早上我六点起床。'],['起','qǐ','động','dậy, thức dậy','你几点起床？'],['床','chuáng','danh','giường','他在床上睡觉。'],['下课','xià kè','động','tan học','十二点下课。'],['午饭','wǔfàn','danh','bữa trưa','我在食堂吃午饭。'],['晚饭','wǎnfàn','danh','bữa tối','晚饭我吃面条。'],['年','nián','danh','năm','今年'],['大前天','dàqiántiān','danh','hôm kia nữa (cách đây ba ngày)','大前天是星期一。'],['前天','qiántiān','danh','hôm kia','前天我去书店。'],['昨天','zuótiān','danh','hôm qua','昨天星期四。'],['明天','míngtiān','danh','ngày mai','明天见！'],['后天','hòutiān','danh','ngày kia, ngày mốt','后天我去长城。'],['大后天','dàhòutiān','danh','ngày kìa (ba ngày tới)','大后天是星期天。'],['生日','shēngri','danh','sinh nhật','你的生日是几月几号？']],
+names:[['莉莉','Lìli','Lili']],
+lines:[['大卫','现在几点？','Xiànzài jǐ diǎn?','Bây giờ mấy giờ?'],
+['安娜','现在七点一刻。','Xiànzài qī diǎn yí kè.','Bây giờ bảy giờ mười lăm.'],
+['大卫','你几点吃早饭？','Nǐ jǐ diǎn chī zǎofàn?','Bạn ăn sáng lúc mấy giờ?'],
+['安娜','七点半。我从上午八点到十二点上课。','Qī diǎn bàn. Wǒ cóng shàngwǔ bā diǎn dào shí’èr diǎn shàng kè.','Bảy rưỡi. Mình học từ tám giờ đến mười hai giờ sáng.'],
+['大卫','今天几月几号？','Jīntiān jǐ yuè jǐ hào?','Hôm nay ngày mấy tháng mấy?'],
+['安娜','今天十月十号，星期五。明天是星期六吧？','Jīntiān shí yuè shí hào, xīngqīwǔ. Míngtiān shì xīngqīliù ba?','Hôm nay ngày 10 tháng 10, thứ Sáu. Mai là thứ Bảy nhỉ?'],
+['大卫','是啊。星期天咱们去长城，怎么样？','Shì a. Xīngqītiān zánmen qù Chángchéng, zěnmeyàng?','Ừ. Chủ nhật chúng mình đi Trường Thành, được không?'],
+['安娜','好啊！什么时候出发？','Hǎo a! Shénme shíhou chūfā?','Hay quá! Khi nào xuất phát?'],
+['大卫','早上七点，行吗？','Zǎoshang qī diǎn, xíng ma?','Bảy giờ sáng, được không?'],
+['安娜','行。咱们在哪儿见面？','Xíng. Zánmen zài nǎr jiàn miàn?','Được. Mình gặp nhau ở đâu?'],
+['大卫','差五分七点，我在宿舍门口等你。','Chà wǔ fēn qī diǎn, wǒ zài sùshè ménkǒu děng nǐ.','Bảy giờ kém năm, mình đợi bạn ở cửa ký túc xá.']],
+gram:[{pt:'Cách nói giờ',vi:'8:00 八点 · 8:05 八点五分 / 八点零五 · 8:15 八点一刻 / 八点十五 · 8:30 八点半 / 八点三十 · 8:55 八点五十五 / 差五分九点. Số phút từ 10 trở xuống phải nói 分 (hoặc nói “零…”).',ex:[['现在八点一刻。','Xiànzài bā diǎn yí kè.','Bây giờ 8 giờ 15.'],['差五分九点。','Chà wǔ fēn jiǔ diǎn.','9 giờ kém 5.']]},
+{pt:'Năm, tháng, ngày, thứ',vi:'Năm đọc từng chữ số: 二〇二六年 (èr líng èr liù nián). Tháng: 一月 … 十二月. Thứ: 星期一 … 星期六, 星期天(日). Ngày: khẩu ngữ dùng 号, văn viết dùng 日.',ex:[['今天几月几号？——今天七月二十二号。','Jīntiān jǐ yuè jǐ hào? — Jīntiān qī yuè èrshí’èr hào.','Hôm nay ngày mấy tháng mấy? — Hôm nay 22 tháng 7.']]},
+{pt:'Thứ tự thời gian: lớn → nhỏ',vi:'年 → 月 → 日(星期) → 上午/下午 → 点 → 分 (ngược với tiếng Việt). Từ chỉ thời gian đứng trước động từ.',ex:[['二〇〇二年七月十日上午八点二十分','èr líng líng èr nián qī yuè shí rì shàngwǔ bā diǎn èrshí fēn','8 giờ 20 sáng ngày 10/7/2002'],['我七点吃早饭。','Wǒ qī diǎn chī zǎofàn.','Tôi ăn sáng lúc 7 giờ.']]},
+{pt:'Câu vị ngữ danh từ',vi:'Danh từ, cụm số lượng làm vị ngữ chỉ thời gian, tuổi, quê quán, số lượng…; khẳng định không dùng 是, phủ định phải dùng 不是.',ex:[['现在七点十分。','Xiànzài qī diǎn shí fēn.','Bây giờ 7 giờ 10.'],['二十号不是星期天。','Èrshí hào bú shì xīngqītiān.','Ngày 20 không phải chủ nhật.']]},
+{pt:'吧 và 啊',vi:'吧 cuối câu: đã đoán được nhưng chưa chắc, hỏi lại để xác nhận. 啊 (thanh nhẹ) trong 好啊: khẳng định, tán thành.',ex:[['二十五号是星期天吧？','Èrshíwǔ hào shì xīngqītiān ba?','Ngày 25 là chủ nhật nhỉ?'],['好啊！','Hǎo a!','Hay quá! / Được thôi!']]}],
+chars:[{c:'点',p:'diǎn',n:9,r:'灬 (hỏa – lửa)',s:'Trên – dưới: 占 + 灬',t:'占: sổ, ngang ngắn, rồi 口. Bốn chấm 灬 ở dưới: chấm đầu hướng trái, ba chấm sau hướng phải.',w:'几点、一点儿'},
+{c:'现',p:'xiàn',n:8,r:'王 (vương – ngọc)',s:'Trái – phải: 王 + 见',t:'王 bên trái: nét ngang cuối thành nét hất.',w:'现在'},
+{c:'星',p:'xīng',n:9,r:'日 (nhật – mặt trời)',s:'Trên – dưới: 日 + 生',t:'日 ở trên viết dẹt; 生: phẩy, ngang, ngang, sổ, ngang dài.',w:'星期'},
+{c:'期',p:'qī',n:12,r:'月 (nguyệt)',s:'Trái – phải: 其 + 月',t:'其 bên trái: nét ngang cuối dài, hai chấm dưới; 月 bên phải hẹp và cao.',w:'星期'}],
+talk:[['Hỏi bây giờ mấy giờ; trả lời: 9 giờ 15.','现在几点？——九点一刻。'],['Hỏi hôm nay thứ mấy.','今天星期几？'],['Rủ bạn chủ nhật đi Di Hòa Viên.','星期天咱们去颐和园，怎么样？'],['Hẹn 8 giờ kém 5 đợi bạn ở cổng trường.','差五分八点，我在学校门口等你。']],
+qs:[{t:'mc',q:'8:15 nói là:',o:['八点一刻','八点十五分钟','八刻一点','一刻八点'],k:0,e:'15 phút = 一刻.'},
+{t:'mc',q:'8:30 nói là:',o:['八点半','半八点','八点三刻','八半点'],k:0,e:'Rưỡi: 点 + 半.'},
+{t:'mc',q:'8:55 có thể nói là:',o:['差五分九点','差五分八点','九点差五','八点差五分'],k:0,e:'差 + số phút + giờ tiếp theo.'},
+{t:'mc',q:'Năm 2026 đọc là:',o:['二〇二六年 (đọc từng chữ số)','二十六年','二千二十六年','两〇二六年'],k:0,e:'Năm đọc từng chữ số: èr líng èr liù nián.'},
+{t:'mc',q:'Trật tự đúng:',o:['二〇二六年十月十号上午九点','上午九点十号十月二〇二六年','十号十月二〇二六年上午九点','九点上午十号十月二〇二六年'],k:0,e:'Thời gian xếp từ lớn đến nhỏ.'},
+{t:'mc',q:'今天几月几号？——______',o:['今天十月十号。','今天星期五。','现在十点。','今天十号月十。'],k:0,e:'Hỏi ngày tháng: 几月几号.'},
+{t:'mc',q:'Chủ nhật là:',o:['星期天','星期七','星期一','星期零'],k:0,e:'星期天 hoặc 星期日.'},
+{t:'mc',q:'明天是星期六___？ (đoán vậy, hỏi lại để xác nhận)',o:['吧','呢','啊','什么'],k:0,e:'吧 biểu thị phỏng đoán.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我','七点半','吃','早饭'],e:'我七点半吃早饭。',alt:['七点半我吃早饭']},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我','在','宿舍','门口','等','你'],e:'我在宿舍门口等你。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['今天','不','是','星期天'],e:'今天不是星期天。'},
+{t:'mc',a:'我从上午八点到十二点上课。',q:'Nghe: Người nói học lúc nào?',o:['8 giờ đến 12 giờ sáng','8 giờ đến 2 giờ chiều','12 giờ trưa','8 giờ tối'],k:0,e:'从上午八点到十二点.'},
+{t:'mc',a:'差五分九点。',q:'Nghe và chọn giờ đúng.',o:['8:55','9:05','5:09','9:55'],k:0,e:'9 giờ kém 5 = 8:55.'},
+{t:'tf',q:'Câu “今天星期五。” không cần động từ 是.',k:true,e:'Đúng: câu vị ngữ danh từ.'},
+{t:'tf',q:'Trong khẩu ngữ, ngày thường nói bằng 号; văn viết dùng 日.',k:true,e:'Đúng.'}]}
+);
+
+/* ===== Bài 11–15 ===== */
+L.push(
+{no:11,zh:'办公楼在教学楼北边',vi:'Tòa hành chính ở phía bắc giảng đường',
+vocab:[['里边','lǐbian','danh','bên trong','学校里边有银行。'],['教学楼','jiàoxuélóu','danh','tòa nhà dạy học, giảng đường','教学楼很新。'],['办公楼','bàngōnglóu','danh','tòa nhà văn phòng, tòa hành chính','办公楼在哪儿？'],['北边','běibian','danh','phía bắc','食堂在宿舍北边。'],['西边','xībian','danh','phía tây','图书馆在西边。'],['南边','nánbian','danh','phía nam','邮局在学校南边。'],['附近','fùjìn','danh','lân cận, gần đây','附近有银行吗？'],['饭馆儿','fànguǎnr','danh','nhà hàng, quán ăn','附近有很多饭馆儿。'],['东边','dōngbian','danh','phía đông','东边有一个商店。'],['还','hái','phó','vẫn, còn','还有一个书店。'],['电影','diànyǐng','danh','phim, điện ảnh','这个电影很好。'],['电影院','diànyǐngyuàn','danh','rạp chiếu phim','电影院在哪儿？'],['对面','duìmiàn','danh','phía đối diện','银行对面是邮局。'],['药','yào','danh','thuốc','医院里有药。'],['旁边','pángbiān','danh','bên cạnh','书店旁边是商店。'],['茶叶','cháyè','danh','lá trà, trà','我买茶叶。'],['们','men','hậu tố','(hậu tố số nhiều chỉ người)','朋友们'],['照片','zhàopiàn','danh','ảnh chụp','这是我家的照片。'],['左边','zuǒbian','danh','bên trái','左边是我哥哥。'],['右边','yòubian','danh','bên phải','右边是我姐姐。'],['中间','zhōngjiān','danh','giữa, chỗ giữa','中间是我。'],['后边','hòubian','danh','phía sau','宿舍后边有食堂。'],['桌子','zhuōzi','danh','cái bàn','桌子上边有书。'],['上边','shàngbian','danh','bên trên','上边的书是我的。'],['台灯','táidēng','danh','đèn bàn','桌子上有一个台灯。'],['张','zhāng','lượng','tờ, tấm, cái (vật phẳng: bàn, giấy, ảnh)','一张照片'],['男','nán','tính','nam','男同学'],['男朋友','nánpéngyou','danh','bạn trai','这是她男朋友。'],['下边','xiàbian','danh','bên dưới','桌子下边是书包。'],['抽屉','chōuti','danh','ngăn kéo','抽屉里有什么？'],['块','kuài','lượng','miếng, mảnh, cục','一块巧克力'],['巧克力','qiǎokèlì','danh','sô-cô-la','我很爱吃巧克力。'],['前边','qiánbian','danh','phía trước','前边是教学楼。'],['鞋','xié','danh','giày','床下边是我的鞋。'],['眼镜','yǎnjìng','danh','kính đeo mắt','我的眼镜在哪儿？'],['闹钟','nàozhōng','danh','đồng hồ báo thức','闹钟在台灯旁边。']],
+names:[],
+lines:[['安娜','大卫，我们学校里边有什么？','Dàwèi, wǒmen xuéxiào lǐbian yǒu shénme?','Đa-vít, trong trường mình có những gì?'],
+['大卫','有教学楼、办公楼、图书馆和留学生宿舍楼。','Yǒu jiàoxuélóu, bàngōnglóu, túshūguǎn hé liúxuéshēng sùshèlóu.','Có giảng đường, tòa hành chính, thư viện và ký túc xá lưu học sinh.'],
+['安娜','办公楼在哪儿？','Bàngōnglóu zài nǎr?','Tòa hành chính ở đâu?'],
+['大卫','办公楼在教学楼北边，图书馆在办公楼西边。','Bàngōnglóu zài jiàoxuélóu běibian, túshūguǎn zài bàngōnglóu xībian.','Tòa hành chính ở phía bắc giảng đường, thư viện ở phía tây tòa hành chính.'],
+['安娜','学校附近有饭馆儿吗？','Xuéxiào fùjìn yǒu fànguǎnr ma?','Gần trường có quán ăn không?'],
+['大卫','有很多饭馆儿和商店，东边还有一个电影院。','Yǒu hěn duō fànguǎnr hé shāngdiàn, dōngbian hái yǒu yí ge diànyǐngyuàn.','Có nhiều quán ăn và cửa hàng, phía đông còn có một rạp chiếu phim.'],
+['安娜','这是你的桌子吧？桌子上边有什么？','Zhè shì nǐ de zhuōzi ba? Zhuōzi shàngbian yǒu shénme?','Đây là bàn của bạn nhỉ? Trên bàn có gì thế?'],
+['大卫','有一本书、一个台灯，还有一张照片。','Yǒu yì běn shū, yí ge táidēng, hái yǒu yì zhāng zhàopiàn.','Có một quyển sách, một cái đèn bàn, còn có một tấm ảnh.'],
+['安娜','照片上，左边是谁？','Zhàopiàn shang, zuǒbian shì shuí?','Trong ảnh, bên trái là ai?'],
+['大卫','左边是我姐姐，右边是她男朋友。','Zuǒbian shì wǒ jiějie, yòubian shì tā nánpéngyou.','Bên trái là chị mình, bên phải là bạn trai chị ấy.'],
+['安娜','抽屉里有什么？','Chōuti li yǒu shénme?','Trong ngăn kéo có gì?'],
+['大卫','有一块巧克力，请你吃！','Yǒu yí kuài qiǎokèlì, qǐng nǐ chī!','Có một miếng sô-cô-la, mời bạn ăn!']],
+gram:[{pt:'Phương vị từ',vi:'Từ chỉ phương hướng, vị trí: 上边, 下边, 里边, 前边, 后边, 左边, 右边, 旁边, 对面, 中间, 东边, 南边, 西边, 北边. Dùng như danh từ (làm chủ ngữ, tân ngữ, định ngữ). Danh từ + phương vị từ không cần 的: 桌子上边, 学校东边. Phương vị từ làm định ngữ thì thêm 的: 上边的书.',ex:[['左边是小雨，右边是英男。','Zuǒbian shì Xiǎoyǔ, yòubian shì Yīngnán.','Bên trái là Tiểu Vũ, bên phải là Anh Nam.'],['上边的书是我的。','Shàngbian de shū shì wǒ de.','Cuốn sách ở trên là của tôi.']]},
+{pt:'Câu tồn tại: 在 / 有 / 是',vi:'① Người/vật + 在 + nơi chốn. ② Nơi chốn + 有 + người/vật. ③ Nơi chốn + 是 + người/vật.',ex:[['保罗在西蒙后边。','Bǎoluó zài Xīméng hòubian.','Paul ở sau Simon.'],['学校附近有很多饭馆儿。','Xuéxiào fùjìn yǒu hěn duō fànguǎnr.','Gần trường có nhiều quán ăn.'],['桌子下边是我的书包。','Zhuōzi xiàbian shì wǒ de shūbāo.','Dưới bàn là cặp sách của tôi.']]},
+{pt:'有 và 是 khác nhau',vi:'Câu 有 chỉ cho biết ở đó có cái gì (tân ngữ thường không xác định). Câu 是 cho biết cái ở đó là gì; tân ngữ có thể xác định. Không nói “图书馆对面有我们学校”, phải nói “图书馆对面是我们学校”.',ex:[['图书馆对面是我们学校。','Túshūguǎn duìmiàn shì wǒmen xuéxiào.','Đối diện thư viện là trường chúng tôi.']]},
+{pt:'还 (còn)',vi:'还 + 有…: ngoài cái đã nói, còn có thêm.',ex:[['东边还有一个电影院。','Dōngbian hái yǒu yí ge diànyǐngyuàn.','Phía đông còn có một rạp chiếu phim.']]}],
+chars:[{c:'边',p:'biān',n:5,r:'辶 (sước – bước đi)',s:'Nửa bao: 力 + 辶',t:'Viết 力 trước, 辶 sau cùng; nét mác của 辶 kéo dài đỡ 力.',w:'旁边、左边'},
+{c:'东',p:'dōng',n:5,r:'一 (nhất)',s:'Chữ độc thể',t:'Ngang, phẩy gập, sổ móc, rồi phẩy và chấm ở hai bên.',w:'东边、东西'},
+{c:'南',p:'nán',n:9,r:'十 (thập)',s:'Trên – dưới: 十 + 冂 + 丷 + 干',t:'十 ở trên; khung 冂 bao lấy hai chấm và chữ 干.',w:'南边'},
+{c:'北',p:'běi',n:5,r:'匕 (chủy)',s:'Trái – phải',t:'Bên trái: sổ, ngang, hất. Bên phải: phẩy, rồi sổ cong có móc.',w:'北边、北京'}],
+talk:[['Mô tả: thư viện ở phía tây tòa hành chính.','图书馆在办公楼西边。'],['Hỏi gần đây có ngân hàng không.','附近有银行吗？'],['Mô tả bàn học: trên bàn có một cái đèn bàn và một tấm ảnh.','我的桌子上边有一个台灯和一张照片。'],['Giới thiệu ảnh: ở giữa là tôi, bên trái là bạn trai của chị tôi.','中间是我，左边是我姐姐的男朋友。']],
+qs:[{t:'mc',q:'学校附近___很多饭馆儿。',o:['有','在','给','离'],k:0,e:'Nơi chốn + 有 + người/vật.'},
+{t:'mc',q:'保罗___西蒙后边。',o:['在','有','是','离'],k:0,e:'Người + 在 + nơi chốn.'},
+{t:'mc',q:'Câu nào SAI?',o:['图书馆对面有我们学校。','图书馆对面是我们学校。','我们学校在图书馆对面。','图书馆对面有一个书店。'],k:0,e:'Tân ngữ xác định (我们学校) không dùng với 有; dùng 是.'},
+{t:'mc',q:'Câu nào đúng?',o:['桌子上边有一本书。','一本书有桌子上边。','桌子上边在一本书。','有桌子上边一本书。'],k:0,e:'Nơi chốn + 有 + vật.'},
+{t:'mc',q:'“cuốn sách ở bên trên” nói là:',o:['上边的书','上边书','书的上边','的上边书'],k:0,e:'Phương vị từ làm định ngữ phải thêm 的. (书的上边 là “phía trên cuốn sách”.)'},
+{t:'mc',q:'Ngược với 南边 là:',o:['北边','东边','西边','旁边'],k:0,e:'南 nam – 北 bắc.'},
+{t:'mc',q:'一___照片',o:['张','本','瓶','杯'],k:0,e:'Vật phẳng (ảnh, bàn, giấy) dùng 张.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['办公楼','在','教学楼','北边'],e:'办公楼在教学楼北边。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['抽屉','里','有','一','块','巧克力'],e:'抽屉里有一块巧克力。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['电影院','对面','是','一个','药店'],e:'电影院对面是一个药店。'},
+{t:'mc',a:'左边是我姐姐，右边是她男朋友。',q:'Nghe: Bên phải là ai?',o:['bạn trai của chị gái','chị gái','bạn trai của tôi','em gái'],k:0,e:'右边是她男朋友.'},
+{t:'mc',a:'学校东边还有一个电影院。',q:'Nghe: Rạp chiếu phim ở đâu?',o:['phía đông trường','phía tây trường','đối diện trường','trong trường'],k:0,e:'学校东边: phía đông trường.'},
+{t:'tf',q:'“学校东边” không cần thêm “的”.',k:true,e:'Đúng: danh từ + phương vị từ không cần 的.'},
+{t:'tf',q:'Câu “Nơi chốn + 有 + vật” chỉ cho biết ở đó có cái gì.',k:true,e:'Đúng.'}]},
+
+{no:12,zh:'要红的还是要蓝的',vi:'Lấy cái đỏ hay cái xanh',
+vocab:[['支','zhī','lượng','cây (bút, thuốc lá…)','两支笔'],['圆珠笔','yuánzhūbǐ','danh','bút bi','买一支圆珠笔。'],['红','hóng','tính','đỏ','红的'],['还是','háishi','liên','hay là','你要红的还是蓝的？'],['蓝','lán','tính','xanh lam','我要蓝的。'],['样','yàng','lượng','loại, kiểu','一样一支'],['别的','biéde','đại','khác, cái khác','还要别的吗？'],['了','le','trợ','(trợ từ: biểu thị thay đổi)','不要了。'],['卖','mài','động','bán','哪儿卖啤酒？'],['再','zài','phó','lại, nữa','再要一瓶。'],['听','tīng','lượng','hộp, lon','两听可口可乐'],['一共','yígòng','phó','cả thảy, tổng cộng','一共多少钱？'],['给','gěi','động','cho, đưa','给你钱。'],['零钱','língqián','danh','tiền lẻ','您有零钱吗？'],['找(钱)','zhǎo (qián)','động','thối lại (tiền)','找您五块。'],['零(〇)','líng','số','số không; lẻ','十块零五分'],['数','shǔ','động','đếm','请数一下儿。'],['橘子','júzi','danh','quả quýt','橘子很甜。'],['斤','jīn','lượng','cân (= 0,5 kg)','一斤橘子'],['东西','dōngxi','danh','đồ, đồ vật, thứ','我买东西。'],['甜','tián','tính','ngọt','甜不甜？'],['尝','cháng','động','nếm','您尝一下儿。'],['西红柿','xīhóngshì','danh','cà chua','西红柿怎么卖？'],['怎么','zěnme','đại','thế nào, sao, như thế nào','怎么卖？'],['新鲜','xīnxiān','tính','tươi','西红柿很新鲜。'],['摘','zhāi','động','hái, bẻ','今天早上摘的。'],['酸','suān','tính','chua','橘子有点儿酸。'],['辆','liàng','lượng','chiếc (xe)','一辆自行车'],['自行车','zìxíngchē','danh','xe đạp','这是谁的自行车？'],['铅笔','qiānbǐ','danh','bút chì','这是铅笔。'],['苹果','píngguǒ','danh','táo tây','我要苹果。'],['凉','liáng','tính','mát, lạnh','我要凉的。'],['热','rè','tính','nóng','我要热的。'],['短','duǎn','tính','ngắn','我要短的。']],
+names:[['青岛','Qīngdǎo','Thanh Đảo (tên thành phố, nhãn hiệu bia)']],
+lines:[['安娜','买两支圆珠笔。','Mǎi liǎng zhī yuánzhūbǐ.','Cho tôi mua hai cây bút bi.'],
+['售货员','要红的还是要蓝的？','Yào hóng de háishi yào lán de?','Chị lấy cây đỏ hay cây xanh?'],
+['安娜','一样一支。','Yí yàng yì zhī.','Mỗi loại một cây.'],
+['售货员','还要别的吗？','Hái yào biéde ma?','Chị còn lấy gì khác không?'],
+['安娜','有青岛啤酒吗？','Yǒu Qīngdǎo píjiǔ ma?','Có bia Thanh Đảo không?'],
+['售货员','有，要几瓶？','Yǒu, yào jǐ píng?','Có, chị lấy mấy chai?'],
+['安娜','要两瓶，再要一听可口可乐。一共多少钱？','Yào liǎng píng, zài yào yì tīng Kěkǒukělè. Yígòng duōshao qián?','Lấy hai chai, thêm một lon Coca nữa. Tất cả bao nhiêu tiền?'],
+['售货员','十二块五。','Shí’èr kuài wǔ.','Mười hai tệ rưỡi.'],
+['安娜','给你钱。','Gěi nǐ qián.','Tiền đây.'],
+['售货员','您这是二十块，找您七块五。','Nín zhè shì èrshí kuài, zhǎo nín qī kuài wǔ.','Của chị đây là hai mươi tệ, thối lại chị bảy tệ rưỡi.'],
+['安娜','橘子多少钱一斤？甜不甜？','Júzi duōshao qián yì jīn? Tián bu tián?','Quýt bao nhiêu tiền một cân? Có ngọt không?'],
+['卖东西的','大的四块，小的三块。您尝一下儿，不甜不要钱。','Dà de sì kuài, xiǎo de sān kuài. Nín cháng yíxiàr, bù tián bú yào qián.','Quả to bốn tệ, quả nhỏ ba tệ. Chị nếm thử đi, không ngọt không lấy tiền.'],
+['安娜','西红柿怎么卖？','Xīhóngshì zěnme mài?','Cà chua bán thế nào?'],
+['卖东西的','两块五一斤，今天早上摘的，新鲜极了！','Liǎng kuài wǔ yì jīn, jīntiān zǎoshang zhāi de, xīnxiān jí le!','Hai tệ rưỡi một cân, sáng nay mới hái, tươi lắm!']],
+gram:[{pt:'Cấu trúc 的 (的字结构)',vi:'Danh từ, đại từ, tính từ, động từ + 的 tạo thành cụm dùng như danh từ (lược danh từ đã biết): 红的 = cái màu đỏ, 我的 = của tôi, 今天摘的 = (quả) hái hôm nay.',ex:[['这本书是西蒙的。','Zhè běn shū shì Xīméng de.','Cuốn sách này là của Simon.'],['大的三块钱一斤。','Dà de sān kuài qián yì jīn.','Loại to ba tệ một cân.']]},
+{pt:'Câu hỏi lựa chọn: A 还是 B？',vi:'Nối hai khả năng bằng 还是 để người nghe chọn. Không thêm 吗.',ex:[['你要红的还是要蓝的？——我要红的。','Nǐ yào hóng de háishi yào lán de? — Wǒ yào hóng de.','Bạn lấy cái đỏ hay cái xanh? — Tôi lấy cái đỏ.'],['你是日本人还是韩国人？','Nǐ shì Rìběnrén háishi Hánguórén?','Bạn là người Nhật hay người Hàn?']]},
+{pt:'Đếm tiền',vi:'元/角/分 (viết) = 块/毛/分 (nói). 10,50 = 十块五(毛); 10,58 = 十块五毛八(分); 10,09 = 十块零九分. Chỉ có một đơn vị thì thêm 钱: 十块钱, 五毛钱. Số “2” đứng một mình nói 两: 两块, 两毛, 两分; ở cuối thì nói 二: 两块二.',ex:[['十二块零二','shí’èr kuài líng èr','12,02 tệ'],['两块二毛二','liǎng kuài èr máo èr','2,22 tệ']]},
+{pt:'给你钱 (câu hai tân ngữ)',vi:'给 + người (tân ngữ gián tiếp) + vật (tân ngữ trực tiếp).',ex:[['给你钱。','Gěi nǐ qián.','Đưa anh tiền.']]},
+{pt:'不要了 · 怎么卖？ · 一样一支',vi:'了 cuối câu biểu thị tình hình thay đổi (vừa rồi định mua, giờ thì không). 怎么卖？ hỏi giá. 一样一支: mỗi loại một cây.',ex:[['不要了，谢谢。','Bú yào le, xièxie.','Thôi không lấy nữa, cảm ơn.']]}],
+chars:[{c:'红',p:'hóng',n:6,r:'纟 (mịch – sợi tơ)',s:'Trái – phải: 纟 + 工',t:'纟 viết 3 nét: gập, gập, hất. 工 bên phải nhỏ, nét ngang dưới thành nét hất nhẹ.',w:'红的、西红柿'},
+{c:'还',p:'hái',n:7,r:'辶 (sước – bước đi)',s:'Nửa bao: 不 + 辶',t:'Viết 不 trước, 辶 sau cùng.',w:'还是、还要'},
+{c:'卖',p:'mài',n:8,r:'十 (thập)',s:'Trên – dưới: 十 + 买',t:'Chỉ khác 买 (mua) ở chữ 十 phía trên: “bán” thì có thêm 十.',w:'卖、哪儿卖'},
+{c:'给',p:'gěi',n:9,r:'纟 (mịch – sợi tơ)',s:'Trái – phải: 纟 + 合',t:'合: mái 人 ở trên, một nét ngang, 口 ở dưới.',w:'给你、给我'}],
+talk:[['Người bán hỏi bạn lấy cái đỏ hay cái xanh; bạn lấy cái xanh.','要红的还是要蓝的？——要蓝的。'],['Hỏi giá quýt một cân.','橘子多少钱一斤？'],['Hỏi cà chua có tươi không (câu hỏi chính phản).','西红柿新鲜不新鲜？'],['Đưa tiền và hỏi người mua có tiền lẻ không.','您有零钱吗？']],
+qs:[{t:'mc',q:'你要红的___蓝的？',o:['还是','或者','和','吗'],k:0,e:'Câu hỏi lựa chọn dùng 还是.'},
+{t:'mc',q:'Câu nào SAI?',o:['你喝茶还是喝咖啡吗？','你喝茶还是喝咖啡？','你要大的还是小的？','你去还是我去？'],k:0,e:'Câu hỏi lựa chọn không thêm 吗.'},
+{t:'mc',q:'这本书是___？——是西蒙的。',o:['谁的','谁','哪儿','什么的'],k:0,e:'Hỏi sở hữu: 谁的.'},
+{t:'mc',q:'¥10,09 nói là:',o:['十块零九分','十块九分','十块九','十块九毛'],k:0,e:'Thiếu đơn vị 毛 ở giữa thì thêm 零.'},
+{t:'mc',q:'¥2,20 nói là:',o:['两块二','二块二','两块两','二块两'],k:0,e:'“2” đứng đầu trước lượng từ: 两块; ở cuối: 二.'},
+{t:'mc',q:'¥0,02 nói là:',o:['两分','二分','两毛','零二分'],k:0,e:'Một đơn vị, số 2 nói là 两: 两分.'},
+{t:'mc',q:'橘子______一斤？',o:['多少钱','几钱','怎么样','什么钱'],k:0,e:'…多少钱一斤？'},
+{t:'mc',q:'一___圆珠笔',o:['支','张','本','块'],k:0,e:'Bút dùng 支.'},
+{t:'mc',q:'“不要了” — 了 ở đây biểu thị:',o:['tình hình thay đổi (định mua, giờ thôi không mua)','hành động đã xong','câu hỏi','mệnh lệnh'],k:0,e:'了 cuối câu: thay đổi tình hình.'},
+{t:'order',q:'Sắp xếp thành câu hỏi đúng.',w:['西红柿','怎么','卖'],e:'西红柿怎么卖？'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['大','的','四块钱','一斤'],e:'大的四块钱一斤。'},
+{t:'mc',a:'一样一支。',q:'Nghe: Người mua muốn gì?',o:['mỗi loại một cây','một cây màu đỏ','hai cây màu xanh','một loại thôi'],k:0,e:'一样一支: mỗi loại một cây.'},
+{t:'mc',a:'您这是五十块，找您三十块零六毛。',q:'Nghe: Tiền thối lại là bao nhiêu?',o:['30,6 tệ','50 tệ','36 tệ','3,06 tệ'],k:0,e:'三十块零六毛 = 30,6 tệ.'},
+{t:'tf',q:'1 斤 = 0,5 kg.',k:true,e:'Đúng.'},
+{t:'tf',q:'Câu hỏi lựa chọn với 还是 vẫn phải thêm 吗 ở cuối.',k:false,e:'Sai: không thêm 吗.'}]},
+
+{no:13,zh:'您给我参谋参谋',vi:'Góp ý giúp tôi với',
+vocab:[['想','xiǎng','trợ động','muốn','我想买个随身听。'],['随身听','suíshēntīng','danh','máy nghe nhạc cầm tay (walkman)','这个随身听很好。'],['给','gěi','giới','cho, giúp (ai)','您给我介绍介绍。'],['左右','zuǒyòu','trợ','khoảng, chừng','五百块左右'],['牌子','páizi','danh','nhãn hiệu','这个牌子很好。'],['质量','zhìliàng','danh','chất lượng','质量怎么样？'],['又……又……','yòu…yòu…','','vừa… vừa…','又好又便宜'],['价钱','jiàqian','danh','giá tiền','价钱不贵。'],['便宜','piányi','tính','rẻ','便宜点儿吧。'],['样子','yàngzi','danh','dáng, kiểu, mẫu','样子很好看。'],['好看','hǎokàn','tính','đẹp mắt, đẹp','这件衬衣很好看。'],['双','shuāng','lượng','đôi, cặp','一双鞋'],['号','hào','lượng','cỡ, số','这双鞋多大号？'],['可以','kěyǐ','trợ động','có thể, được','我可以试试吗？'],['试','shì','động','thử','试一下儿。'],['有点儿','yǒudiǎnr','phó','có chút, hơi','有点儿贵。'],['一点儿','yìdiǎnr','số lượng','một chút, một ít','大一点儿'],['合适','héshì','tính','vừa vặn, thích hợp','这双鞋很合适。'],['件','jiàn','lượng','chiếc, cái (áo, việc)','一件衬衣'],['白','bái','tính','trắng','白的'],['真丝','zhēnsī','danh','tơ tằm, tơ thật','真丝衬衣'],['衬衣','chènyī','danh','áo sơ mi','这件衬衣多少钱？'],['颜色','yánsè','danh','màu sắc','有别的颜色吗？'],['只','zhǐ','phó','chỉ','只有这一种。'],['种','zhǒng','lượng','loại, hạng','这种颜色'],['用','yòng','động','dùng','我可以用用吗？'],['算','suàn','động','tính','请算一下儿。'],['条','tiáo','lượng','(vật dài, hẹp: quần, đường…) chiếc, cái','一条裤子'],['裤子','kùzi','danh','cái quần','这条裤子有点儿长。'],['乱','luàn','tính','lộn xộn, lung tung','房间有点儿乱。'],['老','lǎo','tính','già','我爷爷很老了。'],['带','dài','động','dẫn, dắt, mang','带雨伞吗？'],['雨伞','yǔsǎn','danh','ô, dù','我没有雨伞。']],
+names:[],
+lines:[['大卫','我想买个随身听，您给我介绍介绍。','Wǒ xiǎng mǎi ge suíshēntīng, nín gěi wǒ jièshào jièshào.','Tôi muốn mua một chiếc máy nghe nhạc, chị giới thiệu cho tôi với.'],
+['售货员','您想买多少钱的？','Nín xiǎng mǎi duōshao qián de?','Anh muốn mua loại giá bao nhiêu?'],
+['大卫','五百块左右的。','Wǔbǎi kuài zuǒyòu de.','Loại khoảng năm trăm tệ.'],
+['售货员','您看看这个，质量又好，价钱又便宜。','Nín kànkan zhège, zhìliàng yòu hǎo, jiàqian yòu piányi.','Anh xem thử cái này, chất lượng vừa tốt, giá lại rẻ.'],
+['大卫','样子也挺好看。','Yàngzi yě tǐng hǎokàn.','Kiểu dáng cũng khá đẹp.'],
+['安娜','这双鞋是多大号的？我可以试试吗？','Zhè shuāng xié shì duō dà hào de? Wǒ kěyǐ shìshi ma?','Đôi giày này cỡ bao nhiêu? Tôi thử được không?'],
+['售货员','三十七号的。可以。','Sānshíqī hào de. Kěyǐ.','Cỡ 37. Được chứ.'],
+['安娜','这双有点儿小，有大一点儿的吗？','Zhè shuāng yǒudiǎnr xiǎo, yǒu dà yìdiǎnr de ma?','Đôi này hơi chật, có đôi to hơn một chút không?'],
+['售货员','有，您再试试三十八号的。','Yǒu, nín zài shìshi sānshíbā hào de.','Có, chị thử đôi cỡ 38 xem.'],
+['安娜','这双不大也不小，挺合适。那件白衬衣多少钱？','Zhè shuāng bú dà yě bù xiǎo, tǐng héshì. Nà jiàn bái chènyī duōshao qián?','Đôi này không to không nhỏ, rất vừa. Chiếc sơ mi trắng kia bao nhiêu tiền?'],
+['售货员','二百八。','Èrbǎi bā.','Hai trăm tám mươi.'],
+['安娜','太贵了，便宜点儿吧。','Tài guì le, piányi diǎnr ba.','Đắt quá, bớt chút đi.'],
+['售货员','二百五，怎么样？','Èrbǎi wǔ, zěnmeyàng?','Hai trăm năm mươi, được không?'],
+['安娜','行。','Xíng.','Được.']],
+gram:[{pt:'Động từ lặp lại',vi:'Động từ một âm tiết: AA hoặc A一A (看看, 试一试); hai âm tiết: ABAB (介绍介绍, 休息休息). Biểu thị nhẹ nhàng, thoải mái, thời gian ngắn hoặc làm thử.',ex:[['这双鞋我可以试试吗？','Zhè shuāng xié wǒ kěyǐ shìshi ma?','Đôi giày này tôi thử được không?'],['您给我介绍介绍。','Nín gěi wǒ jièshào jièshào.','Anh giới thiệu cho tôi với.']]},
+{pt:'一点儿 và 有一点儿',vi:'一点儿 (số lượng từ): ① trước danh từ, chỉ số lượng ít: 买点儿东西; ② sau tính từ, chỉ mức độ (so sánh): 大一点儿. 有(一)点儿 (phó từ): đứng trước tính từ/động từ, nghĩa “hơi”, thường mang ý không như ý: 有点儿贵, 有点儿累.',ex:[['有大一点儿的吗？','Yǒu dà yìdiǎnr de ma?','Có cái to hơn một chút không?'],['那件衬衣有点儿贵。','Nà jiàn chènyī yǒudiǎnr guì.','Chiếc sơ mi đó hơi đắt.']]},
+{pt:'又……又……',vi:'Hai tính chất (tình huống) cùng tồn tại: vừa… vừa…',ex:[['这个随身听又好又便宜。','Zhège suíshēntīng yòu hǎo yòu piányi.','Chiếc máy nghe nhạc này vừa tốt vừa rẻ.']]},
+{pt:'Động từ năng nguyện 想, 要',vi:'想: mong muốn, dự định; phủ định 不想. 要: ① muốn (ý chí chủ quan), phủ định 不想; ② cần (yêu cầu khách quan), phủ định 不用.',ex:[['你想去图书馆吗？——我不想去，我想在家看电视。','Nǐ xiǎng qù túshūguǎn ma? — Wǒ bù xiǎng qù, wǒ xiǎng zài jiā kàn diànshì.','Bạn muốn đi thư viện không? — Tôi không muốn, tôi muốn ở nhà xem ti vi.'],['要带雨伞吗？——不用。','Yào dài yǔsǎn ma? — Bú yòng.','Có cần mang ô không? — Không cần.']]},
+{pt:'Lược 一 · 吧 làm mềm câu',vi:'Lượng từ không đứng đầu câu thì có thể bỏ 一: 买个随身听, 买点儿什么. 吧 cuối câu yêu cầu, thương lượng làm giọng nhẹ nhàng: 便宜点儿吧.',ex:[['太贵了，便宜点儿吧。','Tài guì le, piányi diǎnr ba.','Đắt quá, bớt chút đi.']]}],
+chars:[{c:'想',p:'xiǎng',n:13,r:'心 (tâm – lòng)',s:'Trên – dưới: 相 + 心',t:'相 = 木 + 目 ở trên, viết hơi dẹt; 心 ở dưới rộng ra.',w:'想、想家'},
+{c:'试',p:'shì',n:8,r:'讠 (ngôn – lời nói)',s:'Trái – phải: 讠 + 式',t:'式: ngang, 工 nhỏ ở dưới trái, nét xiên móc dài, chấm cuối cùng.',w:'试试'},
+{c:'件',p:'jiàn',n:6,r:'亻 (nhân đứng – người)',s:'Trái – phải: 亻 + 牛',t:'牛: phẩy, ngang, ngang dài, nét sổ xuyên thẳng xuống.',w:'一件衬衣'},
+{c:'衣',p:'yī',n:6,r:'衣 (y – áo)',s:'Chữ độc thể',t:'Chấm, ngang; phần dưới: phẩy, sổ hất, phẩy, mác.',w:'衬衣'}],
+talk:[['Nhờ người bán giới thiệu cho bạn một chiếc máy nghe nhạc.','我想买个随身听，您给我介绍介绍。'],['Hỏi có thể thử chiếc áo này không.','这件衬衣我可以试试吗？'],['Nói đôi giày hơi nhỏ, hỏi có đôi to hơn một chút không.','这双鞋有点儿小，有大一点儿的吗？'],['Mặc cả: đắt quá, bớt chút đi.','太贵了，便宜点儿吧。']],
+qs:[{t:'mc',q:'Câu nào đúng?',o:['这双鞋有点儿小。','这双鞋小有点儿。','这双鞋一点儿小。','这双鞋有小一点儿。'],k:0,e:'有点儿 + tính từ.'},
+{t:'mc',q:'有大______的吗？',o:['一点儿','有点儿','有一点儿','点儿一'],k:0,e:'Tính từ + 一点儿 (so sánh).'},
+{t:'mc',q:'Chiếc sơ mi đó hơi đắt (không như ý): 那件衬衣______。',o:['有点儿贵','贵有点儿','一点儿贵','贵一点儿有'],k:0,e:'有点儿 + tính từ.'},
+{t:'mc',q:'Câu nào dùng 又……又…… đúng?',o:['这个随身听又好又便宜。','这个随身听又好便宜。','这个又随身听好又便宜。','这个随身听好又又便宜。'],k:0,e:'又 + tính từ + 又 + tính từ.'},
+{t:'mc',q:'Dạng lặp lại đúng của 介绍:',o:['介绍介绍','介介绍绍','介绍一介绍','介绍绍'],k:0,e:'Động từ hai âm tiết: ABAB.'},
+{t:'mc',q:'A：你要喝咖啡吗？　B：我______喝咖啡，我要喝牛奶。',o:['不想','不用','不要了','没'],k:0,e:'要 (muốn) phủ định là 不想.'},
+{t:'mc',q:'A：你要买词典吗？　B：______，我有词典。',o:['不用','不会','不是','没有了'],k:0,e:'Không cần: 不用.'},
+{t:'mc',q:'一___衬衣',o:['件','双','张','条'],k:0,e:'Áo dùng 件; quần dùng 条.'},
+{t:'mc',q:'一___鞋',o:['双','件','张','本'],k:0,e:'Giày dùng 双 (đôi).'},
+{t:'order',q:'Sắp xếp thành câu hỏi đúng.',w:['我','可以','试试','吗'],e:'我可以试试吗？'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['太','贵','了','，','便宜','点儿','吧'],e:'太贵了，便宜点儿吧。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['您','给','我','介绍','介绍'],e:'您给我介绍介绍。'},
+{t:'mc',a:'这双不大也不小，挺合适。',q:'Nghe: Đôi giày thế nào?',o:['vừa vặn','hơi nhỏ','hơi to','quá đắt'],k:0,e:'挺合适: rất vừa.'},
+{t:'mc',a:'五百块左右的。',q:'Nghe: Người nói muốn mua loại giá bao nhiêu?',o:['khoảng 500 tệ','dưới 500 tệ','trên 500 tệ','đúng 50 tệ'],k:0,e:'左右: khoảng.'},
+{t:'tf',q:'“有点儿” thường đứng trước tính từ, mang ý không như ý.',k:true,e:'Đúng: 有点儿贵, 有点儿累.'}]},
+
+{no:14,zh:'咱们去尝尝，好吗',vi:'Mình đi ăn thử nhé',
+vocab:[['听说','tīng shuō','động','nghe nói','听说四川菜很好吃。'],['菜','cài','danh','món ăn, thức ăn; rau','这个菜很好吃。'],['好吃','hǎochī','tính','ngon','饺子很好吃。'],['服务员','fúwùyuán','danh','nhân viên phục vụ','服务员，点菜！'],['事','shì','danh','việc, sự việc','今天晚上我有事。'],['菜单','càidān','danh','thực đơn','这是菜单。'],['点','diǎn','động','gọi (món ăn)','请点菜。'],['鱼香肉丝','yúxiāng ròusī','danh','thịt thái sợi xào vị “cá” (món Tứ Xuyên)','来一个鱼香肉丝。'],['麻婆豆腐','mápó dòufu','danh','đậu phụ Ma Bà (món Tứ Xuyên)','麻婆豆腐有点儿辣。'],['碗','wǎn','lượng/danh','bát, chén','两碗米饭'],['辣','là','tính','cay','我喜欢吃辣的。'],['汤','tāng','danh','canh, súp','来一碗汤。'],['饮料','yǐnliào','danh','đồ uống, thức uống','要什么饮料？'],['壶','hú','danh/lượng','ấm, bình','来一壶茶。'],['稍','shāo','phó','hơi, một chút','请稍等。'],['觉得','juéde','động','cảm thấy, thấy','你觉得怎么样？'],['不过','búguò','liên','nhưng, song','好吃是好吃，不过有点儿辣。'],['油','yóu','danh','dầu, mỡ','这个菜油太多。'],['喜欢','xǐhuan','động','thích','你喜欢吃什么？'],['最','zuì','phó','nhất','我最喜欢吃饺子。'],['呀','ya','trợ','(trợ từ ngữ khí)','我呀，都喜欢。'],['咸','xián','tính','mặn','汤有点儿咸。'],['苦','kǔ','tính','đắng','这个茶有点儿苦。'],['就是','jiùshì','liên','chỉ là, chỉ mỗi','都喜欢，就是不喜欢甜的。'],['小姐','xiǎojie','danh','cô (gọi nhân viên nữ trẻ)','小姐，结账！'],['结账','jié zhàng','động','thanh toán','小姐，结账。'],['餐巾纸','cānjīnzhǐ','danh','khăn giấy','给我们两张餐巾纸。'],['付','fù','động','trả (tiền)','我来付钱。'],['请客','qǐng kè','động','mời (khách), thết đãi','今天我请客。'],['以后','yǐhòu','danh','sau này, về sau','以后我请你。'],['唱','chàng','động','hát','你喜欢唱卡拉OK吗？'],['卡拉OK','kǎlā’ōukèi','danh','karaoke','咱们去唱卡拉OK，好吗？'],['有意思','yǒu yìsi','tính','có ý nghĩa, hay, thú vị','这个电影很有意思。'],['汉字','Hànzì','danh','chữ Hán','汉字有点儿难。'],['告诉','gàosu','động','nói cho biết, bảo','他告诉我一个秘密。'],['问题','wèntí','danh','vấn đề, câu hỏi','我有一个问题。'],['问','wèn','động','hỏi','我问老师一个问题。'],['难','nán','tính','khó','汉语难不难？']],
+names:[['四川','Sìchuān','Tứ Xuyên (tên một tỉnh ở Trung Quốc)']],
+lines:[['安娜','听说四川菜很好吃，咱们去尝尝，好吗？','Tīng shuō Sìchuān cài hěn hǎochī, zánmen qù chángchang, hǎo ma?','Nghe nói món Tứ Xuyên ngon lắm, mình đi ăn thử nhé?'],
+['大卫','好啊！什么时候去？','Hǎo a! Shénme shíhou qù?','Hay quá! Khi nào đi?'],
+['安娜','今天晚上怎么样？','Jīntiān wǎnshang zěnmeyàng?','Tối nay được không?'],
+['大卫','今天晚上我有事，明天中午好吗？','Jīntiān wǎnshang wǒ yǒu shì, míngtiān zhōngwǔ hǎo ma?','Tối nay mình có việc, trưa mai nhé?'],
+['服务员','这是菜单，请点菜。','Zhè shì càidān, qǐng diǎn cài.','Đây là thực đơn, mời anh chị gọi món.'],
+['大卫','来一个鱼香肉丝、一个麻婆豆腐，再来两碗米饭。','Lái yí ge yúxiāng ròusī, yí ge mápó dòufu, zài lái liǎng wǎn mǐfàn.','Cho một đĩa thịt xào vị cá, một đĩa đậu phụ Ma Bà, thêm hai bát cơm.'],
+['服务员','要什么饮料？','Yào shénme yǐnliào?','Anh chị dùng đồ uống gì?'],
+['安娜','来一壶茶。','Lái yì hú chá.','Cho một ấm trà.'],
+['服务员','好，请稍等。','Hǎo, qǐng shāo děng.','Vâng, xin đợi một chút.'],
+['大卫','你觉得四川菜好吃吗？','Nǐ juéde Sìchuān cài hǎochī ma?','Bạn thấy món Tứ Xuyên có ngon không?'],
+['安娜','好吃是好吃，不过有点儿辣。','Hǎochī shì hǎochī, búguò yǒudiǎnr là.','Ngon thì ngon, nhưng hơi cay.'],
+['大卫','你最喜欢吃什么菜？','Nǐ zuì xǐhuan chī shénme cài?','Bạn thích ăn món gì nhất?'],
+['安娜','我最喜欢吃饺子。小姐，结账！今天我请客。','Wǒ zuì xǐhuan chī jiǎozi. Xiǎojie, jié zhàng! Jīntiān wǒ qǐng kè.','Mình thích ăn bánh chẻo nhất. Chị ơi, thanh toán! Hôm nay mình mời.'],
+['大卫','好，以后我请你吃韩国菜。','Hǎo, yǐhòu wǒ qǐng nǐ chī Hánguó cài.','Được, lần sau mình mời bạn ăn món Hàn.']],
+gram:[{pt:'……，好吗？',vi:'Đưa ra đề nghị rồi hỏi ý kiến người nghe. Đồng ý: 好啊 / 好.',ex:[['咱们去尝尝，好吗？——好啊！','Zánmen qù chángchang, hǎo ma? — Hǎo a!','Mình đi ăn thử nhé? — Hay quá!'],['今天晚上我有事，明天中午好吗？','Jīntiān wǎnshang wǒ yǒu shì, míngtiān zhōngwǔ hǎo ma?','Tối nay tôi có việc, trưa mai nhé?']]},
+{pt:'来 thay cho 买 / 要',vi:'Ở cửa hàng, nhất là nhà hàng, thường dùng 来 thay 买 hoặc 要 khi gọi món, gọi hàng.',ex:[['来一个鱼香肉丝。','Lái yí ge yúxiāng ròusī.','Cho một đĩa thịt xào vị cá.']]},
+{pt:'Câu hai tân ngữ',vi:'Động từ + tân ngữ gián tiếp (người) + tân ngữ trực tiếp (vật). Các động từ thường gặp: 教, 给, 告诉, 问, 送.',ex:[['小姐给我们两张餐巾纸。','Xiǎojie gěi wǒmen liǎng zhāng cānjīnzhǐ.','Cô phục vụ đưa chúng tôi hai tờ khăn giấy.'],['王老师教我们汉字。','Wáng lǎoshī jiāo wǒmen Hànzì.','Thầy Vương dạy chúng tôi chữ Hán.']]},
+{pt:'A 是 A，不过……',vi:'Thừa nhận một sự thật trước, rồi chuyển ý để nói điều chính.',ex:[['好吃是好吃，不过油太多。','Hǎochī shì hǎochī, búguò yóu tài duō.','Ngon thì ngon, nhưng nhiều dầu mỡ quá.']]},
+{pt:'Câu kiêm ngữ 请',vi:'我请你吃韩国菜: 你 vừa là tân ngữ của 请, vừa là chủ ngữ của 吃.',ex:[['以后我请你吃韩国菜。','Yǐhòu wǒ qǐng nǐ chī Hánguó cài.','Sau này tôi mời bạn ăn món Hàn.']]}],
+chars:[{c:'菜',p:'cài',n:11,r:'艹 (thảo – cỏ)',s:'Trên – dưới: 艹 + 采',t:'艹 ở trên; 采: phẩy, ba chấm, rồi 木 ở dưới.',w:'菜、菜单'},
+{c:'喜',p:'xǐ',n:12,r:'口 (khẩu – miệng)',s:'Trên – dưới: 士 + 口 + 丷 + 一 + 口',t:'Các nét ngang nhiều, viết cách đều; hai 口 trên và dưới đều dẹt.',w:'喜欢'},
+{c:'欢',p:'huān',n:6,r:'欠 (khiếm)',s:'Trái – phải: 又 + 欠',t:'又 bên trái: nét mác cuối thu lại thành chấm. 欠: phẩy, ngang gập, phẩy, mác.',w:'喜欢'},
+{c:'汤',p:'tāng',n:6,r:'氵 (thủy – nước)',s:'Trái – phải: 氵 + 𠃓',t:'Phần phải: ngang gập gập gập móc, rồi hai nét phẩy.',w:'汤、酸辣汤'}],
+talk:[['Rủ bạn đi ăn thử món Tứ Xuyên.','听说四川菜很好吃，咱们去尝尝，好吗？'],['Gọi món: một đĩa thịt xào vị cá, hai bát cơm.','来一个鱼香肉丝，两碗米饭。'],['Nhận xét: món ngon thì ngon, nhưng hơi mặn.','好吃是好吃，不过有点儿咸。'],['Nói hôm nay bạn mời.','今天我请客。']],
+qs:[{t:'mc',q:'听说那个饭馆儿的菜很好吃，咱们去尝尝，______？',o:['好吗','是吗','吗好','怎么'],k:0,e:'Đề nghị + 好吗？'},
+{t:'mc',q:'Gọi món ở nhà hàng, người Trung Quốc thường nói:',o:['来一个麻婆豆腐。','吃一个麻婆豆腐吗。','有一个麻婆豆腐。','是一个麻婆豆腐。'],k:0,e:'来 thay cho 要/买.'},
+{t:'mc',q:'Câu nào đúng?',o:['王老师教我们汉字。','王老师教汉字我们。','王老师我们教汉字。','教王老师我们汉字。'],k:0,e:'Động từ + người + vật.'},
+{t:'mc',q:'小姐，请给我们两张______。',o:['餐巾纸','汤','饮料','碗'],k:0,e:'两张餐巾纸: hai tờ khăn giấy.'},
+{t:'mc',q:'这件衬衣好看是好看，______太贵了。',o:['不过','还是','或者','和'],k:0,e:'A 是 A，不过….'},
+{t:'mc',q:'我最喜欢吃___的。(ngọt)',o:['甜','咸','苦','辣'],k:0,e:'甜: ngọt.'},
+{t:'mc',q:'Muốn thanh toán ở nhà hàng, bạn gọi:',o:['小姐，结账！','小姐，点菜！','小姐，请客！','小姐，稍等！'],k:0,e:'结账: thanh toán.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['他','告诉','我','一','个','秘密'],e:'他告诉我一个秘密。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['今天','我','请客'],e:'今天我请客。',alt:['我今天请客']},
+{t:'order',q:'Sắp xếp thành câu hỏi đúng.',w:['你','觉得','中国菜','好吃','吗'],e:'你觉得中国菜好吃吗？'},
+{t:'mc',a:'今天晚上我有事，明天中午好吗？',q:'Nghe: Người nói muốn đi lúc nào?',o:['trưa mai','tối nay','sáng mai','chiều nay'],k:0,e:'明天中午: trưa mai.'},
+{t:'mc',a:'来一壶茶。',q:'Nghe: Người nói gọi gì?',o:['một ấm trà','một cốc trà','một bát canh','một chai bia'],k:0,e:'一壶茶: một ấm trà.'},
+{t:'tf',q:'Trong 我请你吃饭, “你” vừa là tân ngữ của 请 vừa là chủ ngữ của 吃.',k:true,e:'Đúng: câu kiêm ngữ.'},
+{t:'tf',q:'“请稍等” nghĩa là “xin đợi một chút”.',k:true,e:'Đúng.'}]},
+
+{no:15,zh:'去邮局怎么走',vi:'Đến bưu điện đi thế nào',
+vocab:[['走','zǒu','động','đi, đi bộ','往前走。'],['一直','yìzhí','phó','thẳng một mạch','一直往前走。'],['往','wǎng','giới','về phía, theo hướng','往右拐。'],['到','dào','động','đến','到路口往左拐。'],['字','zì','danh','chữ','十字路口'],['路口','lùkǒu','danh','ngã đường, giao lộ','到十字路口往右拐。'],['拐','guǎi','động','rẽ, quẹo','往左拐。'],['米','mǐ','lượng','mét','二百米'],['公里','gōnglǐ','lượng','ki-lô-mét','十公里'],['车','chē','danh','xe','怎么坐车？'],['过','guò','động','qua, sang','过马路'],['马路','mǎlù','danh','đường cái, đường phố','先过马路。'],['先','xiān','phó','trước','先坐公共汽车。'],['路','lù','danh','tuyến (xe), đường','坐二路公共汽车'],['公共汽车','gōnggòng qìchē','danh','xe buýt','我坐公共汽车去。'],['然后','ránhòu','liên','sau đó, rồi','然后换地铁。'],['地铁','dìtiě','danh','tàu điện ngầm','坐地铁很快。'],['应该','yīnggāi','trợ động','nên, phải','我应该走哪条路？'],['或者','huòzhě','liên','hoặc','走这条路或者那条路都行。'],['骑','qí','động','cưỡi, đi (xe đạp, xe máy)','我骑车去。'],['技术','jìshù','danh','kỹ thuật','我骑车技术不太高。'],['还是','háishi','phó','vẫn là … (thì hơn)','还是坐火车吧。'],['周末','zhōumò','danh','cuối tuần','周末你做什么？'],['火车','huǒchē','danh','tàu hỏa','坐火车去大同。'],['飞机','fēijī','danh','máy bay','坐飞机太贵了。'],['快','kuài','tính','nhanh','飞机很快。'],['舒服','shūfu','tính','thoải mái, dễ chịu','坐飞机又快又舒服。'],['可是','kěshì','liên','nhưng','可是太贵了。'],['宽','kuān','tính','rộng','这条马路很宽。'],['重','zhòng','tính','nặng','这个书包很重。'],['出租汽车','chūzū qìchē','danh','xe taxi','坐出租汽车去吧。'],['送','sòng','động','tặng, đưa, chuyển','送她一本书。'],['礼物','lǐwù','danh','quà tặng','这是我的礼物。'],['花','huā','danh','hoa','送她花吧。']],
+names:[['大同','Dàtóng','Đại Đồng (thành phố ở Trung Quốc)'],['百货大楼','Bǎihuò Dàlóu','Tòa nhà Bách hóa']],
+lines:[['安娜','请问，去邮局怎么走？','Qǐng wèn, qù yóujú zěnme zǒu?','Xin hỏi, đến bưu điện đi thế nào ạ?'],
+['中国人','一直往前走，到十字路口往右拐。','Yìzhí wǎng qián zǒu, dào shízì lùkǒu wǎng yòu guǎi.','Cứ đi thẳng, đến ngã tư thì rẽ phải.'],
+['安娜','离这儿多远？','Lí zhèr duō yuǎn?','Cách đây bao xa ạ?'],
+['中国人','二百多米。','Èrbǎi duō mǐ.','Hơn hai trăm mét.'],
+['大卫','从这儿到百货大楼有多远？','Cóng zhèr dào Bǎihuò Dàlóu yǒu duō yuǎn?','Từ đây đến Tòa nhà Bách hóa bao xa ạ?'],
+['中国人','十三四公里。','Shísān-sì gōnglǐ.','Mười ba, mười bốn cây số.'],
+['大卫','怎么坐车？','Zěnme zuò chē?','Đi xe thế nào ạ?'],
+['中国人','过马路，先坐公共汽车，然后换地铁。','Guò mǎlù, xiān zuò gōnggòng qìchē, ránhòu huàn dìtiě.','Qua đường, đi xe buýt trước, rồi đổi sang tàu điện ngầm.'],
+['大卫','周末咱们去大同，好吗？','Zhōumò zánmen qù Dàtóng, hǎo ma?','Cuối tuần mình đi Đại Đồng nhé?'],
+['安娜','好啊。坐火车还是坐飞机？','Hǎo a. Zuò huǒchē háishi zuò fēijī?','Hay đấy. Đi tàu hỏa hay đi máy bay?'],
+['大卫','坐飞机吧，又快又舒服。','Zuò fēijī ba, yòu kuài yòu shūfu.','Đi máy bay đi, vừa nhanh vừa thoải mái.'],
+['安娜','可是坐飞机太贵了，还是坐火车吧。','Kěshì zuò fēijī tài guì le, háishi zuò huǒchē ba.','Nhưng đi máy bay đắt quá, đi tàu hỏa thì hơn.']],
+gram:[{pt:'多 + tính từ: hỏi mức độ',vi:'多 đứng trước tính từ (thường một âm tiết) để hỏi mức độ: 多远, 多大, 多高, 多重. Trước 多 có thể thêm 有.',ex:[['邮局离这儿多远？——二百多米。','Yóujú lí zhèr duō yuǎn? — Èrbǎi duō mǐ.','Bưu điện cách đây bao xa? — Hơn 200 mét.'],['他有多高？——一米七五。','Tā yǒu duō gāo? — Yì mǐ qī wǔ.','Anh ấy cao bao nhiêu? — 1 mét 75.']]},
+{pt:'Số ước lượng',vi:'① Hai số liền nhau: 六七岁, 十三四公里. ② Số + 多: với số tròn chục, 多 đứng trước lượng từ: 三十多块钱, 十多分钟; với số lẻ (đơn vị), 多 đứng sau lượng từ: 三斤多, 二十九块多.',ex:[['这个孩子有六七岁。','Zhège háizi yǒu liù-qī suì.','Đứa bé này khoảng sáu, bảy tuổi.'],['这件衬衣三十多块钱。','Zhè jiàn chènyī sānshí duō kuài qián.','Chiếc sơ mi này hơn ba mươi tệ.'],['橘子三斤多。','Júzi sān jīn duō.','Quýt hơn ba cân.']]},
+{pt:'还是……吧',vi:'还是 (phó từ): sau khi so sánh, chọn phương án tương đối hợp lý hơn: “… thì hơn”.',ex:[['坐飞机太贵了，还是坐火车吧。','Zuò fēijī tài guì le, háishi zuò huǒchē ba.','Đi máy bay đắt quá, đi tàu hỏa thì hơn.']]},
+{pt:'Chỉ đường',vi:'一直往前走 (đi thẳng) · 往左/右拐 (rẽ trái/phải) · 到…… (đến…) · 先……然后…… (trước… sau đó…) · A 离 B 多远？',ex:[['一直往前走，到路口往左拐。','Yìzhí wǎng qián zǒu, dào lùkǒu wǎng zuǒ guǎi.','Đi thẳng, đến ngã đường rẽ trái.']]},
+{pt:'或者 và 还是',vi:'或者 (hoặc) dùng trong câu trần thuật; 还是 (hay là) dùng trong câu hỏi lựa chọn.',ex:[['走这条路或者那条路都行。','Zǒu zhè tiáo lù huòzhě nà tiáo lù dōu xíng.','Đi đường này hoặc đường kia đều được.']]}],
+chars:[{c:'走',p:'zǒu',n:7,r:'走 (tẩu – đi)',s:'Trên – dưới: 土 + phần dưới',t:'土 ở trên; phía dưới: sổ ngắn, ngang ngắn, phẩy, rồi nét mác dài đỡ cả chữ.',w:'走、怎么走'},
+{c:'往',p:'wǎng',n:8,r:'彳 (xích – bước chân trái)',s:'Trái – phải: 彳 + 主',t:'彳: hai phẩy, một sổ. 主: chấm, ba ngang, sổ ở giữa.',w:'往前走、往左拐'},
+{c:'路',p:'lù',n:13,r:'𧾷 (túc – chân)',s:'Trái – phải: 𧾷 + 各',t:'𧾷 bên trái: nét ngang cuối thành nét hất. 各: 夂 ở trên, 口 ở dưới.',w:'马路、路口'},
+{c:'车',p:'chē',n:4,r:'车 (xa – xe)',s:'Chữ độc thể',t:'Ngang, phẩy gập, ngang, sổ dài xuyên giữa.',w:'车、火车、自行车'}],
+talk:[['Hỏi đường đến bưu điện.','请问，去邮局怎么走？'],['Chỉ đường: đi thẳng, đến ngã tư rẽ trái.','一直往前走，到十字路口往左拐。'],['Hỏi từ đây đến trường bao xa.','从这儿到学校有多远？'],['Taxi đắt quá; đề nghị đi xe buýt thì hơn.','出租汽车太贵了，还是坐公共汽车吧。']],
+qs:[{t:'mc',q:'邮局离这儿______？——二百多米。',o:['多远','多大','多高','多少'],k:0,e:'Hỏi khoảng cách: 多远.'},
+{t:'mc',q:'Câu nào đúng?',o:['这件衬衣三十多块钱。','这件衬衣多三十块钱。','这件衬衣三十块多钱。','这件衬衣多块三十钱。'],k:0,e:'Số tròn chục + 多 + lượng từ.'},
+{t:'mc',q:'Câu nào đúng?',o:['橘子三斤多。','橘子三多斤。','橘子多三斤。','橘子斤多三。'],k:0,e:'Số đơn vị + lượng từ + 多.'},
+{t:'mc',q:'“Đi thẳng về phía trước” nói là:',o:['一直往前走','往一直前走','一直走往前','前往一直走'],k:0,e:'一直 + 往前 + 走.'},
+{t:'mc',q:'到路口往右___。',o:['拐','走往','过','坐'],k:0,e:'往右拐: rẽ phải.'},
+{t:'mc',q:'A：坐火车还是坐飞机？　B：飞机太贵了，___坐火车吧。',o:['还是','或者','可是','然后'],k:0,e:'还是……吧: chọn phương án hợp lý hơn.'},
+{t:'mc',q:'Câu trần thuật “đi đường này hoặc đường kia đều được”:',o:['走这条路或者那条路都行。','走这条路还是那条路都行吗。','走这条路和那条路还是行。','走这条路吧那条路都行。'],k:0,e:'Câu trần thuật dùng 或者.'},
+{t:'mc',q:'“Khoảng sáu, bảy tuổi” nói là:',o:['六七岁','六岁七岁','七六岁','六多七岁'],k:0,e:'Hai số liền nhau, số nhỏ trước.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['先','坐','公共汽车','，','然后','换','地铁'],e:'先坐公共汽车，然后换地铁。'},
+{t:'order',q:'Sắp xếp thành câu hỏi đúng.',w:['从','这儿','到','百货大楼','有','多','远'],e:'从这儿到百货大楼有多远？'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['坐','飞机','又','快','又','舒服'],e:'坐飞机又快又舒服。'},
+{t:'mc',a:'一直往前走，到十字路口往右拐。',q:'Nghe: Đi thế nào?',o:['Đi thẳng, đến ngã tư rẽ phải','Đi thẳng, đến ngã tư rẽ trái','Rẽ phải rồi đi thẳng','Qua đường rồi rẽ phải'],k:0,e:'往右拐: rẽ phải.'},
+{t:'mc',a:'二百多米。',q:'Nghe: Khoảng cách là bao nhiêu?',o:['hơn 200 mét','khoảng 2 km','200 km','hơn 2 mét'],k:0,e:'二百多米: hơn 200 mét.'},
+{t:'tf',q:'还是……吧 dùng khi đã so sánh và chọn phương án hợp lý hơn.',k:true,e:'Đúng.'},
+{t:'tf',q:'“多远？” dùng để hỏi chiều cao.',k:false,e:'Sai: hỏi chiều cao dùng 多高; 多远 hỏi khoảng cách.'}]}
+);
+
+/* ---- lượng từ bổ sung ---- */
+MW.push('位','张','支','双','件','条','辆','碗','壶','听');
+MWNUM.push('这','那');
+MWN.forEach(m=>{if(m[0]==='茶'||m[0]==='咖啡')m[2].push('壶');if(m[0]==='留学生')m[2].push('位')});
+MWN.push(['老师','位',['位','个'],'thầy cô'],['照片','张',['张'],'ảnh'],['桌子','张',['张'],'cái bàn'],['名片','张',['张'],'danh thiếp'],['圆珠笔','支',['支'],'bút bi'],['铅笔','支',['支'],'bút chì'],['鞋','双',['双'],'giày'],['衬衣','件',['件'],'áo sơ mi'],['裤子','条',['条'],'quần'],['路','条',['条'],'con đường'],['自行车','辆',['辆'],'xe đạp'],['汤','碗',['碗'],'canh'],['巧克力','块',['块'],'sô-cô-la (miếng)'],['可口可乐','听',['听','瓶','杯'],'Coca-Cola (lon)'],['台灯','个',['个'],'đèn bàn']);
+MWINFO.push(['位','wèi','người (kính trọng): 一位老师'],['口','kǒu','số người trong gia đình: 五口人'],['张','zhāng','vật phẳng: bàn, ảnh, giấy, danh thiếp'],['支','zhī','vật dài, thẳng: bút'],['双','shuāng','đôi: giày, đũa'],['件','jiàn','áo; sự việc'],['条','tiáo','vật dài, hẹp: quần, đường'],['辆','liàng','xe'],['碗','wǎn','bát: cơm, canh'],['壶','hú','ấm, bình: trà'],['听','tīng','lon, hộp: Coca-Cola, bia'],['斤','jīn','cân (0,5 kg)'],['种 / 样','zhǒng / yàng','loại, kiểu']);
+TOPICS.find(t=>t.id==='mw').d='二/两, tiền, 个 本 位 张 支 双 件 条 辆…';
+TOPICS.find(t=>t.id==='mw').qs.push(
+{t:'mc',q:'我家有五___人。',o:['口','个','位','张'],k:0,e:'Người trong gia đình: 口.'},
+{t:'mc',q:'一___自行车',o:['辆','条','张','支'],k:0,e:'Xe dùng 辆.'},
+{t:'mc',q:'一___裤子',o:['条','件','双','张'],k:0,e:'Quần dùng 条; áo dùng 件.'},
+{t:'mc',q:'¥10,09 nói là:',o:['十块零九分','十块九','十块九毛','十九分'],k:0,e:'Thiếu 毛 ở giữa thì thêm 零.'});
+
+/* ---- chủ đề: các kiểu câu hỏi (bổ sung) ---- */
+TOPICS.find(t=>t.id==='ask').d='吗, 呢, V不V, 什么, 谁, 哪, 几, 多少, 怎么样, 还是, 多+tính từ, 吧.';
+TOPICS.find(t=>t.id==='ask').rule+=' <b>Chính phản:</b> 大不大, 是不是, 有没有 (không thêm 吗). <b>Lựa chọn:</b> A 还是 B (không thêm 吗). <b>几</b> hỏi số nhỏ, phải có lượng từ; <b>多少</b> hỏi số bất kỳ. <b>多 + tính từ:</b> 多远, 多大, 多高. <b>吧:</b> hỏi xác nhận điều đã đoán. <b>……，好吗？</b> đề nghị, hỏi ý kiến.';
+TOPICS.find(t=>t.id==='ask').qs.push(
+{t:'mc',q:'他___是留学生？',o:['是不','有没','吗','还是'],k:0,e:'他是不是留学生？'},
+{t:'mc',q:'他是___？——他是我同屋。',o:['谁','什么','哪儿','几'],k:0,e:'Hỏi người: 谁.'},
+{t:'mc',q:'你要咖啡___要茶？',o:['还是','或者','吗','呢'],k:0,e:'Câu hỏi lựa chọn: 还是.'},
+{t:'mc',q:'你哥哥有___高？',o:['多','几','多少','怎么'],k:0,e:'多 + tính từ: 多高.'},
+{t:'mc',q:'你觉得这个菜______？——很好吃。',o:['怎么样','多少','几','谁'],k:0,e:'Hỏi ý kiến: 怎么样.'},
+{t:'mc',q:'Câu nào SAI?',o:['你去不去吗？','你去不去？','你去吗？','你去还是我去？'],k:0,e:'Câu hỏi chính phản không thêm 吗.'});
+
+/* ---- chủ đề mới ---- */
+TOPICS.push(
+{id:'shi',t:'Các loại câu vị ngữ',d:'是, vị ngữ tính từ, vị ngữ danh từ, vị ngữ chủ vị, 有.',
+rule:'<b>Câu 是:</b> A 是 B, phủ định 不是. <b>Vị ngữ tính từ:</b> không dùng 是, thường có 很: 她很聪明; phủ định 不 + tính từ. <b>Vị ngữ danh từ</b> (giờ, ngày, tuổi, giá): 现在七点, 今天星期五; phủ định phải dùng 不是. <b>Vị ngữ chủ vị:</b> 我身体很好. <b>Câu 有:</b> phủ định 没有.',
+qs:[{t:'mc',q:'Câu nào đúng?',o:['我们的教室很大。','我们的教室是很大。','我们的教室是大。','我们的教室大是。'],k:0,e:'Vị ngữ tính từ không dùng 是.'},
+{t:'mc',q:'Phủ định của 今天星期五 là:',o:['今天不是星期五。','今天不星期五。','今天没星期五。','今天星期不五。'],k:0,e:'Phủ định câu vị ngữ danh từ: 不是.'},
+{t:'mc',q:'“Tôi khỏe” nói là:',o:['我身体很好。','我是身体好。','我好身体。','身体好我。'],k:0,e:'Vị ngữ chủ vị.'},
+{t:'mc',q:'Phủ định của 我有词典 là:',o:['我没有词典。','我不有词典。','我有没词典。','我不是有词典。'],k:0,e:'Phủ định của 有 là 没有.'},
+{t:'mc',q:'Câu nào đúng?',o:['他不是老师。','他没是老师。','他是不老师。','他不老师。'],k:0,e:'Phủ định của 是: 不是.'},
+{t:'mc',q:'Câu nào đúng?',o:['我今年二十岁。','我是今年二十岁吗。','我今年有二十岁年。','我二十岁今年是。'],k:0,e:'Tuổi làm vị ngữ trực tiếp.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['她','女儿','非常','聪明'],e:'她女儿非常聪明。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['我','身体','不','太','好'],e:'我身体不太好。'},
+{t:'tf',q:'Câu vị ngữ tính từ khẳng định thường có 很, nhưng 很 không còn mang nghĩa “rất” rõ rệt.',k:true,e:'Đúng.'},
+{t:'tf',q:'“现在七点。” phải thêm 是 mới đúng.',k:false,e:'Sai: câu vị ngữ danh từ khẳng định không cần 是.'}]},
+
+{id:'exist',t:'Vị trí và câu tồn tại',d:'Phương vị từ, 在 / 有 / 是, 离.',
+rule:'<b>Phương vị từ:</b> 上边 下边 里边 前边 后边 左边 右边 旁边 对面 中间 东边 南边 西边 北边. Danh từ + phương vị từ không cần 的 (桌子上边); làm định ngữ thì thêm 的 (上边的书). <b>Người/vật + 在 + nơi chốn.</b> <b>Nơi chốn + 有 + người/vật</b> (tân ngữ không xác định). <b>Nơi chốn + 是 + người/vật</b> (biết là có, nói rõ là gì). <b>A 离 B 远/近.</b>',
+qs:[{t:'mc',q:'我的书包___桌子下边。',o:['在','有','是','离'],k:0,e:'Vật + 在 + nơi chốn.'},
+{t:'mc',q:'桌子上边___一个台灯。',o:['有','在','离','往'],k:0,e:'Nơi chốn + 有 + vật.'},
+{t:'mc',q:'银行对面___邮局。(biết là có một tòa nhà, nói rõ đó là bưu điện)',o:['是','在','离','往'],k:0,e:'Nơi chốn + 是 + vật.'},
+{t:'mc',q:'宿舍___教室很近。',o:['离','在','从','往'],k:0,e:'A 离 B + 近/远.'},
+{t:'mc',q:'Câu nào SAI?',o:['图书馆对面有我们学校。','图书馆对面是我们学校。','学校里边有银行。','我在图书馆。'],k:0,e:'Tân ngữ xác định không dùng 有.'},
+{t:'mc',q:'Phía trước là giảng đường:',o:['前边是教学楼。','前教学楼是边。','教学楼是边前。','是前边教学楼。'],k:0,e:'Phương vị từ làm chủ ngữ.'},
+{t:'mc',q:'“Đồng hồ báo thức ở bên cạnh đèn bàn” nói là:',o:['闹钟在台灯旁边。','台灯在闹钟旁边。','闹钟旁边在台灯。','旁边闹钟在台灯。'],k:0,e:'Vật + 在 + nơi chốn (台灯旁边).'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['学校','附近','有','很多','饭馆儿'],e:'学校附近有很多饭馆儿。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['图书馆','在','办公楼','西边'],e:'图书馆在办公楼西边。'},
+{t:'tf',q:'“上边的书” cần có 的 vì phương vị từ làm định ngữ.',k:true,e:'Đúng.'}]},
+
+{id:'time',t:'Giờ, ngày, tháng, thứ',d:'点 分 刻 半 差, 年 月 号 星期, thứ tự thời gian.',
+rule:'<b>Giờ:</b> 八点 · 八点五分 (零五) · 八点一刻 · 八点半 · 差五分九点. <b>Năm</b> đọc từng chữ số (二〇二六年). <b>Ngày:</b> nói 号, viết 日. <b>Thứ:</b> 星期一…星期六, 星期天(日). <b>Thứ tự:</b> năm → tháng → ngày → buổi → giờ → phút. Từ chỉ thời gian đứng trước động từ (hoặc đầu câu). <b>Ngày tương đối:</b> 大前天 – 前天 – 昨天 – 今天 – 明天 – 后天 – 大后天.',
+qs:[{t:'mc',q:'7:45 có thể nói là:',o:['七点三刻','七点四刻五','差一刻七点','七点半一刻'],k:0,e:'45 phút = 三刻 (hoặc 差一刻八点).'},
+{t:'mc',q:'9:05 nói là:',o:['九点零五分','九点五十','五点九分','九点半五'],k:0,e:'Phút ≤ 10: thêm 零 hoặc nói 分.'},
+{t:'mc',q:'Hôm qua là:',o:['昨天','前天','明天','后天'],k:0,e:'昨天 zuótiān.'},
+{t:'mc',q:'Ngày kia (sau ngày mai) là:',o:['后天','前天','大后天','明天'],k:0,e:'后天 hòutiān.'},
+{t:'mc',q:'今天星期三，明天星期___。',o:['四','二','五','三'],k:0,e:'Thứ Tư → thứ Năm (星期四).'},
+{t:'mc',q:'Câu nào đúng?',o:['我每天早上六点半起床。','我起床每天早上六点半。','我六点半起床每天早上。','起床我六点半每天早上。'],k:0,e:'Thời gian đứng trước động từ.'},
+{t:'mc',q:'你的生日是___？——十月五号。',o:['几月几号','几点','星期几','多少'],k:0,e:'Hỏi ngày tháng.'},
+{t:'mc',a:'今天七月二十二号，星期四。',q:'Nghe và chọn đúng.',o:['Thứ Năm, 22/7','Thứ Tư, 22/7','Thứ Năm, 27/2','Thứ Tư, 12/7'],k:0,e:'七月二十二号: 22/7; 星期四: thứ Năm.'},
+{t:'order',q:'Sắp xếp thành câu hỏi đúng.',w:['你','什么','时候','上课'],e:'你什么时候上课？'},
+{t:'tf',q:'Trong tiếng Trung, thời gian nói từ đơn vị lớn đến nhỏ (năm → tháng → ngày).',k:true,e:'Đúng.'}]},
+
+{id:'de',t:'的: định ngữ và cấu trúc 的',d:'我的书, 我朋友, 汉语书, 红的, 今天摘的.',
+rule:'<b>Định ngữ + 的 + danh từ:</b> 我的书, 保罗的词典, 上边的书. <b>Bỏ 的:</b> quan hệ thân thuộc, đơn vị (我爸爸, 我们班); danh từ chỉ tính chất (汉语书, 德国人); danh từ + phương vị từ (学校东边). <b>Cấu trúc 的</b> = danh từ đã được lược: 红的 (cái màu đỏ), 我的 (của tôi), 今天摘的 (thứ hái hôm nay).',
+qs:[{t:'mc',q:'“sách của Paul” nói là:',o:['保罗的书','保罗书的','书保罗的','的保罗书'],k:0,e:'Định ngữ sở hữu + 的.'},
+{t:'mc',q:'Cách nói tự nhiên của “mẹ tôi”:',o:['我妈妈','妈妈我','我是妈妈','妈妈的我'],k:0,e:'Quan hệ thân thuộc có thể bỏ 的.'},
+{t:'mc',q:'“người Đức” nói là:',o:['德国人','德国的人们','人德国','德国是人'],k:0,e:'Danh từ chỉ tính chất: không cần 的.'},
+{t:'mc',q:'这本书是___？——是我的。',o:['谁的','谁','什么','哪'],k:0,e:'Hỏi sở hữu: 谁的.'},
+{t:'mc',q:'我不要红的，我要___。',o:['蓝的','蓝','的蓝','蓝是'],k:0,e:'Cấu trúc 的: 蓝的 = cái màu xanh.'},
+{t:'mc',q:'Câu nào đúng?',o:['这是我们班的教室。','这是我们班教室的。','这是的我们班教室。','这是教室我们班的。'],k:0,e:'Định ngữ + 的 + danh từ.'},
+{t:'mc',q:'“Loại to ba tệ một cân” nói là:',o:['大的三块钱一斤。','大三块的钱一斤。','的大三块钱一斤。','大三块钱的一斤。'],k:0,e:'Cấu trúc 的: 大的.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['这','是','今天','早上','摘','的'],e:'这是今天早上摘的。'},
+{t:'tf',q:'Trong “汉语书”, không cần dùng 的 giữa 汉语 và 书.',k:true,e:'Đúng.'},
+{t:'tf',q:'“学校东边” phải nói thành “学校的东边” mới đúng.',k:false,e:'Sai: danh từ + phương vị từ thường không cần 的.'}]},
+
+{id:'modal',t:'Động từ năng nguyện',d:'想, 要, 可以, 应该; 不想 / 不用.',
+rule:'<b>想:</b> muốn, dự định; phủ định 不想. <b>要:</b> ① muốn (phủ định 不想); ② cần, phải (phủ định 不用). <b>可以:</b> có thể, được phép; hỏi xin phép: 我可以……吗？ <b>应该:</b> nên, phải. Động từ năng nguyện đứng trước động từ chính.',
+qs:[{t:'mc',q:'我___买一个随身听。',o:['想','可以吗','应该吗','是'],k:0,e:'想 + động từ: muốn làm gì.'},
+{t:'mc',q:'Hỏi xin phép thử áo:',o:['这件衬衣我可以试试吗？','这件衬衣我想试试吗想？','这件衬衣可以我试试吗？','我试试可以这件衬衣吗？'],k:0,e:'我可以……吗？'},
+{t:'mc',q:'A：你要喝啤酒吗？　B：我___喝啤酒，我想喝茶。',o:['不想','不用','不应该','不可以'],k:0,e:'要 (muốn) phủ định: 不想.'},
+{t:'mc',q:'A：要带雨伞吗？　B：______，今天很好。',o:['不用','不想','不是','没有'],k:0,e:'要 (cần) phủ định: 不用.'},
+{t:'mc',q:'去天安门，我___走哪条路？',o:['应该','可以吗','想吗','是'],k:0,e:'应该: nên.'},
+{t:'mc',q:'Câu nào đúng?',o:['我想去图书馆。','我去想图书馆。','想我去图书馆。','我去图书馆想。'],k:0,e:'Động từ năng nguyện đứng trước động từ chính.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['下午','我','要','去','银行','换','钱'],e:'下午我要去银行换钱。',alt:['我下午要去银行换钱']},
+{t:'order',q:'Sắp xếp thành câu hỏi đúng.',w:['我','可以','用用','吗'],e:'我可以用用吗？'},
+{t:'tf',q:'Phủ định của 要 khi nghĩa là “cần” là 不用.',k:true,e:'Đúng.'},
+{t:'tf',q:'“我不要去” là cách phủ định thông dụng của “我要去 (tôi muốn đi)”.',k:false,e:'Sai: thông thường nói 我不想去.'}]},
+
+{id:'degree',t:'Mức độ và so sánh nhẹ',d:'很, 挺……的, 非常, 太, ……极了, 有点儿, 一点儿, 又……又…….',
+rule:'<b>很 / 挺……的 / 非常 / 太…了 / …极了:</b> mức độ cao dần. <b>不太 + tính từ:</b> không… lắm. <b>有(一)点儿 + tính từ:</b> hơi (thường không như ý): 有点儿贵. <b>Tính từ + 一点儿:</b> hơn một chút (so sánh): 大一点儿. <b>一点儿 + danh từ:</b> một ít: 买点儿东西. <b>又 A 又 B:</b> vừa A vừa B.',
+qs:[{t:'mc',q:'这件衬衣______，便宜点儿吧。',o:['太贵了','贵一点儿','一点儿贵','贵有点儿'],k:0,e:'太 + tính từ + 了: quá….'},
+{t:'mc',q:'这双鞋有点儿小，有___的吗？',o:['大一点儿','有点儿大','一点儿大','大有点儿'],k:0,e:'Tính từ + 一点儿 (so sánh).'},
+{t:'mc',q:'今天我______累。(hơi mệt)',o:['有点儿','一点儿','极了','又'],k:0,e:'有点儿 + tính từ.'},
+{t:'mc',q:'她女儿漂亮______！',o:['极了','有点儿','一点儿','太'],k:0,e:'Tính từ + 极了: cực kỳ.'},
+{t:'mc',q:'我们学校留学生______。',o:['挺多的','挺的多','多挺的','的挺多'],k:0,e:'挺 + tính từ + 的.'},
+{t:'mc',q:'宿舍______大。(không lớn lắm)',o:['不太','太不','不很太','没太'],k:0,e:'不太 + tính từ.'},
+{t:'mc',q:'Câu nào đúng?',o:['这个菜又好吃又便宜。','这个菜又好吃便宜。','这个菜好吃又又便宜。','又这个菜好吃又便宜。'],k:0,e:'又 A 又 B.'},
+{t:'mc',q:'我想去商店买___东西。',o:['点儿','有点儿','极了','挺'],k:0,e:'(一)点儿 + danh từ: một ít.'},
+{t:'tf',q:'“有点儿贵” và “贵一点儿” có nghĩa giống hệt nhau.',k:false,e:'Sai: 有点儿贵 = hơi đắt (không như ý); 贵一点儿 = đắt hơn một chút (so sánh).'},
+{t:'tf',q:'“非常努力” mạnh hơn “比较努力”.',k:true,e:'Đúng: 非常 (hết sức) > 比较 (tương đối).'}]},
+
+{id:'prep',t:'Giới từ và câu hai tân ngữ',d:'在, 跟, 给, 离, 往, 从……到……; 教/给/告诉/问 + người + vật.',
+rule:'Kết cấu giới từ đứng <b>trước</b> động từ: <b>在</b> + nơi chốn (我在图书馆学习), <b>跟</b> + người (跟朋友一起去), <b>给</b> + người (给我介绍介绍), <b>离</b> (宿舍离教室很近), <b>往</b> + hướng (往左拐), <b>从……到……</b> (从八点到十二点). Không nói “我学习在北京”. <b>Câu hai tân ngữ:</b> 教, 给, 告诉, 问, 送 + người + vật: 王老师教我们汉语.',
+qs:[{t:'mc',q:'Câu nào đúng?',o:['我在图书馆学习。','我学习在图书馆。','在我图书馆学习。','我图书馆在学习。'],k:0,e:'在 + nơi chốn đứng trước động từ.'},
+{t:'mc',q:'他___朋友一起去书店。',o:['跟','离','往','从'],k:0,e:'跟 + người + 一起.'},
+{t:'mc',q:'您___我介绍介绍。',o:['给','离','往','在'],k:0,e:'给 + người: làm gì cho ai.'},
+{t:'mc',q:'到路口___左拐。',o:['往','离','给','跟'],k:0,e:'往 + hướng.'},
+{t:'mc',q:'我___上午八点___十二点上课。',o:['从……到……','离……到……','往……从……','在……给……'],k:0,e:'从……到…….'},
+{t:'mc',q:'Câu nào đúng?',o:['他告诉我一个秘密。','他告诉一个秘密我。','他我告诉一个秘密。','告诉他我一个秘密。'],k:0,e:'告诉 + người + vật.'},
+{t:'mc',q:'Câu nào đúng?',o:['我问老师一个问题。','我问一个问题老师。','我老师问一个问题。','问我老师一个问题。'],k:0,e:'问 + người + vật.'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['姐姐','给','妹妹','两','本','书'],e:'姐姐给妹妹两本书。'},
+{t:'order',q:'Sắp xếp thành câu đúng.',w:['邮局','离','这儿','不','远'],e:'邮局离这儿不远。'},
+{t:'tf',q:'Có thể nói “我学习汉语在北京语言大学。”',k:false,e:'Sai: 在 + nơi chốn phải đứng trước động từ.'}]}
+);
+
+/* ===== Nâng cấp: lặp lại ngắt quãng (Leitner), câu hay sai, gõ phiên âm ===== */
+L.forEach(l=>l.qs.forEach((q,i)=>q.id='L'+l.no+'-'+i));
+TOPICS.forEach(t=>t.qs.forEach((q,i)=>q.id='T'+t.id+'-'+i));
+const QBYID={};L.forEach(l=>l.qs.forEach(q=>QBYID[q.id]=q));TOPICS.forEach(t=>t.qs.forEach(q=>QBYID[q.id]=q));
+const VBYKEY={};L.forEach(l=>l.vocab.forEach(v=>VBYKEY[l.no+'|'+v[0]]={v,no:l.no}));
+const INTV=[0,0,1,3,7,16];             /* số ngày chờ theo hộp 1–5 */
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+let SRS=null,WRONG=null;
+const srs=()=>SRS||(SRS=store.get('srs'+BOOK.k,{}));
+const wrong=()=>WRONG||(WRONG=store.get('wrong'+BOOK.k,[]));
+const saveSrs=()=>store.set('srs'+BOOK.k,SRS);
+const saveWrong=()=>store.set('wrong'+BOOK.k,WRONG);
+function grade(key,r){/* r: 0 chưa nhớ, 1 hơi nhớ, 2 nhớ rồi */
+  if(!VBYKEY[key])return;const s=srs(),c=s[key]||{b:1,d:today()};
+  if(r===0)c.b=1;else if(r===2)c.b=Math.min(5,c.b+1);
+  c.d=today()+(r===0?0:r===1?Math.max(1,INTV[c.b]):INTV[c.b]);s[key]=c;saveSrs();
+}
+function markQ(id,ok){if(!id||!QBYID[id])return;const w=wrong(),i=w.indexOf(id);if(ok&&i>=0)w.splice(i,1);if(!ok&&i<0)w.push(id);saveWrong()}
+const dueKeys=()=>{const s=srs(),t=today();return Object.keys(s).filter(k=>VBYKEY[k]&&s[k].d<=t).sort((a,b)=>s[a].b-s[b].b||s[a].d-s[b].d)};
+const boxCount=()=>{const s=srs(),c=[0,0,0,0,0,0];Object.keys(s).forEach(k=>{if(VBYKEY[k])c[s[k].b]++});return c};
+
+/* ---- so khớp phiên âm: chấp nhận dấu thanh hoặc số (hao3) ---- */
+const TM={'ā':'a1','á':'a2','ǎ':'a3','à':'a4','ē':'e1','é':'e2','ě':'e3','è':'e4','ī':'i1','í':'i2','ǐ':'i3','ì':'i4','ō':'o1','ó':'o2','ǒ':'o3','ò':'o4','ū':'u1','ú':'u2','ǔ':'u3','ù':'u4','ǖ':'u1','ǘ':'u2','ǚ':'u3','ǜ':'u4','ü':'u0'};
+function pyParse(s){s=(s||'').normalize('NFC').toLowerCase().replace(/u:/g,'u').replace(/v/g,'u');let le='',to='';
+  for(const ch of s){if(TM[ch]){le+=TM[ch][0];if(TM[ch][1]!=='0')to+=TM[ch][1]}else if(/[1-4]/.test(ch))to+=ch;else if(/[a-z]/.test(ch))le+=ch}
+  return{le,to}}
+function pyCheck(inp,ans){const a=pyParse(ans),b=pyParse(inp);return b.le!==a.le?0:b.to===a.to?2:1}/* 2 đúng, 1 đúng âm sai thanh, 0 sai */
+
+const typable=v=>!/[(（…]/.test(v[0]+v[1]);
+function pyQs(l,n,dict){
+  return shuffle(l.vocab.filter(typable)).slice(0,n).map((v,i)=>{const d=dict&&!noVoice()&&i%2===1;
+    return {t:'py',h:d?'':v[0],a:d?v[0]:undefined,k:v[1],q:d?'Nghe và gõ phiên âm của từ (có thanh điệu).':'Gõ phiên âm của từ sau (có thanh điệu).',e:`${v[0]} – ${v[1]}: ${v[3]}`,wk:l.no+'|'+v[0]}});
+}
+const quizTyping=()=>{const l=L[S.li];startQuiz(pyQs(l,10,true),'practice',null)};
+const quizWrong=()=>{const ids=shuffle(wrong()).slice(0,20);startQuiz(ids.map(id=>QBYID[id]),'practice',null)};
+
+/* ---- thẻ ghi nhớ ---- */
+let C=null;
+function startCards(keys,title){C={q:keys.slice(),title,done:0,flip:false,rev:store.get('rev',false),stat:[0,0,0]};drawCard()}
+function cardsView(){return `<div id="banner">${BANNER()}</div><div class="top"><button class="btn home" data-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h12v2H3z"/></svg>Mục lục</button><div><div class="mut">Thẻ ghi nhớ</div><div style="font-size:21px;font-weight:700" id="ctitle"></div></div></div><div id="cbox"></div>`}
+function drawCard(){
+  const b=$('#cbox');if(!b)return;$('#ctitle').textContent=C.title;
+  if(!C.q.length){b.innerHTML=`<div class="q"><div class="score" style="font-size:56px">${C.done}</div><div>thẻ đã ôn · Nhớ rồi ${C.stat[2]} · Hơi nhớ ${C.stat[1]} · Chưa nhớ ${C.stat[0]}</div>
+    <p class="mut">Thẻ “chưa nhớ” sẽ quay lại hôm nay; thẻ đã nhớ được dời dần sang 1, 3, 7, 16 ngày sau.</p><div class="row"><button class="btn pri" data-home>Về mục lục</button></div></div>`;return}
+  const {v,no}=VBYKEY[C.q[0]],front=C.rev?`<div style="font-size:22px;font-weight:600">${v[3]}</div><div class="mut">Nhớ chữ Hán và phiên âm</div>`:`<div class="zh" style="font-size:64px;line-height:1.1">${v[0]}</div>`;
+  b.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="mut">Còn ${C.q.length} thẻ · Bài ${no}</span><button class="btn sm" id="crev">${C.rev?'Chiều Trung → Việt':'Chiều Việt → Trung'}</button></div>
+  <div class="q fcard" style="text-align:center;min-height:260px;display:grid;align-content:center;gap:10px">${front}
+  ${C.flip?`<div class="zh" style="font-size:${C.rev?44:20}px">${C.rev?v[0]:''}</div><div class="py" style="font-size:20px">${v[1]}</div>${C.rev?'':`<div style="font-size:18px">${v[3]}</div>`}<div class="row" style="justify-content:center"><span class="zh">${v[4]}</span>${play(v[4])}</div>`:''}
+  <div class="row" style="justify-content:center">${play(v[0].replace(/[()（）]/g,''))}</div></div>
+  <div class="row" style="margin-top:12px;justify-content:center">${C.flip?`<button class="btn" data-rate="0" style="border-color:var(--red);color:var(--red)">Chưa nhớ</button><button class="btn" data-rate="1">Hơi nhớ</button><button class="btn pri" data-rate="2">Nhớ rồi</button>`:`<button class="btn pri" id="cflip" style="min-width:160px">Lật thẻ</button>`}</div>`;
+}
+function rateCard(r){const k=C.q.shift();grade(k,r);C.stat[r]++;C.done++;if(r===0)C.q.splice(Math.min(3,C.q.length),0,k);C.flip=false;drawCard()}
+function lessonCardKeys(l){const s=srs();l.vocab.forEach(v=>{const k=l.no+'|'+v[0];if(!s[k])s[k]={b:1,d:today()}});saveSrs();return shuffle(l.vocab.map(v=>l.no+'|'+v[0]))}
+
+function dailyBox(){
+  const due=dueKeys().length,w=wrong().length,bc=boxCount(),tot=bc.reduce((a,b)=>a+b,0);
+  return `<section class="sec s-day" id="s-day"><div class="sh"><h2>Ôn tập hôm nay</h2><span>${tot?`đang theo dõi ${tot} từ`:'chưa có thẻ'}</span></div><div class="tiles">
+  <button class="tile" data-due ${due?'':'disabled'}><b>${due}</b><span>thẻ từ đến hạn</span></button>
+  <button class="tile" data-wrong ${w?'':'disabled'}><b>${w}</b><span>câu hay sai</span></button></div>
+  ${tot||w?'':'<p class="mut hint">Vào một bài → Từ mới → “Học thẻ cả bài” để bắt đầu; câu làm sai sẽ tự vào danh sách ôn.</p>'}</section>`;
+}
+
+/* ---- đọc to và chấm bằng nhận dạng giọng nói (dictation) ---- */
+const MIC='<svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg>';
+let REC=null,dictDenied=false;
+const onlyZh=s=>(s||'').replace(/[^一-鿿]/g,'');
+function dictSection(l){
+  if(!dictChecked)return `<p class="mut">Đang kiểm tra micro…</p>`;
+  if(!DICT||dictDenied)return `<p class="mut">${dictDenied?'Bạn chưa cho phép dùng micro cho trang này.':'Máy/trình duyệt này chưa dùng được tính năng nghe và chấm. Hãy mở trang bằng Chrome hoặc Edge trên máy tính.'} Bạn vẫn có thể nghe mẫu rồi tự đọc theo.</p>`;
+  return `<p class="mut">Bấm micro, đọc to câu (bằng tiếng Trung), rồi bấm lần nữa để dừng. Máy so chữ nó nghe được với câu mẫu; chữ tô đỏ là chỗ máy chưa nghe ra. Điểm chỉ để tham khảo: sai thanh điệu thường làm máy nghe ra chữ khác.</p>
+  ${l.lines.map((x,i)=>`<div class="card drow" id="dr${i}"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div style="flex:1"><div class="zh" style="font-size:20px" id="dt${i}">${x[1]}</div><div class="py">${x[2]}</div></div>${play(x[1])}<button class="ic mic" data-mic="${i}" aria-label="Đọc to câu này">${MIC}</button></div><div class="dres" id="dres${i}"></div></div>`).join('')}`;
+}
+function refreshDict(){const s=$('#dictsec');if(s&&S.view==='lesson'&&S.tab==='speak')s.innerHTML=dictSection(L[S.li])}
+function initDict(){
+  try{
+    DICT.onPartial(({text})=>{if(REC)showRec(REC.txt+(text||''),true)});
+    DICT.onFinal(({text})=>{if(REC){REC.txt+=(text||'');showRec(REC.txt,true)}});
+    DICT.onState(({state})=>{const b=REC&&document.querySelector(`[data-mic="${REC.i}"]`);
+      if(state==='listening'){if(b)b.classList.add('on')}
+      else if(state==='idle'&&REC){if(b)b.classList.remove('on');scoreRec()}});
+  }catch(e){DICT=null}
+}
+function showRec(txt,live){const r=$('#dres'+(REC&&REC.i));if(r)r.innerHTML=`<div class="mut">${live?'Đang nghe…':''} <span class="zh">${esc(txt)}</span></div>`}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function micClick(i){
+  if(!DICT)return;
+  if(REC&&REC.i===i){const d=DICT;d.stop().catch(()=>{});return}
+  if(REC){stopDict()}
+  hush();
+  REC={i,target:L[S.li].lines[i][1],txt:'',done:false};
+  const r=$('#dres'+i);if(r)r.innerHTML='<div class="mut">Đang nghe… đọc to câu ở trên, đọc xong bấm micro lần nữa.</div>';
+  DICT.start().catch(e=>{const c=e&&e.code;if(c==='not_granted'){dictDenied=true;REC=null;refreshDict()}else{if(r)r.innerHTML='<div class="mut">Không bật được micro. Thử lại nhé.</div>';REC=null}});
+}
+function stopDict(){if(REC){const d=DICT;REC=null;try{d&&d.stop().catch(()=>{})}catch(e){}}}
+function lcs(a,b){const m=a.length,n=b.length,D=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)D[i][j]=a[i-1]===b[j-1]?D[i-1][j-1]+1:Math.max(D[i-1][j],D[i][j-1]);
+  const hit=new Array(m).fill(false);let i=m,j=n;while(i&&j){if(a[i-1]===b[j-1]){hit[i-1]=true;i--;j--}else if(D[i-1][j]>=D[i][j-1])i--;else j--}
+  return{len:D[m][n],hit}}
+function scoreRec(){
+  if(!REC||REC.done)return;REC.done=true;const {i,target,txt}=REC;REC=null;
+  const r=$('#dres'+i);if(!r)return;
+  const tg=[...onlyZh(target)],said=[...onlyZh(txt)];
+  if(!txt.trim()){r.innerHTML='<div class="mut">Máy chưa nghe thấy gì. Đọc to hơn và thử lại nhé.</div>';return}
+  if(!said.length){r.innerHTML=`<div class="fb bad">Máy chưa nhận ra tiếng Trung (nghe thành: “${esc(txt)}”). Có thể bộ nhận giọng đang nghe theo ngôn ngữ khác; hãy đọc chậm, rõ từng âm tiết rồi thử lại.</div>`;return}
+  const {len,hit}=lcs(tg,said),p=Math.round(len/Math.max(tg.length,said.length)*100);
+  const marked=tg.map((c,k)=>hit[k]?c:`<b style="color:var(--red);text-decoration:underline">${c}</b>`).join('');
+  const lv=p>=90?['ok','Rất tốt!']:p>=70?['ok','Khá. Luyện lại các chữ tô đỏ.']:['bad','Cần luyện thêm: nghe mẫu rồi đọc lại.'];
+  r.innerHTML=`<div class="fb ${lv[0]}"><b>${p}% · ${lv[1]}</b><div class="zh" style="font-size:19px;margin-top:4px">${marked}</div><div class="mut">Máy nghe được: <span class="zh">${esc(txt)}</span></div></div>`;
+  const pr=store.get('pron'+BOOK.k,{}),k=L[S.li].no+'-'+i;if(!(pr[k]>=p)){pr[k]=p;store.set('pron'+BOOK.k,pr)}
+}
+
+const SPK='<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const GRID='<svg class="grid" viewBox="0 0 100 100" preserveAspectRatio="none"><g stroke="currentColor" stroke-width=".5" stroke-dasharray="2 2" opacity=".45"><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="50" x2="100" y2="50"/><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></g></svg>';
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const hasZh=s=>/[一-鿿]/.test(s);
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3200)}
+
+/* ---------- giọng đọc ---------- */
+const HAS_TTS='speechSynthesis' in window;
+let voice=null,voiceChecked=false,rate=store.get('rate',0.8);
+function pickVoice(){try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/zh[-_]CN/i.test(v.lang)&&/online|natural|xiaoxiao/i.test(v.name))||vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang)||/^cmn/i.test(v.lang))||null}catch(e){}}
+if(HAS_TTS){pickVoice();speechSynthesis.onvoiceschanged=()=>{pickVoice();refreshBanner()}}
+setTimeout(()=>{voiceChecked=true;pickVoice();refreshBanner()},1500);
+/* Giọng Claude (tts) nếu trang được cấp; nếu không thì giọng của máy */
+let TTS=null,ttsChecked=false,ttsLang='zh-CN',ttsFail=0,DICT=null,dictChecked=false;
+const CU=n=>{try{return window.claude&&typeof window.claude.use==='function'?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
+CU('tts').then(t=>{TTS=t||null;ttsChecked=true;refreshBanner()});
+CU('dictation').then(d=>{DICT=d||null;dictChecked=true;if(DICT)initDict();refreshDict()});
+setTimeout(()=>{if(!ttsChecked){ttsChecked=true;refreshBanner()}if(!dictChecked){dictChecked=true;refreshDict()}},11000);
+const noVoice=()=>!TTS&&(!HAS_TTS||(voiceChecked&&!voice));
+const clean=t=>t.replace(/——/g,'，').replace(/___/g,'什么').replace(/[“”]/g,'');
+function deviceSpeak(t,done){
+  if(!HAS_TTS||(voiceChecked&&!voice)){showHelp();done&&done();return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(voice)u.voice=voice;u.rate=rate;
+  u.onend=()=>done&&done();u.onerror=()=>done&&done();
+  speechSynthesis.speak(u);
+}
+function speak(t,done){
+  const x=clean(t);
+  if(!TTS){deviceSpeak(x,done);return}
+  const opt={rate:Math.min(1.5,Math.max(0.7,rate))};if(ttsLang)opt.language=ttsLang;
+  TTS.speak(x,opt).then(()=>{ttsFail=0;done&&done()}).catch(e=>{const c=e&&e.code;
+    if(c==='viewer_stopped'||c==='busy'){done&&done();return}
+    if(c==='rate_limited'){toast('Đọc nhiều quá, chờ vài giây rồi thử lại.');done&&done();return}
+    if(c==='not_granted'){TTS=null;refreshBanner();deviceSpeak(x,done);return}
+    if(ttsLang){ttsLang=null;speak(t,done);return}
+    if(++ttsFail>=2){TTS=null;refreshBanner()}
+    deviceSpeak(x,done)});
+}
+function hush(){try{TTS&&TTS.stop()}catch(e){}try{HAS_TTS&&speechSynthesis.cancel()}catch(e){}}
+const play=t=>`<button class="ic" data-say="${t}" aria-label="Nghe">${SPK}</button>`;
+const BANNER=()=>ttsChecked&&noVoice()&&!store.get('nobn',false)?`<div class="warn1"><span>🔇 Máy chưa có giọng đọc tiếng Trung.</span><button data-help>Cách cài</button><button data-nobn aria-label="Ẩn thông báo">✕</button></div>`:'';
+function refreshBanner(){const b=$('#banner');if(b)b.innerHTML=BANNER()}
+const HELP=`<h2 style="margin-top:0">Cài giọng đọc tiếng Trung</h2>
+<p class="mut" style="margin-top:0">Cách nhanh nhất: mở trang bằng <b>Chrome</b> hoặc <b>Edge</b> trên máy tính. Nếu vẫn không nghe được, cài giọng <b>Tiếng Trung (Trung Quốc)</b> cho máy rồi mở lại trình duyệt:</p>
+<dl class="help">
+<dt>Android</dt><dd>Cài đặt → Chuyển văn bản thành giọng nói → Google → Cài đặt dữ liệu giọng nói.</dd>
+<dt>iPhone</dt><dd>Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói.</dd>
+<dt>Windows</dt><dd>Cài đặt → Thời gian và ngôn ngữ → Giọng nói → Thêm giọng nói.</dd>
+<dt>macOS</dt><dd>Cài đặt hệ thống → Trợ năng → Nội dung được đọc → Quản lý giọng nói.</dd>
+</dl>
+<button class="btn pri" data-close>Đã hiểu</button>`;
+function showHelp(){let d=$('#help');if(!d){d=document.createElement('div');d.id='help';d.className='modal';d.innerHTML=`<div class="box">${HELP}</div>`;document.body.appendChild(d)}d.hidden=false}
+
+/* ---------- trạng thái ---------- */
+let S={view:'home',li:0,tab:'vocab',ci:0,ti:0},Q=null,timer=null,pad=null,playing=false,lastRun=null;
+const prog=store.get('prog'+BOOK.k,{});
+function setProg(k,v){if(!(prog[k]>=v)){prog[k]=v;store.set('prog'+BOOK.k,prog)}}
+function stopAll(){if(timer){clearInterval(timer);timer=null}hush();stopDict();playing=false;Q=null}
+function go(v,o={}){stopAll();S.view=v;Object.assign(S,{ci:0},o);render();scrollTo(0,0)}
+const RANGE=()=>`${L[0].no}–${L[L.length-1].no}`;
+const bar=k=>`<div class="bar"><i style="width:${(prog[k]||0)*10}%"></i></div><div class="mut">Điểm cao nhất: ${prog[k]!=null?prog[k]+'/10':'chưa làm'}</div>`;
+
+function home(){
+  const done=L.length,row=(attrs,badge,cls,main,sub,k)=>`<button class="li go ${cls}" ${attrs}><span class="no">${badge}</span><span class="lt">${main}<span class="sub">${sub}</span></span>${k?`<span class="sc">${prog[k]!=null?prog[k]+'<small>/10</small>':'–'}</span><i class="pb" style="width:${(prog[k]||0)*10}%"></i>`:''}</button>`;
+  return `<div id="banner">${BANNER()}</div>
+  <header class="hero2"><div class="tzs">${GRID}<span class="zh">${BOOK.ch}</span></div><div><h1>${BOOK.title}</h1>
+  <p class="mut">Giáo trình ${BOOK.book} · ${L.length<15?"đã soạn bài "+RANGE()+" / 15":"đủ 15 bài "+RANGE()}</p></div>
+  <div class="row rate"><span class="mut">Tốc độ đọc</span><input type="range" id="rate" min="0.5" max="1.1" step="0.05" value="${rate}" aria-label="Tốc độ đọc"><span class="mut" id="rv">${rate.toFixed(2)}×</span><button class="btn sm" data-say="${BOOK.say}">Thử giọng</button></div></header>
+  <nav class="qnav" aria-label="Chuyển nhanh"><button data-jump="s-day">Ôn hôm nay</button><button data-jump="s-les">Bài học</button><button data-jump="s-top">Chủ đề</button><button data-jump="s-exam">Kiểm tra</button></nav>
+  ${dailyBox()}
+  <section class="sec s-les" id="s-les"><div class="sh"><h2>Bài học</h2><span>${done}/15 bài</span></div>
+  <div class="lgrid">${TOC.filter(([n])=>L.some(x=>x.no===n)).map(([n,z,v])=>row(`data-go="${L.findIndex(x=>x.no===n)}"`,n,'',`<span class="zh">${z}</span>`,v,'l'+n)).join('')}</div>
+  ${done<15?`<div class="soon"><span>Đang soạn</span>${TOC.filter(([n])=>!L.some(x=>x.no===n)).map(([n,z,v])=>`<span class="ch" title="${v}"><b>${n}</b> <span class="zh">${z}</span></span>`).join('')}</div>`:''}</section>
+  <section class="sec s-top" id="s-top"><div class="sh"><h2>Ôn tập theo chủ đề</h2><span>${TOPICS.length} chủ đề</span></div>
+  <div class="lgrid">${TOPICS.map((t,i)=>row(`data-topic="${i}"`,i+1,'',`<b>${t.t}</b>`,t.d,'t'+t.id)).join('')}</div></section>
+  <section class="sec s-exam" id="s-exam"><div class="sh"><h2>Kiểm tra</h2><span>đề mới mỗi lần, chấm thang 10</span></div>
+  <div class="lgrid">${ER.map((r,i)=>{const ok=L.some(l=>l.no>=r[0]&&l.no<=r[1]),f=erInfo(i),nm=i===3?'Tổng hợp '+(L.length<15?'bài '+RANGE():'cả cuốn'):'Bài '+r.join('–');
+    return ok?row(`data-exam="${i}"`,f.m+"'",'',`<b>${nm}</b>`,`${f.n} câu · ${f.m} phút`,'exam'+i):row('disabled',f.m+"'",'off',`<b>${nm}</b>`,'Đang soạn')}).join('')}</div></section>
+  <p class="mut foot">Từ mới, ngữ âm và điểm ngữ pháp theo đúng từng bài trong sách; hội thoại, ví dụ và bài tập được soạn mới, không chép nguyên văn sách.</p>`
+}
+
+const TABS=l=>[...(l.phon?[['phon','Ngữ âm']]:[]),['vocab','Từ mới'],['text','Bài học'],['gram',l.phon?'Chú thích':'Ngữ pháp'],['write','Luyện viết'],['speak','Luyện nói'],['quiz','Luyện tập']];
+function lesson(){
+  const l=L[S.li];
+  let h=`<div id="banner">${BANNER()}</div><div class="top"><button class="btn home" data-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h12v2H3z"/></svg>Mục lục</button><div><div class="mut">Bài ${l.no}</div><div style="font-size:21px;font-weight:700;line-height:1.3"><span class="zh">${l.zh}</span><br><span style="font-size:16px">${l.vi}</span></div></div></div>
+  <nav class="tabs">${TABS(l).map(([k,n])=>`<button data-tab="${k}" class="c-${k} ${S.tab===k?'on':''}">${n}</button>`).join('')}</nav><div class="tabc c-${S.tab}">`;
+  if(S.tab==='phon'&&l.phon){const p=l.phon;
+   h+=p.notes.map(n=>`<div class="gp"><div class="pt">${n[0]}</div><div>${n[1]}</div></div>`).join('')
+    +`<h2>Bốn thanh: chạm để nghe</h2><div class="drill">${p.tones.flatMap(t=>[...t[0]].map((c,j)=>`<button data-say="${c}"><span class="py">${t[1][j]}</span><span class="zh">${c}</span></button>`)).join('')}</div>`
+    +p.drills.map(d=>`<h2>${d.t}</h2><div class="drill">${d.it.map(x=>`<button data-say="${x[0]}"><span class="py">${x[1]}</span><span class="zh">${x[0]}</span></button>`).join('')}</div>`).join('')
+    +(p.pairs.length?`<h2>Cặp âm dễ nhầm</h2><p class="mut">Nghe lần lượt hai âm, chú ý chỗ khác nhau.</p><div class="drill">${p.pairs.map(q=>`<button data-say="${q[0][0]}，${q[1][0]}"><span class="py">${q[0][1]} – ${q[1][1]}</span><span class="zh">${q[0][0]} – ${q[1][0]}</span></button>`).join('')}</div>`:'')
+    +`<h2>Tự kiểm tra ngữ âm</h2><p class="mut">10 câu nghe: chọn thanh điệu${p.pairs.length?' và phân biệt âm':''}. Cần có giọng đọc tiếng Trung.</p><button class="btn pri" id="phq">Bắt đầu</button><div id="qz" style="margin-top:12px"></div>`}
+  if(S.tab==='vocab')h+=`<div class="row" style="margin:6px 0 8px"><button class="btn pri" id="lcards">Học thẻ cả bài</button><button class="btn" id="ltype">Gõ phiên âm (10 từ)</button><button class="btn sm" id="hideVi">Che nghĩa</button></div>
+   <div id="qz" style="margin-bottom:14px"></div>
+   <div class="vgrid" id="vg">${l.vocab.map((v,i)=>`<div class="card v">${play(v[0].replace(/[()（）]/g,''))}<div><div class="mut">${i+1}.</div><div class="h zh">${v[0]}</div><div><span class="py">${v[1]}</span> ${v[2]?`<span class="tag">${v[2]}</span>`:''}</div><div class="vi">${v[3]}</div><div class="row" style="margin-top:6px;gap:6px"><span class="zh" style="font-size:16px">${v[4]}</span><button class="btn sm" data-say="${v[4]}" aria-label="Nghe câu ví dụ">▶</button></div></div></div>`).join('')}</div>
+   ${l.names.length?'<h2>Tên riêng</h2>':''}<div class="row">${l.names.map(n=>`<div class="card v" style="padding:10px 14px">${play(n[0])}<div><span class="zh" style="font-size:20px">${n[0]}</span> <span class="py">${n[1]}</span><div class="mut">${n[2]}</div></div></div>`).join('')}</div>`;
+  if(S.tab==='text'){const roles=[...new Set(l.lines.map(x=>x[0]))];
+   h+=`<div class="row" style="margin:6px 0 8px"><button class="btn pri" id="playAll">Nghe cả bài</button><button class="btn sm" id="tPy">Phiên âm</button><button class="btn sm" id="tVi">Bản dịch</button></div>
+   <p class="mut">Luyện đọc câu: chạm loa để nghe từng câu, đọc theo 2–3 lần; sau đó ẩn phiên âm và đọc lại.</p>
+   <div id="tx">${l.lines.map((x,i)=>`<div class="line" id="ln${i}"><div class="sp zh">${x[0]}：</div><div><div class="zh">${x[1]}</div><div class="py">${x[2]}</div><div class="vi mut">${x[3]}</div></div>${play(x[1])}</div>`).join('')}</div>`}
+  if(S.tab==='gram')h+=l.gram.map(g=>`<div class="gp"><div class="pt ${/[a-zA-Zà-ỹÀ-Ỹđ]/.test(g.pt)?'':'zh'}">${g.pt}</div><div>${g.vi}</div>${g.ex.map(e=>`<div class="ex">${play(e[0])}<div><div class="zh">${e[0]}</div><div class="py">${e[1]}</div><div class="mut">${e[2]}</div></div></div>`).join('')}</div>`).join('');
+  if(S.tab==='write'){const c=l.chars[S.ci];
+   h+=`<div class="chips">${l.chars.map((x,i)=>`<button class="zh ${i===S.ci?'on':''}" data-ci="${i}">${x.c}</button>`).join('')}</div>
+   <div class="wgrid"><div><div class="pad" id="padw">${GRID}<div class="guide zh" id="guide">${c.c}</div><canvas id="pad"></canvas></div>
+   <div class="row" style="margin-top:10px"><button class="btn sm" id="clr">Xóa</button><button class="btn sm" id="gd">Ẩn/hiện chữ mẫu</button>${play(c.c)}</div></div>
+   <div><div class="zh" style="font-size:44px;line-height:1">${c.c}</div><div class="py" style="font-size:18px;margin-bottom:10px">${c.p}</div>
+   <dl><dt>Số nét</dt><dd>${c.n}</dd><dt>Bộ thủ</dt><dd class="zh">${c.r}</dd><dt>Cấu tạo</dt><dd class="zh">${c.s}</dd><dt>Từ có chữ</dt><dd class="zh">${c.w}</dd></dl>
+   <p><b>Mẹo viết:</b> ${c.t}</p><p class="mut">Tô theo chữ mẫu 3 lần, rồi ẩn chữ mẫu và tự viết. Quy tắc chung: ngang trước sổ sau, phẩy trước mác sau, trên trước dưới sau, trái trước phải sau, ngoài trước trong sau.</p></div></div>`}
+  if(S.tab==='speak'){const roles=[...new Set(l.lines.map(x=>x[0]))];
+   h+=`<h2>Đọc to – máy nghe và chấm</h2><div id="dictsec">${dictSection(l)}</div>
+   <h2>Đóng vai hội thoại</h2><p class="mut">Chọn vai. Ứng dụng đọc lời vai kia; đến lượt bạn thì nói to câu của mình theo gợi ý tiếng Việt, nghe mẫu nếu cần rồi bấm Tiếp.</p>
+   <div class="row">${roles.map(r=>`<button class="btn" data-role="${r}">Tôi đóng vai <span class="zh">${r}</span></button>`).join('')}</div>
+   <div id="rp" style="margin-top:14px"></div>
+   <h2>Nói theo tình huống</h2><p class="mut">Đọc tình huống, tự nói trước, sau đó mở câu mẫu để so sánh.</p>${l.talk.map(t=>`<div class="card" style="margin-bottom:10px"><div>${t[0]}</div><details><summary class="mut">Xem câu mẫu</summary><div class="row"><span class="zh" style="font-size:20px;flex:1">${t[1]}</span>${play(t[1])}</div></details></div>`).join('')}
+   <p class="mut">Tự luyện thêm: ghi âm phần nói của mình bằng ứng dụng ghi âm của điện thoại rồi nghe lại, so với câu mẫu.</p>`}
+  if(S.tab==='quiz')h+=`<div id="qz"></div>`;
+  return h+'</div>';
+}
+function topic(){
+  const t=TOPICS[S.ti];
+  let h=`<div id="banner">${BANNER()}</div><div class="top"><button class="btn home" data-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h12v2H3z"/></svg>Mục lục</button><div><div class="mut">Ôn tập theo chủ đề</div><div style="font-size:22px;font-weight:700">${t.t}</div></div></div>
+  <div class="gp"><div>${t.rule}</div></div>`;
+  if(t.id==='mw')h+=`<details open><summary><b>Bảng lượng từ thường gặp</b></summary><table class="mwt"><thead><tr><th>Lượng từ</th><th>Dùng cho</th></tr></thead><tbody>${MWINFO.map(m=>`<tr><td><span class="zh" style="font-size:20px">${m[0]}</span> <span class="py">${m[1]}</span></td><td>${m[2]}</td></tr>`).join('')}</tbody></table></details>`;
+  h+=`<h2>Luyện tập</h2><div id="qz"></div>`;
+  return h;
+}
+
+/* ---------- câu hỏi ---------- */
+function vocabQs(l,n){
+  const vv=l.vocab.filter(v=>!/……/.test(v[0]));
+  return shuffle(vv).slice(0,n).map((v,i)=>{
+    const others=shuffle(vv.filter(x=>x!==v&&x[0]!==v[0]&&x[3]!==v[3])).slice(0,3),w=v[0].replace(/\(.*\)/,'');
+    return Object.assign([{t:'mc',a:w,q:'Nghe và chọn từ đúng.',o:[v[0],...others.map(x=>x[0])],k:0,e:`${v[0]} (${v[1]}): ${v[3]}`},
+            {t:'mc',q:`Nghĩa của từ ${v[0]} là gì?`,o:[v[3],...others.map(x=>x[3])],k:0,e:`${v[0]} (${v[1]}): ${v[3]}`},
+            {t:'mc',q:`Phiên âm của ${v[0]} là:`,o:[v[1],...others.map(x=>x[1])],k:0,e:`${v[0]} đọc là ${v[1]}.`}][i%3],{wk:l.no+'|'+v[0]})});
+}
+function phonQs(l,n){
+  const out=[],P=l.phon.pairs,T=l.phon.tones;
+  for(let i=0;i<n;i++){
+    if(P.length&&i%2){const p=pick(P),w=Math.random()<.5?0:1;
+      out.push({t:'mc',a:p[w][0],q:'Nghe và chọn phiên âm đúng (phân biệt âm).',o:[p[w][1],p[1-w][1]],k:0,e:`Âm nghe được: ${p[w][1]} (${p[w][0]}). Âm dễ nhầm: ${p[1-w][1]} (${p[1-w][0]}).`})}
+    else{const s=pick(T),j=Math.floor(Math.random()*4);
+      out.push({t:'mc',a:[...s[0]][j],q:'Nghe và chọn thanh điệu đúng.',o:[s[1][j],...s[1].filter((_,x)=>x!==j)],k:0,e:`Âm nghe được: ${s[1][j]} (${[...s[0]][j]}).`})}
+  }
+  return out;
+}
+const phonAll=n=>{const ls=L.filter(l=>l.phon);return Array.from({length:n},()=>phonQs(pick(ls),1)[0])};
+function mwQs(n){
+  return shuffle(MWN).slice(0,n).map(([nn,a,ok,vi])=>{
+    const ds=shuffle(MW.filter(m=>!ok.includes(m)&&m!=='个')).slice(0,3),num=pick(MWNUM);
+    return {t:'mc',q:`${num}___${nn}（${vi}）`,o:[a,...ds],k:0,e:`${nn} dùng lượng từ ${a}: ${num}${a}${nn}.`}});
+}
+function prep(q){const p=Object.assign({},q);
+  if(q.t==='mc')p.opts=shuffle(q.o.map((t,i)=>({t,ok:i===q.k})));
+  if(q.t==='tf')p.opts=[{t:'Đúng',ok:q.k===true},{t:'Sai',ok:q.k===false}];
+  if(q.t==='order'){let b;do{b=shuffle(q.w.map((t,i)=>({t,i})))}while(b.every((x,i)=>x.i===i));p.bank=b;p.pick=[]}
+  return p}
+function startQuiz(qs,mode,tag,secs){Q={qs:qs.map(prep),i:0,mode,tag,ans:[],left:secs||0};
+  if(mode==='exam'){timer=setInterval(()=>{if(!Q)return;Q.left--;const t=$('#tm');if(t)t.textContent=fmt(Q.left);if(Q.left<=0){clearInterval(timer);timer=null;finish()}},1000)}
+  drawQ()}
+const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+const TYPE={mc:'Trắc nghiệm',tf:'Đúng / Sai',order:'Sắp xếp câu',py:'Gõ phiên âm'};
+const host=()=>$('#qz');
+function drawQ(){
+  const q=Q.qs[Q.i],n=Q.qs.length,ex=Q.mode==='exam';Q.half=false;
+  let h=`<div class="q"><div class="qh"><span>Câu ${Q.i+1}/${n} · ${q.a?'Nghe':TYPE[q.t]}</span>${ex?`<span class="timer" id="tm">${fmt(Q.left)}</span>`:''}</div>`;
+  if(q.a)h+=`<div class="row"><button class="btn pri" data-say="${q.a}">▶ Nghe</button>${noVoice()?`<button class="btn sm" id="reveal">Hiện nội dung</button>`:'<span class="mut">Có thể nghe nhiều lần.</span>'}</div><div id="rvl" class="zh" style="font-size:20px;margin-top:8px"></div>`;
+  h+=`<div class="qt ${hasZh(q.q)&&!/[a-zà-ỹđ]/i.test(q.q)?'zh':''}">${q.q}</div>`;
+  if(q.t==='py')h+=`${q.h?`<div class="zh" style="font-size:52px;line-height:1.1;margin-bottom:10px">${q.h}</div>`:''}<input id="pyin" class="pyin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ví dụ: hǎo hoặc hao3" aria-label="Gõ phiên âm">
+    <div class="row" style="margin-top:8px">${['1','2','3','4','ü'].map(x=>`<button class="btn sm tone" data-tone="${x}" aria-label="Thêm ${x}">${x==='ü'?'ü':'thanh '+x}</button>`).join('')}<button class="btn pri" id="pychk">Kiểm tra</button></div>
+    <p class="mut" style="margin:6px 0 0">Gõ dấu thanh (hǎo) hoặc số sau mỗi âm tiết (hao3); thanh nhẹ không cần số.</p>`;
+  else if(q.t!=='order')h+=`<div class="opts">${q.opts.map((o,i)=>`<button class="opt ${hasZh(o.t)?'zh':''}" data-opt="${i}">${o.t}</button>`).join('')}</div>`;
+  else h+=`<div class="zone zh" id="zone">${q.pick.map((b,i)=>`<button class="tok" data-un="${i}">${b.t}</button>`).join('')||'<span class="mut" style="font-family:inherit">Chạm các ô bên dưới theo thứ tự đúng</span>'}</div>
+    <div class="row zh">${q.bank.map((b,i)=>q.pick.includes(b)?'':`<button class="tok" data-tk="${i}">${b.t}</button>`).join('')}</div>
+    <div class="row" style="margin-top:12px"><button class="btn pri" id="chk" ${q.pick.length<q.w.length?'disabled':''}>Kiểm tra</button></div>`;
+  h+=`<div id="fb"></div></div>`;
+  host().innerHTML=h;
+  if(q.t==='py'&&Q.mode!=='exam'){const i=$('#pyin');try{i.focus({preventScroll:true})}catch(_){}}
+}
+function answer(ok,shown){
+  const q=Q.qs[Q.i];Q.ans[Q.i]={ok,shown};
+  if(q.wk)grade(q.wk,ok?2:0);
+  if(q.id)markQ(q.id,ok);
+  if(Q.mode==='exam'){next();return}
+  host().querySelectorAll('.opt,.tok,#chk,#pychk,.tone,#pyin').forEach(b=>b.disabled=true);
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Chính xác!':Q.half?'Đúng âm, sai thanh điệu.':'Chưa đúng.'}</b> ${q.t==='py'&&!ok?`Bạn gõ: ${shown||'(trống)'} · Đáp án: <b>${q.k}</b>. `:''}${q.e}${q.a?`<div class="mut" style="margin-top:4px">Nội dung nghe: <span class="zh">${q.a}</span></div>`:''}</div>
+   <div class="row" style="margin-top:12px"><button class="btn pri" id="nx">${Q.i+1<Q.qs.length?'Câu tiếp':'Xem kết quả'}</button></div>`;
+}
+function next(){Q.i++;if(Q.i<Q.qs.length)drawQ();else finish()}
+function finish(){
+  if(timer){clearInterval(timer);timer=null}
+  const n=Q.qs.length,c=Q.ans.filter(a=>a&&a.ok).length,sc=Math.round(c/n*100)/10;
+  if(Q.tag)setProg(Q.tag,sc);
+  host().innerHTML=`<div class="q"><div class="mut">Kết quả</div><div class="score">${sc}<span style="font-size:.4em">/10</span></div><div>Đúng ${c}/${n} câu${Q.mode==='exam'&&Q.left<=0?' · Hết giờ, bài đã tự nộp':''}</div>
+   <div class="row" style="margin:14px 0"><button class="btn pri" id="again">Làm lại (đề mới)</button><button class="btn" data-home>Mục lục</button></div>
+   <h2>Xem lại</h2>${Q.qs.map((q,i)=>{const a=Q.ans[i];const right=q.t==='order'?q.w.join('')+(q.alt?' (hoặc: '+q.alt[0]+')':''):q.t==='py'?q.k:q.opts.find(o=>o.ok).t;
+   return `<div class="rv"><b style="color:var(--${a&&a.ok?'ok':'red'})">${a&&a.ok?'✓':'✗'} Câu ${i+1}.</b> ${q.q}${q.t==='py'&&q.h?` <span class="zh" style="font-size:20px">${q.h}</span>`:''}${q.a?` <span class="mut">(Nghe: <span class="zh">${q.a}</span>)</span> ${play(q.a)}`:''}<br>Bạn chọn: <span class="${a&&hasZh(a.shown)?'zh':''}">${a?a.shown:'(chưa làm)'}</span> · Đáp án: <span class="${hasZh(right)?'zh':''}">${right}</span><br><span class="mut">${q.e}</span></div>`}).join('')}</div>`;
+}
+function run(fn){lastRun=fn;fn()}
+const quizLesson=()=>{const l=L[S.li];startQuiz(shuffle([...l.qs,...vocabQs(l,5),...pyQs(l,2,true),...(l.phon&&!noVoice()?phonQs(l,3):[])]),'practice','l'+l.no)};
+const quizTopic=()=>{const t=TOPICS[S.ti];startQuiz(shuffle([...t.qs,...(t.gen==='mw'?mwQs(8):t.gen==='phon'&&!noVoice()?phonAll(6):[])]),'practice','t'+t.id)};
+const ER=BOOK.er;
+const erInfo=i=>i===3?{n:40,m:45}:{n:20,m:20};
+const quizExam=()=>{const [a,b]=ER[S.er],ls=L.filter(l=>l.no>=a&&l.no<=b),{n,m}=erInfo(S.er),ph=ls.filter(l=>l.phon);let qs;
+  if(S.er===3){qs=[...shuffle(ls.flatMap(l=>l.qs)).slice(0,20),...shuffle(TOPICS.flatMap(t=>t.qs)).slice(0,8),...mwQs(4),...shuffle(ls).slice(0,6).flatMap(l=>vocabQs(l,1)),...shuffle(ls).slice(0,2).flatMap(l=>pyQs(l,1,false)),...(ph.length&&!noVoice()?Array.from({length:4},()=>phonQs(pick(ph),1)[0]):[])]}
+  else{qs=[...shuffle(ls.flatMap(l=>l.qs)).slice(0,ph.length&&!noVoice()?12:14),...(ph.length&&!noVoice()?Array.from({length:2},()=>phonQs(pick(ph),1)[0]):[]),...ls.flatMap(l=>vocabQs(l,1)),...vocabQs(pick(ls),1)]}
+  startQuiz(shuffle(qs).slice(0,n),'exam','exam'+S.er,m*60)};
+
+/* ---------- vẽ ---------- */
+function render(){
+  if(S.view==='home')app.innerHTML=home();
+  else if(S.view==='exam'){app.innerHTML=`<div id="banner">${BANNER()}</div><div class="top"><button class="btn home" data-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h12v2H3z"/></svg>Mục lục</button><div style="font-size:22px;font-weight:700">Đề kiểm tra ${S.er===3?(L.length<15?'tổng hợp bài '+RANGE():'cả cuốn'):'bài '+ER[S.er].join('–')}</div></div><p class="mut">${erInfo(S.er).n} câu. Không hiện đáp án trong lúc làm. Hết ${erInfo(S.er).m} phút bài tự nộp.</p><div id="qz"></div>`;run(quizExam)}
+  else if(S.view==='topic'){app.innerHTML=topic();run(quizTopic)}
+  else if(S.view==='cards'){app.innerHTML=cardsView();if(C)drawCard()}
+  else if(S.view==='wrong'){app.innerHTML=`<div id="banner">${BANNER()}</div><div class="top"><button class="btn home" data-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h12v2H3z"/></svg>Mục lục</button><div style="font-size:22px;font-weight:700">Làm lại câu hay sai</div></div><p class="mut">Tối đa 20 câu mỗi lượt. Câu làm đúng sẽ được gỡ khỏi danh sách.</p><div id="qz"></div>`;run(quizWrong)}
+  else{app.innerHTML=lesson();
+    if(S.tab==='quiz')run(quizLesson);
+    if(S.tab==='write')initPad();}
+}
+function initPad(){
+  const cv=$('#pad'),w=$('#padw');if(!cv)return;
+  const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;
+  const g=cv.getContext('2d');g.scale(d,d);g.lineCap='round';g.lineJoin='round';g.lineWidth=Math.max(6,r.width/26);g.strokeStyle=getComputedStyle(w).color;
+  let dn=false;const pt=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  cv.onpointerdown=e=>{dn=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}const[x,y]=pt(e);g.beginPath();g.moveTo(x,y);g.lineTo(x+.1,y+.1);g.stroke()};
+  cv.onpointermove=e=>{if(!dn)return;const[x,y]=pt(e);g.lineTo(x,y);g.stroke()};
+  cv.onpointerup=cv.onpointercancel=()=>{dn=false};
+  pad=()=>g.clearRect(0,0,r.width,r.height);
+}
+function rolePlay(role){
+  const l=L[S.li],box=$('#rp');let i=0;const silent=noVoice();
+  const step=()=>{if(!$('#rp'))return;if(i>=l.lines.length){box.innerHTML=`<div class="fb ok">Hoàn thành hội thoại! Đổi vai và luyện lại nhé.</div>`;return}
+    const x=l.lines[i];
+    if(x[0]!==role){box.innerHTML=`<div class="card"><div class="mut zh">${x[0]} nói:</div><div class="zh" style="font-size:22px">${x[1]}</div><div class="py">${x[2]}</div>${silent?'<div class="row" style="margin-top:8px"><button class="btn pri" id="rpn">Tiếp</button></div>':''}</div>`;
+      if(silent)$('#rpn').onclick=()=>{i++;step()};else speak(x[1],()=>{i++;setTimeout(step,450)});}
+    else{box.innerHTML=`<div class="card" style="border-color:var(--red)"><div style="color:var(--red);font-weight:700">Đến lượt bạn (<span class="zh">${role}</span>)</div><div>Hãy nói: <b>${x[3]}</b></div>
+      <details style="margin:8px 0"><summary class="mut">Xem gợi ý chữ Hán</summary><div class="zh" style="font-size:22px">${x[1]}</div><div class="py">${x[2]}</div></details>
+      <div class="row"><button class="btn" data-say="${x[1]}">Nghe mẫu</button><button class="btn pri" id="rpn">Tiếp</button></div></div>`;
+      $('#rpn').onclick=()=>{i++;step()}}};
+  step();
+}
+function playAll(){
+  const l=L[S.li],b=$('#playAll');
+  if(noVoice()){showHelp();return}
+  if(playing){playing=false;hush();b.textContent='Nghe cả bài';document.querySelectorAll('.line.now').forEach(e=>e.classList.remove('now'));return}
+  playing=true;b.textContent='Dừng';let k=0;
+  const step=()=>{document.querySelectorAll('.line.now').forEach(e=>e.classList.remove('now'));
+    if(!playing||k>=l.lines.length||!$('#tx')){playing=false;const bb=$('#playAll');if(bb)bb.textContent='Nghe cả bài';return}
+    const el=$('#ln'+k);el.classList.add('now');el.scrollIntoView({block:'nearest',behavior:'smooth'});speak(l.lines[k][1],()=>{k++;setTimeout(step,400)})};
+  step();
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,.vi');if(!t)return;
+  if(t.classList.contains('vi')){if(t.closest('.hide'))t.style.filter=t.style.filter?'':'none';return}
+  if(t.dataset.say){speak(t.dataset.say);return}
+  if(t.hasAttribute('data-help')){showHelp();return}
+  if(t.hasAttribute('data-nobn')){store.set('nobn',true);refreshBanner();return}
+  if(t.hasAttribute('data-close')){$('#help').hidden=true;return}
+  if(t.id==='help'){t.hidden=true;return}
+  if(t.dataset.go!=null){const i=+t.dataset.go;go('lesson',{li:i,tab:L[i].phon?'phon':'vocab'});return}
+  if(t.dataset.topic!=null){go('topic',{ti:+t.dataset.topic});return}
+  if(t.hasAttribute('data-exam')){go('exam',{er:+t.dataset.exam||0});return}
+  if(t.hasAttribute('data-home')){go('home');return}
+  if(t.dataset.jump){const el=document.getElementById(t.dataset.jump);el&&el.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(t.id==='totop'){scrollTo({top:0,behavior:'smooth'});return}
+  if(t.dataset.tab){stopAll();S.tab=t.dataset.tab;render();return}
+  if(t.dataset.ci!=null){S.ci=+t.dataset.ci;render();return}
+  if(t.dataset.role){hush();rolePlay(t.dataset.role);return}
+  if(t.dataset.opt!=null&&Q){const q=Q.qs[Q.i],o=q.opts[+t.dataset.opt];
+    if(Q.mode!=='exam'){host().querySelectorAll('.opt').forEach((b,i)=>{if(q.opts[i].ok)b.classList.add('ok')});if(!o.ok)t.classList.add('bad')}
+    answer(o.ok,o.t);return}
+  if(t.dataset.tk!=null&&Q){const q=Q.qs[Q.i];q.pick.push(q.bank[+t.dataset.tk]);drawQ();return}
+  if(t.dataset.un!=null&&Q){const q=Q.qs[Q.i];q.pick.splice(+t.dataset.un,1);drawQ();return}
+  if(t.dataset.tone&&$('#pyin')){const i=$('#pyin');i.value+=t.dataset.tone;i.focus();return}
+  if(t.dataset.rate!=null&&C){rateCard(+t.dataset.rate);return}
+  if(t.hasAttribute('data-due')){C=null;go('cards');startCards(dueKeys().slice(0,30),'Thẻ đến hạn hôm nay');return}
+  if(t.hasAttribute('data-wrong')){go('wrong');return}
+  if(t.dataset.mic!=null){micClick(+t.dataset.mic);return}
+  switch(t.id){
+    case 'pychk':checkPy();break;
+    case 'phq':stopAll();run(()=>startQuiz(phonQs(L[S.li],10),'practice',null));break;
+    case 'cflip':C.flip=true;drawCard();break;
+    case 'crev':C.rev=!C.rev;store.set('rev',C.rev);C.flip=false;drawCard();break;
+    case 'lcards':{const l=L[S.li];go('cards');startCards(lessonCardKeys(l),'Bài '+l.no+' · '+l.vi);break}
+    case 'ltype':stopAll();run(quizTyping);$('#qz').scrollIntoView({block:'start',behavior:'smooth'});break;
+    case 'chk':{const q=Q.qs[Q.i],s=q.pick.map(b=>b.t).join(''),ok=s===q.w.join('')||(q.alt||[]).includes(s);
+      if(Q.mode!=='exam')$('#zone').style.borderColor=ok?'var(--ok)':'var(--red)';answer(ok,s);break}
+    case 'nx':next();break;
+    case 'reveal':{const q=Q.qs[Q.i];$('#rvl').textContent=q.a;break}
+    case 'again':stopAll();lastRun&&lastRun();break;
+    case 'hideVi':$('#vg').classList.toggle('hide');document.querySelectorAll('#vg .vi').forEach(x=>x.style.filter='');break;
+    case 'tPy':$('#tx').classList.toggle('nopy');break;
+    case 'tVi':$('#tx').classList.toggle('novi');break;
+    case 'playAll':playAll();break;
+    case 'clr':pad&&pad();break;
+    case 'gd':{const g=$('#guide');g.style.visibility=g.style.visibility==='hidden'?'':'hidden';break}
+  }
+});
+function checkPy(){if(!Q)return;const q=Q.qs[Q.i],v=($('#pyin').value||'').trim();if(!v&&Q.mode!=='exam'){toast('Hãy gõ phiên âm trước.');return}const r=pyCheck(v,q.k);Q.half=r===1;answer(r===2,v)}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pyin'){e.preventDefault();if(!$('#pychk').disabled)checkPy()}});
+document.addEventListener('input',e=>{if(e.target.id==='rate'){rate=+e.target.value;store.set('rate',rate);$('#rv').textContent=rate.toFixed(2)+'×'}});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.view==='lesson'&&S.tab==='write')initPad()},200)});
+render();
+const TT=document.createElement('button');TT.id='totop';TT.setAttribute('aria-label','Về đầu trang');TT.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7 1.4 1.4L11 8.8V20h2V8.8l4.6 4.6L19 12z"/></svg>';document.body.appendChild(TT);
+addEventListener('scroll',()=>TT.classList.toggle('on',scrollY>500),{passive:true});
+
+}
+</script>
+</body>
+</html>
